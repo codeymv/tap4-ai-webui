@@ -18,10 +18,12 @@
     "tattoo": "AI纹身生成器",
     "privacy": "隐私政策",
     "termsConditions": "条款和条件",
-    "contactUs": "联系我们"
+    "contactUs": "联系我们",
+    "explore": "探索",
+    "editorial": "编辑方法",
+    "legal": "法律条款"
   },
   "Faq": {
-    "title": "常见问题",
     "1": {
       "question": "GetAITools工具目录是什么？",
       "answer": "GetAITools工具目录 - getaitools.app正在建立一个AI工具目录，帮助您获取您喜爱的AI工具。您可以在这里找到AI写作工具、AI营销工具、AI改写工具、AI SEO工具、AI学习工具、AI生成工具、AI研究工具、AI艺术工具、AI音乐工具、AI视频工具、AI编码工具、AI图片工具等等。"
@@ -64,7 +66,8 @@
     "10": {
       "question": "AI工具的使用权是什么？",
       "answer": "GetAITools工具目录只是AI工具的目录。AI工具的使用权基于AI工具的网站。"
-    }
+    },
+    "title": "常见问题"
   },
   "FooterNavigation": {
     "privacyPolicy": {
@@ -121,11 +124,25 @@
     "checkDetail": "查看详情",
     "search": "搜索",
     "result": "搜索结果",
-    "empty": "无数据"
+    "empty": "无数据",
+    "heroBadge": "精选 AI 工具导航",
+    "statTools": "AI 工具",
+    "statCategories": "分类",
+    "statUpdated": "每日更新",
+    "browseCategories": "按分类浏览",
+    "browseCategoriesSub": "为每种任务和工作流找到合适的 AI 工具。",
+    "featured": "精选 AI 工具",
+    "featuredSub": "精心挑选，助力你的工作流提效。",
+    "viewAll": "查看全部",
+    "visit": "访问",
+    "categories": "分类",
+    "searchPlaceholder": "搜索 AI 工具、分类或使用场景..."
   },
   "Category": {
     "home": "首页",
-    "empty": "无数据"
+    "empty": "无数据",
+    "toolsCount": "{count} 个工具",
+    "relatedGuides": "相关指南"
   },
   "Submit": {
     "title": "提交您的AI工具",
@@ -136,7 +153,8 @@
     "add": "添加",
     "text": "到您的网站首页，然后您可以免费成功提交您的网站！",
     "networkError": "网络错误",
-    "success": "成功"
+    "success": "成功",
+    "email": "邮箱"
   },
   "Startup": {
     "title": "启动您的创业公司",

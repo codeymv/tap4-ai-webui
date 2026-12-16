@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { NAV_LINKS } from '@/lib/constants';
@@ -26,44 +27,52 @@ export default function Navigation() {
 
   return (
     <>
-      <header className='bg-frosted-glass sticky left-0 top-0 z-50 flex h-[64px] bg-[#252A464A] px-5 blur-[60%] filter lg:px-0'>
-        <nav className='mx-auto flex max-w-pc flex-1 items-center'>
-          <div>
-            <Link className='hover:opacity-80' href='/' title={t('title')}>
-              <BaseImage
-                src='/images/tap4-ai.svg'
-                alt={t('title')}
-                title={t('title')}
-                width={45}
-                height={45}
-                className='size-[45px]'
-              />
-            </Link>
-          </div>
+      <header className='sticky left-0 top-0 z-50 w-full border-b border-white/[0.06] bg-[#07070D]/80 backdrop-blur-xl'>
+        <nav className='mx-auto flex h-16 max-w-pc items-center gap-6 px-4 lg:px-6'>
+          <Link className='group flex shrink-0 items-center gap-2.5' href='/' title={t('title')}>
+            <BaseImage
+              src='/images/tap4-ai.svg'
+              alt={t('title')}
+              title={t('title')}
+              width={36}
+              height={36}
+              className='size-9 rounded-xl transition-transform duration-300 group-hover:scale-105'
+            />
+            <span className='text-[17px] font-bold tracking-tight text-white'>GetAITools</span>
+          </Link>
           {/* pc */}
-          <div className='ml-auto flex h-full items-center gap-x-[46px]'>
-            <ul className='hidden h-full flex-1 capitalize lg:flex lg:gap-x-12'>
-              {NavLinks.map((item) => (
-                <Link key={item.code} href={item.href} title={item.code}>
-                  <li
+          <ul className='ml-4 hidden h-full items-center gap-1 lg:flex'>
+            {NavLinks.filter((item) => item.code !== 'submit').map((item) => {
+              const isActive = pathname === item.href || (pathname.includes(item.href) && item.href !== '/');
+              return (
+                <li key={item.code}>
+                  <Link
+                    href={item.href}
+                    title={item.code}
                     className={cn(
-                      'flex h-full items-center text-white/40 hover:text-white',
-                      pathname === item.href && 'text-white',
-                      pathname.includes(item.href) && item.href !== '/' && 'text-white',
+                      'flex items-center rounded-full px-4 py-2 text-sm font-medium text-white/60 transition-colors hover:bg-white/[0.06] hover:text-white',
+                      isActive && 'bg-white/[0.08] text-white',
                     )}
                   >
                     {item.label}
-                  </li>
-                </Link>
-              ))}
-            </ul>
-            <div className='flex items-center gap-x-3'>
-              <LocaleSwitcher />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <div className='ml-auto flex items-center gap-2 sm:gap-3'>
+            <LocaleSwitcher />
+            <Link
+              href='/submit'
+              className='hidden h-9 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#7C5CFF] to-[#5B8CFF] px-4 text-sm font-semibold text-white shadow-glow transition-all hover:brightness-110 sm:inline-flex'
+            >
+              <Plus className='size-4' />
+              {t('submit')}
+            </Link>
+            {/* mobile */}
+            <div className='flex items-center lg:hidden'>
+              <MenuBtn open={open} onClick={() => setOpen(!open)} />
             </div>
-          </div>
-          {/* mobile */}
-          <div className='mx-3 flex items-center gap-x-4 lg:hidden'>
-            <MenuBtn open={open} onClick={() => setOpen(!open)} />
           </div>
         </nav>
       </header>

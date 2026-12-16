@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export function TagItem({ children }: { children: React.ReactNode }) {
   return (
-    <div className='flex h-[38px] items-center justify-center gap-[2px] whitespace-nowrap rounded-full bg-[#2C2D36] px-3 text-xs'>
+    <div className='flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/[0.08] bg-white/[0.04] px-4 text-xs font-medium text-white/65 transition-all hover:border-brand/50 hover:bg-brand/15 hover:text-white'>
       {children}
     </div>
   );
@@ -18,9 +18,9 @@ export function TagLink({ name, href }: { name: string; href: string }) {
 
 export function TagList({ data }: { data: { name: string; href: string; id: string }[] }) {
   return (
-    <ul className='no-scrollbar flex max-w-full flex-1 items-center gap-3 overflow-auto'>
+    <ul className='no-scrollbar flex max-w-full flex-1 items-center gap-2 overflow-auto py-1 lg:flex-wrap lg:justify-center lg:overflow-visible'>
       {data.map((item) => (
-        <li key={item.href}>
+        <li key={item.href} className='shrink-0'>
           <TagLink name={item.name} href={item.href} />
         </li>
       ))}

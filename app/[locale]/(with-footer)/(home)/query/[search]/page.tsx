@@ -5,7 +5,6 @@ import { listCategories, listTools } from '@/db/queries';
 import { getTranslations } from 'next-intl/server';
 
 import { RevalidateOneHour } from '@/lib/constants';
-import { Separator } from '@/components/ui/separator';
 import Empty from '@/components/Empty';
 import Faq from '@/components/Faq';
 import WebNavCardList from '@/components/webNav/WebNavCardList';
@@ -39,7 +38,7 @@ export default async function Page({ params }: { params: { search?: string } }) 
 
   return (
     <Suspense fallback={<Loading />}>
-      <div className='mb-10 mt-5'>
+      <div className='mt-8'>
         {params?.search && (
           <TagList
             data={categoryList!.map((item) => ({
@@ -50,18 +49,24 @@ export default async function Page({ params }: { params: { search?: string } }) 
           />
         )}
       </div>
-      <section className='flex flex-col gap-5'>
+      <section className='mt-8 flex flex-col gap-6 pb-6'>
         {dataList && !!dataList.length && params?.search ? (
           <>
-            <h2 className='mb-1 text-left text-[18px] lg:text-2xl'>{t('result')}</h2>
+            <h2 className='text-left text-xl font-bold tracking-tight text-white lg:text-2xl'>
+              {t('result')}
+              <span className='ml-2 text-sm font-normal text-white/40'>({dataList.length})</span>
+            </h2>
             <WebNavCardList dataList={dataList!} />
           </>
         ) : (
-          <Empty title={t('empty')} />
+          <div className='card-surface rounded-2xl py-16'>
+            <Empty title={t('empty')} />
+          </div>
         )}
       </section>
-      <Separator className='mx-auto my-10 h-px w-4/5 bg-[#2C2D36] lg:my-16' />
-      <Faq />
+      <div className='border-t border-white/[0.06]'>
+        <Faq />
+      </div>
       <ScrollToTop />
     </Suspense>
   );

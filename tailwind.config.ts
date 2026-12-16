@@ -15,7 +15,15 @@ const config = {
     extend: {
       colors: {
         'tap4-balck': '#222129',
-        'dark-bg': '#1E1B24',
+        'tap4-black': '#07070D',
+        'dark-bg': '#0F101A',
+        ink: '#07070D',
+        surface: '#11121C',
+        brand: {
+          DEFAULT: '#7C5CFF',
+          light: '#A78BFA',
+          cyan: '#22D3EE',
+        },
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
@@ -51,7 +59,11 @@ const config = {
         },
       },
       maxWidth: {
-        pc: '1322px',
+        pc: '1240px',
+      },
+      boxShadow: {
+        card: '0 18px 40px -24px rgba(0, 0, 0, 0.85)',
+        glow: '0 24px 70px -28px rgba(124, 92, 255, 0.55)',
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -71,11 +83,16 @@ const config = {
           '0%,70%,100%': { opacity: '1' },
           '20%,50%': { opacity: '0' },
         },
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'caret-blink': 'caret-blink 1.25s ease-out infinite',
+        float: 'float 6s ease-in-out infinite',
       },
     },
   },

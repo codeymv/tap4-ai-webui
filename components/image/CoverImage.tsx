@@ -23,16 +23,17 @@ export default function CoverImage({ className, imageClassName, src, title }: Co
   return (
     <div
       className={cn(
-        'relative isolate overflow-hidden bg-gradient-to-br from-[#343852] via-[#292d44] to-[#171923]',
+        'relative isolate overflow-hidden bg-gradient-to-br from-[#23254A] via-[#16172B] to-[#0C0D18]',
         className,
       )}
     >
+      <div className='bg-grid absolute inset-0 opacity-40' />
+      <div className='absolute -right-10 -top-10 size-40 rounded-full bg-brand/20 blur-3xl' />
       <div className='absolute inset-0 flex flex-col items-center justify-center gap-2 text-white/80'>
-        <span className='flex size-12 items-center justify-center rounded-2xl bg-white/10 text-xl font-semibold shadow-inner shadow-white/10 backdrop-blur-sm lg:size-16 lg:text-2xl'>
+        <span className='flex size-12 items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br from-brand/40 to-brand/10 text-xl font-semibold text-white shadow-inner shadow-white/10 backdrop-blur-sm lg:size-14 lg:text-2xl'>
           {initial}
         </span>
-        <span className='max-w-[80%] truncate text-xs font-medium tracking-wide text-white/60 lg:text-sm'>{title}</span>
-        <span className='text-[10px] uppercase tracking-[0.25em] text-white/30'>GetAITools</span>
+        <span className='max-w-[80%] truncate text-xs font-medium tracking-wide text-white/60'>{title}</span>
       </div>
       {src && !failed && (
         <BaseImage
@@ -40,7 +41,7 @@ export default function CoverImage({ className, imageClassName, src, title }: Co
           alt={title}
           title={title}
           fill
-          sizes='(min-width: 1024px) 466px, 100vw'
+          sizes='(min-width: 1280px) 300px, (min-width: 1024px) 33vw, 100vw'
           onError={() => setFailed(true)}
           className={cn('absolute inset-0 z-10 size-full object-cover', imageClassName)}
         />

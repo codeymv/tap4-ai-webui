@@ -23,13 +23,17 @@ export default function LocaleSwitcher() {
 
   return (
     <Select value={localeVal} defaultValue={currentLocale} onValueChange={onValueChange}>
-      <SelectTrigger className='flex h-8 w-[80px] items-center gap-1 rounded-[4px] bg-[#232330] px-2 text-[#FFFFFF66]'>
-        <Icon src='/icons/global.svg' />
+      <SelectTrigger className='flex h-9 w-auto min-w-[74px] items-center gap-1.5 rounded-full border-white/10 bg-white/5 px-3 text-xs font-medium text-white/70 transition-colors hover:bg-white/10 [&>span]:flex [&>span]:items-center [&>span]:gap-1'>
+        <Icon src='/icons/global.svg' className='size-3.5 opacity-70' />
         <SelectValue placeholder='locale'>{localeVal.toUpperCase()}</SelectValue>
       </SelectTrigger>
-      <SelectContent className='bg-[#232330]'>
+      <SelectContent className='border-white/10 bg-[#11121C] text-white'>
         {languages.map((language) => (
-          <SelectItem value={language.lang} key={language.code} className='hover:cursor-pointer hover:!bg-white/40'>
+          <SelectItem
+            value={language.lang}
+            key={language.code}
+            className='cursor-pointer text-white/80 focus:bg-white/10 focus:text-white'
+          >
             {language.label}
           </SelectItem>
         ))}

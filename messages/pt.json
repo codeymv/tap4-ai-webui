@@ -18,10 +18,12 @@
     "tattoo": "Gerador de Tatuagens AI",
     "privacy": "Política de Privacidade",
     "termsConditions": "Termos e Condições",
-    "contactUs": "Contate-nos"
+    "contactUs": "Contate-nos",
+    "explore": "Explorar",
+    "editorial": "Metodologia editorial",
+    "legal": "Jurídico"
   },
   "Faq": {
-    "title": "Perguntas Frequentes",
     "1": {
       "question": "O que é o Diretório de Ferramentas de IA do GetAITools?",
       "answer": "O Diretório de Ferramentas de IA do GetAITools - getaitools.app está construindo um diretório de ferramentas de IA que ajuda você a obter suas ferramentas de IA favoritas. Você pode obter ferramentas de escrita de IA, ferramentas de marketing de IA, ferramentas de parafraseamento de IA, ferramentas de SEO de IA, ferramentas de estudo de IA, ferramentas de geração de IA, ferramentas de pesquisa de IA, ferramentas de arte de IA, ferramentas de música de IA, ferramentas de vídeo de IA, ferramentas de codificação de IA, ferramentas de foto de IA e muito mais aqui."
@@ -64,7 +66,8 @@
     "10": {
       "question": "Quais são os direitos de uso das ferramentas de IA?",
       "answer": "O Diretório de Ferramentas de IA do GetAITools é apenas o Diretório de IA para ferramentas de IA. Os direitos de uso das ferramentas de IA são baseados no site das ferramentas de IA."
-    }
+    },
+    "title": "Perguntas Frequentes"
   },
   "FooterNavigation": {
     "privacyPolicy": {
@@ -121,11 +124,25 @@
     "checkDetail": "Ver Detalhe",
     "search": "Pesquisar",
     "result": "Resultado da pesquisa",
-    "empty": "Nenhum dado disponível"
+    "empty": "Nenhum dado disponível",
+    "heroBadge": "Diretório de Ferramentas de IA",
+    "statTools": "Ferramentas de IA",
+    "statCategories": "Categorias",
+    "statUpdated": "Atualizado diariamente",
+    "browseCategories": "Explorar por categoria",
+    "browseCategoriesSub": "Encontre a ferramenta de IA ideal para cada tarefa e fluxo de trabalho.",
+    "featured": "Ferramentas de IA em destaque",
+    "featuredSub": "Ferramentas selecionadas para acelerar seu fluxo de trabalho.",
+    "viewAll": "Ver tudo",
+    "visit": "Visitar",
+    "categories": "Categorias",
+    "searchPlaceholder": "Pesquise ferramentas de IA, categorias ou casos de uso..."
   },
   "Category": {
     "home": "Início",
-    "empty": "Nenhum dado disponível"
+    "empty": "Nenhum dado disponível",
+    "toolsCount": "{count} ferramentas",
+    "relatedGuides": "Guias relacionados"
   },
   "Submit": {
     "title": "Envie sua Ferramenta de IA",
@@ -136,7 +153,8 @@
     "add": "Adicionar",
     "text": "para a página inicial do seu site. Em seguida, você pode enviar seu site com sucesso gratuitamente!",
     "networkError": "Erro de rede",
-    "success": "sucesso"
+    "success": "sucesso",
+    "email": "E-mail"
   },
   "Startup": {
     "title": "Inicie o Lançamento da sua Startup",

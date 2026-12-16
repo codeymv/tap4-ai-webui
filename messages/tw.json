@@ -18,10 +18,12 @@
     "tattoo": "AI紋身生成器",
     "privacy": "隱私政策",
     "termsConditions": "條款和條件",
-    "contactUs": "聯繫我們"
+    "contactUs": "聯繫我們",
+    "explore": "探索",
+    "editorial": "編輯方法",
+    "legal": "法律條款"
   },
   "Faq": {
-    "title": "常見問題",
     "1": {
       "question": "GetAITools工具目錄是什麼？",
       "answer": "GetAITools工具目錄 - getaitools.app正在建立一個AI工具目錄，幫助您獲取您喜愛的AI工具。您可以在這裡找到AI寫作工具、AI營銷工具、AI改寫工具、AI SEO工具、AI學習工具、AI生成工具、AI研究工具、AI藝術工具、AI音樂工具、AI視頻工具、AI編碼工具、AI照片工具等。"
@@ -64,7 +66,8 @@
     "10": {
       "question": "AI工具的使用權限是什麼？",
       "answer": "GetAITools工具目錄只是AI工具的目錄。AI工具的使用權限基於AI工具的網站。"
-    }
+    },
+    "title": "常見問題"
   },
   "FooterNavigation": {
     "privacyPolicy": {
@@ -121,11 +124,25 @@
     "checkDetail": "查看詳情",
     "search": "搜索",
     "result": "搜索結果",
-    "empty": "無數據"
+    "empty": "無數據",
+    "heroBadge": "精選 AI 工具導航",
+    "statTools": "AI 工具",
+    "statCategories": "分類",
+    "statUpdated": "每日更新",
+    "browseCategories": "依分類瀏覽",
+    "browseCategoriesSub": "為每種任務與工作流程找到合適的 AI 工具。",
+    "featured": "精選 AI 工具",
+    "featuredSub": "精心挑選，協助你的工作流程更高效。",
+    "viewAll": "查看全部",
+    "visit": "訪問",
+    "categories": "分類",
+    "searchPlaceholder": "搜尋 AI 工具、分類或使用情境..."
   },
   "Category": {
     "home": "首頁",
-    "empty": "無數據"
+    "empty": "無數據",
+    "toolsCount": "{count} 個工具",
+    "relatedGuides": "相關指南"
   },
   "Submit": {
     "title": "提交您的AI工具",
@@ -136,7 +153,8 @@
     "add": "添加",
     "text": "到您的網站首頁，然後您可以免費成功提交您的網站！",
     "networkError": "網路錯誤",
-    "success": "成功"
+    "success": "成功",
+    "email": "電子郵件"
   },
   "Startup": {
     "title": "啟動您的創業公司",

@@ -3,10 +3,11 @@ import { WebNavigation } from '@/db/types';
 import { useLocale, useTranslations } from 'next-intl';
 
 import { getIntentLocale, intentPages } from '@/lib/intent-pages';
+import CategoryIcon from '@/components/CategoryIcon';
 import Empty from '@/components/Empty';
 import ExploreBreadcrumb from '@/components/explore/ExploreBreadcrumb';
 import BasePagination from '@/components/page/BasePagination';
-import WebNavCard from '@/components/webNav/WebNavCard';
+import WebNavCardList from '@/components/webNav/WebNavCardList';
 import { Link } from '@/app/navigation';
 
 export default function Content({
@@ -31,45 +32,50 @@ export default function Content({
 
   return (
     <>
-      <div className='mx-auto flex flex-col gap-3 py-5 lg:pt-10'>
-        <h1 className='text-center text-[28px] font-bold lg:text-5xl'>{headerTitle}</h1>
-        <div className='mx-auto'>
-          <ExploreBreadcrumb
-            linkList={[
-              {
-                href: '/',
-                title: t('home'),
-              },
-              {
-                title: headerTitle,
-                isLast: true,
-              },
-            ]}
-          />
+      <div className='flex flex-col gap-5 py-8 lg:py-12'>
+        <ExploreBreadcrumb
+          linkList={[
+            {
+              href: '/',
+              title: t('home'),
+            },
+            {
+              title: headerTitle,
+              isLast: true,
+            },
+          ]}
+        />
+        <div className='flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between'>
+          <div className='flex items-center gap-4'>
+            <CategoryIcon label={headerTitle} className='size-14 rounded-2xl' iconClassName='size-7' />
+            <div>
+              <h1 className='text-gradient text-3xl font-bold tracking-tight lg:text-5xl'>{headerTitle}</h1>
+              <p className='mt-2 text-sm text-white/45'>{t('toolsCount', { count: total })}</p>
+            </div>
+          </div>
         </div>
+        {relatedIntents.length > 0 && (
+          <nav className='flex flex-wrap items-center gap-2' aria-label={t('relatedGuides')}>
+            <span className='mr-1 text-xs font-medium uppercase tracking-wider text-white/35'>
+              {t('relatedGuides')}
+            </span>
+            {relatedIntents.map((intent) => (
+              <Link
+                key={intent.slug}
+                href={`/best/${intent.slug}`}
+                className='rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-white/65 transition-colors hover:border-brand/40 hover:bg-brand/15 hover:text-white'
+              >
+                {intent.labels[locale]}
+              </Link>
+            ))}
+          </nav>
+        )}
       </div>
-      {relatedIntents.length > 0 && (
-        <nav className='flex flex-wrap justify-center gap-2' aria-label={headerTitle}>
-          {relatedIntents.map((intent) => (
-            <Link
-              key={intent.slug}
-              href={`/best/${intent.slug}`}
-              className='rounded-full border border-white/20 px-3 py-1 text-sm text-white/70 hover:border-white hover:text-white'
-            >
-              {intent.labels[locale]}
-            </Link>
-          ))}
-        </nav>
-      )}
-      <div className='mt-3'>
+      <div className='pb-4'>
         {navigationList && !!navigationList?.length ? (
           <>
-            <div className='grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4'>
-              {navigationList.map((item) => (
-                <WebNavCard key={item.id} {...item} />
-              ))}
-            </div>
-            <div className='my-5 flex items-center justify-center lg:my-10'>
+            <WebNavCardList dataList={navigationList} />
+            <div className='my-8 flex items-center justify-center lg:my-12'>
               <BasePagination
                 currentPage={currentPage}
                 total={total}
@@ -80,7 +86,7 @@ export default function Content({
             </div>
           </>
         ) : (
-          <div className='mb-3 lg:mb-5'>
+          <div className='card-surface mb-5 rounded-2xl py-16'>
             <Empty title={t('empty')} />
           </div>
         )}

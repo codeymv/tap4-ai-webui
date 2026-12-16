@@ -18,10 +18,12 @@
     "tattoo": "Générateur de Tatouages AI",
     "privacy": "Politique de confidentialité",
     "termsConditions": "Termes et conditions",
-    "contactUs": "Contactez-nous"
+    "contactUs": "Contactez-nous",
+    "explore": "Explorer",
+    "editorial": "Méthodologie éditoriale",
+    "legal": "Mentions légales"
   },
   "Faq": {
-    "title": "FAQ",
     "1": {
       "question": "Qu'est-ce que le Répertoire des outils AI de GetAITools ?",
       "answer": "Le Répertoire des outils AI de GetAITools - getaitools.app est en train de construire un répertoire d'outils AI pour vous aider à obtenir vos outils AI préférés. Vous pouvez y trouver des outils d'écriture AI, des outils de marketing AI, des outils de réécriture AI, des outils SEO AI, des outils d'apprentissage AI, des outils de génération AI, des outils de recherche AI, des outils artistiques AI, des outils de musique AI, des outils vidéo AI, des outils de codage AI, des outils photo AI, etc."
@@ -64,7 +66,8 @@
     "10": {
       "question": "Quelles sont les autorisations d'utilisation des outils AI ?",
       "answer": "Le Répertoire des outils AI de GetAITools est simplement un répertoire d'outils AI. Les autorisations d'utilisation des outils AI sont basées sur le site web de l'outil AI."
-    }
+    },
+    "title": "FAQ"
   },
   "FooterNavigation": {
     "privacyPolicy": {
@@ -121,11 +124,25 @@
     "checkDetail": "Voir le détail",
     "search": "Recherche",
     "result": "Résultat de recherche",
-    "empty": "Aucune donnée disponible"
+    "empty": "Aucune donnée disponible",
+    "heroBadge": "Annuaire d'outils IA sélectionnés",
+    "statTools": "Outils IA",
+    "statCategories": "Catégories",
+    "statUpdated": "Mis à jour quotidiennement",
+    "browseCategories": "Parcourir par catégorie",
+    "browseCategoriesSub": "Trouvez l'outil IA adapté à chaque tâche et flux de travail.",
+    "featured": "Outils IA à la une",
+    "featuredSub": "Une sélection d’outils pour accélérer votre flux de travail.",
+    "viewAll": "Tout voir",
+    "visit": "Visiter",
+    "categories": "Catégories",
+    "searchPlaceholder": "Rechercher des outils IA, catégories ou usages..."
   },
   "Category": {
     "home": "Accueil",
-    "empty": "Aucune donnée disponible"
+    "empty": "Aucune donnée disponible",
+    "toolsCount": "{count} outils",
+    "relatedGuides": "Guides associés"
   },
   "Submit": {
     "title": "Soumettez votre outil AI",
@@ -136,7 +153,8 @@
     "add": "Ajouter",
     "text": "à la page d'accueil de votre site, et vous pouvez soumettre votre site gratuitement avec succès !",
     "networkError": "Erreur réseau",
-    "success": "succès"
+    "success": "succès",
+    "email": "E-mail"
   },
   "Startup": {
     "title": "Lancez votre startup",

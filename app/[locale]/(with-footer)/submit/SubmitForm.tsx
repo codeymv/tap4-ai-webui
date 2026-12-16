@@ -53,28 +53,27 @@ export default function SubmitForm({ className }: { className?: string }) {
     }
   };
 
+  const inputClassName =
+    'h-11 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 text-sm text-white placeholder:text-white/30 focus-visible:border-brand/60 focus-visible:ring-0 focus-visible:ring-offset-0';
+
   return (
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
         className={cn(
-          'mx-3 mb-5 flex h-[449px] flex-col justify-between rounded-[12px] bg-[#2C2D36] px-3 py-5 lg:h-[557px] lg:w-[444px] lg:p-8',
+          'glass-panel my-8 flex w-full max-w-lg flex-col gap-6 rounded-3xl p-5 shadow-card lg:p-8',
           className,
         )}
       >
-        <div className='space-y-3 lg:space-y-5'>
+        <div className='space-y-4'>
           <FormField
             control={form.control}
             name='website'
             render={({ field }) => (
-              <FormItem className='space-y-1'>
-                <FormLabel>{t('website')}</FormLabel>
+              <FormItem className='space-y-1.5'>
+                <FormLabel className='text-sm text-white/70'>{t('website')}</FormLabel>
                 <FormControl>
-                  <Input
-                    placeholder='GetAITools'
-                    className='input-border-pink h-[42px] w-full rounded-[8px] border-[0.5px] bg-dark-bg p-5'
-                    {...field}
-                  />
+                  <Input placeholder='GetAITools' className={inputClassName} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -84,14 +83,10 @@ export default function SubmitForm({ className }: { className?: string }) {
             control={form.control}
             name='url'
             render={({ field }) => (
-              <FormItem className='space-y-1'>
-                <FormLabel>{t('url')}</FormLabel>
+              <FormItem className='space-y-1.5'>
+                <FormLabel className='text-sm text-white/70'>{t('url')}</FormLabel>
                 <FormControl>
-                  <Input
-                    placeholder={FORM_PLACEHOLDER}
-                    className='input-border-pink h-[42px] w-full rounded-[8px] border-[0.5px] bg-dark-bg p-5'
-                    {...field}
-                  />
+                  <Input placeholder={FORM_PLACEHOLDER} className={inputClassName} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -101,33 +96,29 @@ export default function SubmitForm({ className }: { className?: string }) {
             control={form.control}
             name='email'
             render={({ field }) => (
-              <FormItem className='space-y-1'>
-                <FormLabel>{t('email')}</FormLabel>
+              <FormItem className='space-y-1.5'>
+                <FormLabel className='text-sm text-white/70'>{t('email')}</FormLabel>
                 <FormControl>
-                  <Input
-                    placeholder='example@email.com'
-                    className='input-border-pink h-[42px] w-full rounded-[8px] border-[0.5px] bg-dark-bg p-5'
-                    {...field}
-                  />
+                  <Input placeholder='example@email.com' className={inputClassName} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
         </div>
-        <div className='flex flex-col gap-[10px] lg:gap-8'>
+        <div className='flex flex-col gap-4'>
           <button
             type='submit'
             disabled={loading}
             className={cn(
-              'flex-center mt-auto h-[48px] w-full gap-4 rounded-[8px] bg-white text-center font-bold text-black hover:cursor-pointer hover:opacity-80',
-              loading && 'hover:cursor-not-allowed',
+              'flex-center h-12 w-full gap-2 rounded-xl bg-gradient-to-r from-[#7C5CFF] to-[#5B8CFF] text-center text-sm font-semibold text-white shadow-glow transition-all hover:brightness-110',
+              loading && 'cursor-not-allowed opacity-70',
             )}
           >
-            {loading ? <Spinning className='size-[22px]' /> : t('submit')}
+            {loading ? <Spinning className='size-5' /> : t('submit')}
           </button>
-          <p className='text-[13px] text-white/40'>
-            {t('add')} <span className='text-white'>{WEBSITE_EXAMPLE}</span> {t('text')}
+          <p className='text-xs leading-5 text-white/40'>
+            {t('add')} <span className='text-white/70'>{WEBSITE_EXAMPLE}</span> {t('text')}
           </p>
         </div>
       </form>

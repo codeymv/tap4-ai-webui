@@ -72,9 +72,9 @@ export async function generateMetadata({ params }: { params: { locale: string } 
 export default function Page({ params }: { params: { locale: string } }) {
   const text = copy[getIntentLocale(params.locale)];
   return (
-    <main className='mx-auto w-full max-w-3xl px-5 py-12'>
-      <h1 className='text-3xl font-bold lg:text-5xl'>{text[0]}</h1>
-      <div className='mt-8 space-y-5 text-base leading-8 text-white/75'>
+    <main className='mx-auto w-full max-w-3xl px-4 py-12 lg:px-6 lg:py-20'>
+      <h1 className='text-gradient text-balance text-3xl font-bold tracking-tight lg:text-5xl'>{text[0]}</h1>
+      <div className='card-surface mt-8 space-y-5 rounded-2xl p-6 text-base leading-8 text-white/65 lg:p-8'>
         {text.slice(1).map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}

@@ -18,10 +18,12 @@
     "tattoo": "AIタトゥージェネレーター",
     "privacy": "プライバシーポリシー",
     "termsConditions": "利用規約",
-    "contactUs": "お問い合わせ"
+    "contactUs": "お問い合わせ",
+    "explore": "探索",
+    "editorial": "編集方針",
+    "legal": "法的情報"
   },
   "Faq": {
-    "title": "よくある質問",
     "1": {
       "question": "GetAITools ツールディレクトリとは何ですか？",
       "answer": "GetAITools ツールディレクトリ - getaitools.app は、お気に入りのAIツールを手に入れるのを助けるAIツールディレクトリを作成しています。AIライティングツール、AIマーケティングツール、AIパラフレーズツール、AI SEOツール、AI学習ツール、AIジェネレーターツール、AIリサーチツール、AIアートツール、AI音楽ツール、AIビデオツール、AIコーディングツール、AIフォトツールなどがここで手に入ります。"
@@ -64,7 +66,8 @@
     "10": {
       "question": "AIツールの使用権は何ですか？",
       "answer": "GetAIToolsツールディレクトリは、AIツールのためのAIディレクトリにすぎません。AIツールの使用権は、AIツールのウェブサイトに基づいています。"
-    }
+    },
+    "title": "よくある質問"
   },
   "FooterNavigation": {
     "privacyPolicy": {
@@ -113,11 +116,25 @@
     "checkDetail": "詳細を見る",
     "search": "検索",
     "result": "検索結果",
-    "empty": "データがありません"
+    "empty": "データがありません",
+    "heroBadge": "厳選 AI ツールディレクトリ",
+    "statTools": "AI ツール",
+    "statCategories": "カテゴリ",
+    "statUpdated": "毎日更新",
+    "browseCategories": "カテゴリから探す",
+    "browseCategoriesSub": "あらゆるタスクとワークフローに最適な AI ツールを見つけましょう。",
+    "featured": "注目の AI ツール",
+    "featuredSub": "ワークフローを加速する厳選ツール。",
+    "viewAll": "すべて見る",
+    "visit": "訪問",
+    "categories": "カテゴリ",
+    "searchPlaceholder": "AI ツール、カテゴリ、用途で検索..."
   },
   "Category": {
     "home": "ホーム",
-    "empty": "データがありません"
+    "empty": "データがありません",
+    "toolsCount": "{count} 件のツール",
+    "relatedGuides": "関連ガイド"
   },
   "Submit": {
     "title": "AIツールを提出する",
@@ -128,7 +145,8 @@
     "add": "追加",
     "text": "ホームページに追加し、無料でサイトを正常に提出できます！",
     "networkError": "ネットワークエラー",
-    "success": "成功"
+    "success": "成功",
+    "email": "メール"
   },
   "Startup": {
     "title": "スタートアップを始めよう",

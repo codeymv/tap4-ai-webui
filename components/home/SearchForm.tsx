@@ -8,15 +8,23 @@ import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
+import { cn } from '@/lib/utils';
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { Separator } from '@/components/ui/separator';
 
 const FormSchema = z.object({
   search: z.string(),
 });
 
-export default function SearchForm({ defaultSearch }: { defaultSearch?: string }) {
+export default function SearchForm({
+  defaultSearch,
+  size = 'md',
+  className,
+}: {
+  defaultSearch?: string;
+  size?: 'md' | 'lg';
+  className?: string;
+}) {
   const t = useTranslations('Home');
   const router = useRouter();
 
@@ -32,29 +40,49 @@ export default function SearchForm({ defaultSearch }: { defaultSearch?: string }
     router.push(`/query/${data.search}`);
   };
 
+  const isLarge = size === 'lg';
+
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className={cn('w-full', className)}>
         <FormField
           control={form.control}
           name='search'
           render={({ field }) => (
-            <FormItem>
+            <FormItem className='space-y-1'>
               <FormControl>
-                <div className='relative flex w-full items-center text-white/40'>
-                  <Input
-                    placeholder={t('search')}
-                    {...field}
-                    className='h-8 w-full rounded-full border border-white/40 !bg-transparent pr-10 placeholder:text-white/40 lg:h-[38px] lg:w-[392px] lg:pr-12'
+                <div
+                  className={cn(
+                    'group relative flex w-full items-center rounded-2xl border border-white/10 bg-white/[0.04] shadow-card backdrop-blur-xl transition-all focus-within:border-brand/60 focus-within:shadow-glow',
+                    isLarge ? 'h-14 pl-4 pr-2 lg:h-16 lg:pl-5 lg:pr-2.5' : 'h-12 pl-3.5 pr-2',
+                  )}
+                >
+                  <Search
+                    className={cn(
+                      'shrink-0 text-white/35 transition-colors group-focus-within:text-brand-light',
+                      isLarge ? 'size-5 lg:size-6' : 'size-[18px]',
+                    )}
                   />
-                  <Separator className='absolute right-8 h-6 w-px bg-white/40 lg:right-10' orientation='vertical' />
-                  <button type='submit' className='absolute right-2 lg:right-3'>
-                    <Search className='size-[18px] lg:size-5' />
-                    <span className='sr-only'>search</span>
+                  <Input
+                    placeholder={t('searchPlaceholder')}
+                    {...field}
+                    className={cn(
+                      'h-full w-full flex-1 border-0 bg-transparent px-3 text-white placeholder:text-white/35 focus:placeholder:text-white/25 focus-visible:outline-none focus-visible:ring-0',
+                      isLarge ? 'text-base lg:text-lg' : 'text-sm',
+                    )}
+                  />
+                  <button
+                    type='submit'
+                    className={cn(
+                      'flex shrink-0 items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#7C5CFF] to-[#5B8CFF] font-semibold text-white shadow-glow transition-all hover:brightness-110',
+                      isLarge ? 'h-10 px-4 text-sm lg:h-11 lg:px-6 lg:text-base' : 'h-8 px-3 text-xs',
+                    )}
+                  >
+                    <span>{t('search')}</span>
                   </button>
                 </div>
               </FormControl>
-              <FormMessage />
+              <FormMessage className='pl-2 text-left' />
             </FormItem>
           )}
         />

@@ -23,9 +23,9 @@ export default async function ExploreList({ pageNum }: { pageNum?: string }) {
   return (
     <>
       <div className='flex w-full items-center justify-center'>
-        <SearchForm />
+        <SearchForm size='lg' className='max-w-2xl' />
       </div>
-      <div className='mb-10 mt-5'>
+      <div className='mb-8 mt-6 w-full'>
         <TagList
           data={categoryList!.map((item) => ({
             id: String(item.id),
@@ -34,15 +34,17 @@ export default async function ExploreList({ pageNum }: { pageNum?: string }) {
           }))}
         />
       </div>
-      <WebNavCardList dataList={navigationList!} />
-      <BasePagination
-        currentPage={currentPage}
-        pageSize={WEB_PAGE_SIZE}
-        total={count!}
-        route='/explore'
-        subRoute='/page'
-        className='my-5 lg:my-10'
-      />
+      <div className='w-full'>
+        <WebNavCardList dataList={navigationList!} />
+        <BasePagination
+          currentPage={currentPage}
+          pageSize={WEB_PAGE_SIZE}
+          total={count!}
+          route='/explore'
+          subRoute='/page'
+          className='my-8 lg:my-12'
+        />
+      </div>
     </>
   );
 }

@@ -1,18 +1,20 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 export default function NotFound() {
   const t = useTranslations('NotFound');
   return (
-    <div className='flex w-screen flex-1 items-center justify-center'>
-      <div className='flex flex-col items-center gap-4'>
+    <div className='flex min-h-[65vh] w-full flex-1 items-center justify-center px-4'>
+      <div className='flex flex-col items-center gap-5 text-center'>
         <img src='/images/404.png' className='h-[208px] w-[323px] -translate-x-4' alt='404' />
-        <h1 className='text-sm text-white/40'>{t('title')}</h1>
+        <h1 className='text-base font-medium text-white/60'>{t('title')}</h1>
         <Link
           href='/'
-          className='flex h-9 items-center justify-center rounded-full border border-white/40 px-[10px] text-sm uppercase text-white/40 hover:cursor-pointer hover:opacity-80'
+          className='inline-flex h-10 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-5 text-sm font-medium text-white/75 transition-colors hover:border-brand/50 hover:bg-brand/15 hover:text-white'
         >
+          <ArrowLeft className='size-4' />
           {t('goHome')}
         </Link>
       </div>

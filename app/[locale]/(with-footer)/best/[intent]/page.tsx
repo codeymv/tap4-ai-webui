@@ -6,7 +6,7 @@ import { listTools } from '@/db/queries';
 
 import { getIntentLocale, getIntentPage, intentCopy, intentPages, interpolate } from '@/lib/intent-pages';
 import { languageAlternates, localizedUrl, safeJsonLd } from '@/lib/seo';
-import WebNavCard from '@/components/webNav/WebNavCard';
+import WebNavCardList from '@/components/webNav/WebNavCardList';
 
 export const revalidate = 21600;
 
@@ -62,35 +62,33 @@ export default async function IntentPage({ params }: { params: { locale: string;
   };
 
   return (
-    <main className='mx-auto w-full max-w-pc px-3 py-8 lg:px-0 lg:py-12'>
+    <main className='mx-auto w-full max-w-pc px-4 py-10 lg:px-6 lg:py-16'>
       <Script
         id={`intent-${page.slug}`}
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
-      <header className='mx-auto max-w-3xl text-center'>
-        <h1 className='text-3xl font-bold lg:text-5xl'>{title}</h1>
-        <p className='mt-5 text-sm leading-7 text-white/70 lg:text-base'>{copy.intro}</p>
-        <p className='mt-2 text-sm leading-7 text-white/70'>{copy.catalogNote}</p>
+      <header className='mx-auto flex max-w-3xl flex-col items-center gap-4 text-center'>
+        <h1 className='text-gradient text-balance text-3xl font-bold tracking-tight lg:text-5xl'>{title}</h1>
+        <p className='text-sm leading-7 text-white/60 lg:text-base'>{copy.intro}</p>
+        <p className='text-sm leading-7 text-white/45'>{copy.catalogNote}</p>
       </header>
 
       {tools?.length ? (
-        <section className='mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4' aria-label={name}>
-          {tools.map((tool) => (
-            <WebNavCard key={tool.id} {...tool} />
-          ))}
+        <section className='mt-12' aria-label={name}>
+          <WebNavCardList dataList={tools} />
         </section>
       ) : (
-        <p className='mt-10 text-center text-white/60'>{copy.empty}</p>
+        <p className='mt-10 text-center text-white/50'>{copy.empty}</p>
       )}
 
-      <section className='mx-auto mt-12 max-w-3xl rounded-xl bg-[#2C2D36] p-6'>
-        <h2 className='text-2xl font-semibold'>{copy.faqTitle}</h2>
-        <div className='mt-5 space-y-5'>
+      <section className='glass-panel mx-auto mt-14 max-w-3xl rounded-2xl p-6 lg:p-8'>
+        <h2 className='text-2xl font-semibold text-white'>{copy.faqTitle}</h2>
+        <div className='mt-6 space-y-6'>
           {copy.faq.map(([question, answer]) => (
             <div key={question}>
-              <h3 className='font-semibold'>{question}</h3>
-              <p className='mt-1 text-sm leading-6 text-white/70'>{answer}</p>
+              <h3 className='font-semibold text-white'>{question}</h3>
+              <p className='mt-1.5 text-sm leading-6 text-white/55'>{answer}</p>
             </div>
           ))}
         </div>

@@ -18,10 +18,12 @@
     "tattoo": "AI Tattoo Generator",
     "privacy": "Privacy policy",
     "termsConditions": "Terms & Conditions",
-    "contactUs": "Contact Us"
+    "contactUs": "Contact Us",
+    "explore": "Explore",
+    "editorial": "Editorial Methodology",
+    "legal": "Legal"
   },
   "Faq": {
-    "title": "Frequently Asked Questions",
     "1": {
       "question": "What is Best GetAITools Tools Directory?",
       "answer": "GetAITools Tools Directory - getaitools.app is building an ai tools directory that helps you get your favorite ai tools. It can get ai writing tools, ai markting tools, ai paraphrasing tools, ai seo tools, ai study tools, ai generator tools, ai research tools, ai art tools, ai music tools, ai video tools, ai coding tools, ai photo tools and more here."
@@ -64,7 +66,8 @@
     "10": {
       "question": "What are the usage rights of the AI tools?",
       "answer": "GetAITools Tools Directory is just the AI Directory for AI tools. The usage rights of the AI tools are based on the AI tools' website."
-    }
+    },
+    "title": "Frequently Asked Questions"
   },
   "FooterNavigation": {
     "privacyPolicy": {
@@ -121,11 +124,25 @@
     "checkDetail": "View Detail",
     "search": "Search",
     "result": "Search Result",
-    "empty": "No data available"
+    "empty": "No data available",
+    "heroBadge": "Curated AI Tools Directory",
+    "statTools": "AI Tools",
+    "statCategories": "Categories",
+    "statUpdated": "Updated Daily",
+    "browseCategories": "Browse by Category",
+    "browseCategoriesSub": "Find the right AI tool for every task and workflow.",
+    "featured": "Featured AI Tools",
+    "featuredSub": "Handpicked tools to supercharge your workflow.",
+    "viewAll": "View all",
+    "visit": "Visit",
+    "categories": "Categories",
+    "searchPlaceholder": "Search AI tools, categories, or use cases..."
   },
   "Category": {
     "home": "home",
-    "empty": "No data available"
+    "empty": "No data available",
+    "toolsCount": "{count} tools",
+    "relatedGuides": "Related guides"
   },
   "Submit": {
     "title": "Submit your AI Tool",
@@ -136,7 +153,8 @@
     "add": "Add",
     "text": "to your website homepage, And then you can submit your website successfully for free！",
     "networkError": "Network Error",
-    "success": "success"
+    "success": "success",
+    "email": "Email"
   },
   "Startup": {
     "title": "Kickstart Your Startup Launch",
@@ -160,12 +178,12 @@
   },
   "Metadata": {
     "home": {
-        "title": "Get your best AI Tools | Best GetAITools Tools Directory",
-        "description": "GetAITools Directory is a free platform to discover and access top AI tools. We collect the best tools and provide users with a smart, easy-to-use directory.",
-        "keywords": "AI tools, best AI tools directory, free AI tools, discover AI tools, submit AI tools"
+      "title": "Get your best AI Tools | Best GetAITools Tools Directory",
+      "description": "GetAITools Directory is a free platform to discover and access top AI tools. We collect the best tools and provide users with a smart, easy-to-use directory.",
+      "keywords": "AI tools, best AI tools directory, free AI tools, discover AI tools, submit AI tools"
     },
     "ai": {
-        "titleSubfix": "GetAITools Directory"
+      "titleSubfix": "GetAITools Directory"
     },
     "explore": {
       "title": "Best AI Tools Explore 2026 | Best GetAITools Tools Directory",
@@ -175,7 +193,7 @@
       "keywords": "AI tools, best AI tools directory, free AI tools, discover AI tools, submit AI tools"
     },
     "submit": {
-    "title": "Submit your AI tool and get Get Traffic | GetAITools Directory"
+      "title": "Submit your AI tool and get Get Traffic | GetAITools Directory"
     }
   }
 }

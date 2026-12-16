@@ -3,17 +3,17 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Script from 'next/script';
 import { getToolByName, listTools } from '@/db/queries';
-import { CircleArrowRight } from 'lucide-react';
+import { ArrowUpRight, Star } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
 import detailCopy from '@/lib/detail-copy';
 import { CONTACT_US_EMAIL } from '@/lib/env';
 import { getIntentLocale } from '@/lib/intent-pages';
 import { languageAlternates, localizedUrl, safeJsonLd } from '@/lib/seo';
-import { Separator } from '@/components/ui/separator';
+import { formatCategoryLabel } from '@/lib/utils';
 import CoverImage from '@/components/image/CoverImage';
 import MarkdownProse from '@/components/MarkdownProse';
-import WebNavCard from '@/components/webNav/WebNavCard';
+import WebNavCardList from '@/components/webNav/WebNavCardList';
 import { Link } from '@/app/navigation';
 
 export async function generateMetadata({
@@ -107,136 +107,186 @@ export default async function Page({
     : null;
 
   return (
-    <div className='w-full'>
+    <div className='w-full pb-6'>
       <Script
         id={`tool-${data.id}`}
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
-      <nav className='px-6 pt-5 text-sm text-white/60 lg:px-0' aria-label='Breadcrumb'>
-        <Link href='/' className='hover:text-white'>
+      <nav
+        className='flex flex-wrap items-center gap-2 px-4 pt-6 text-sm text-white/45 lg:px-6'
+        aria-label='Breadcrumb'
+      >
+        <Link href='/' className='transition-colors hover:text-white'>
           {copy.breadcrumbHome}
         </Link>
-        <span aria-hidden='true'> / </span>
-        <Link href={`/category/${data.category_name}`} className='hover:text-white'>
-          {data.category_name}
+        <span aria-hidden='true'>/</span>
+        <Link href={`/category/${data.category_name}`} className='transition-colors hover:text-white'>
+          {formatCategoryLabel(data.category_name)}
         </Link>
-        <span aria-hidden='true'> / </span>
-        <span className='text-white'>{data.title}</span>
+        <span aria-hidden='true'>/</span>
+        <span className='text-white/80'>{data.title}</span>
       </nav>
-      <div className='flex flex-col px-6 py-5 lg:h-[323px] lg:flex-row lg:justify-between lg:px-0 lg:py-10'>
-        <div className='flex flex-col items-center lg:items-start'>
-          <div className='space-y-1 text-balance lg:space-y-3'>
-            <h1 className='text-2xl lg:text-5xl'>{data.title}</h1>
-            <p className='text-xs lg:text-sm'>{data.content}</p>
-          </div>
-          <a
-            href={data.url}
-            target='_blank'
-            rel='nofollow noreferrer'
-            className='flex-center mt-5 min-h-5 w-full gap-1 rounded-[8px] bg-white p-[10px] text-sm capitalize text-black hover:opacity-80 lg:mt-auto lg:w-[288px]'
-          >
-            {t('visitWebsite')} <CircleArrowRight className='size-[14px]' />
-          </a>
-        </div>
-        <a
-          href={data.url}
-          target='_blank'
-          rel='nofollow noreferrer'
-          className='flex-center group relative h-[171px] w-full flex-shrink-0 lg:h-[234px] lg:w-[466px]'
-        >
-          <CoverImage
-            title={data.title}
-            src={data.thumbnail_url || ''}
-            className='absolute inset-0 mt-3 aspect-[466/234] w-full rounded-[16px] border border-[#424242] lg:mt-0'
-          />
-          <div className='absolute inset-0 z-10 hidden items-center justify-center gap-1 rounded-[16px] bg-black bg-opacity-50 text-2xl text-white transition-all duration-200 group-hover:flex'>
-            {t('visitWebsite')} <CircleArrowRight className='size-5' />
-          </div>
-        </a>
-      </div>
-      <Separator className='bg-[#010101]' />
 
-      <section className='mx-3 my-6 rounded-xl bg-[#2C2D36] p-5 lg:mx-0' aria-labelledby='selection-summary'>
-        <h2 id='selection-summary' className='text-xl font-semibold'>
+      <section className='px-4 pt-6 lg:px-6 lg:pt-8'>
+        <div className='glass-panel relative overflow-hidden rounded-3xl p-5 lg:p-8'>
+          <div className='pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-brand/25 blur-[100px]' />
+          <div className='pointer-events-none absolute -bottom-24 left-10 size-56 rounded-full bg-brand-cyan/10 blur-[90px]' />
+          <div className='relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between'>
+            <div className='flex min-w-0 flex-1 flex-col'>
+              <div className='flex flex-wrap items-center gap-2'>
+                <Link
+                  href={`/category/${data.category_name}`}
+                  className='rounded-full border border-brand/30 bg-brand/15 px-3 py-1 text-xs font-medium text-brand-light transition-colors hover:bg-brand/25'
+                >
+                  {formatCategoryLabel(data.category_name)}
+                </Link>
+                {data.star_rating > 0 && (
+                  <span className='inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-white/70'>
+                    <Star className='size-3.5 fill-amber-400 text-amber-400' />
+                    {data.star_rating}
+                  </span>
+                )}
+              </div>
+              <h1 className='text-gradient mt-4 text-balance text-3xl font-bold tracking-tight lg:text-5xl'>
+                {data.title}
+              </h1>
+              <p className='mt-4 max-w-2xl text-sm leading-7 text-white/60 lg:text-base'>{data.content}</p>
+              <div className='mt-6 flex flex-wrap items-center gap-3'>
+                <a
+                  href={data.url}
+                  target='_blank'
+                  rel='nofollow noreferrer'
+                  className='inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7C5CFF] to-[#5B8CFF] px-6 text-sm font-semibold text-white shadow-glow transition-all hover:brightness-110'
+                >
+                  {t('visitWebsite')}
+                  <ArrowUpRight className='size-4' />
+                </a>
+                {catalogDate && (
+                  <span className='text-xs text-white/40'>
+                    {copy.checked}: {catalogDate}
+                  </span>
+                )}
+              </div>
+            </div>
+            <a
+              href={data.url}
+              target='_blank'
+              rel='nofollow noreferrer'
+              className='group relative block w-full shrink-0 lg:w-[430px]'
+            >
+              <CoverImage
+                title={data.title}
+                src={data.thumbnail_url || ''}
+                className='aspect-[16/10] w-full rounded-2xl border border-white/10 shadow-card'
+              />
+              <div className='absolute inset-0 z-20 hidden items-center justify-center gap-2 rounded-2xl bg-black/55 text-base font-semibold text-white backdrop-blur-[2px] transition-all duration-200 group-hover:flex'>
+                {t('visitWebsite')}
+                <ArrowUpRight className='size-5' />
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section
+        className='card-surface mx-4 my-6 rounded-2xl p-5 lg:mx-6 lg:my-8 lg:p-6'
+        aria-labelledby='selection-summary'
+      >
+        <h2 id='selection-summary' className='text-lg font-semibold text-white'>
           {copy.summary}
         </h2>
-        <dl className='mt-4 grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-4'>
+        <dl className='mt-5 grid gap-5 text-sm sm:grid-cols-2 lg:grid-cols-4'>
           <div>
-            <dt className='text-white/50'>{copy.category}</dt>
-            <dd className='mt-1'>
-              <Link href={`/category/${data.category_name}`} className='underline'>
-                {data.category_name}
+            <dt className='text-[11px] font-medium uppercase tracking-wider text-white/35'>{copy.category}</dt>
+            <dd className='mt-1.5'>
+              <Link href={`/category/${data.category_name}`} className='text-brand-light hover:underline'>
+                {formatCategoryLabel(data.category_name)}
               </Link>
             </dd>
           </div>
           {tags.length > 0 && (
             <div>
-              <dt className='text-white/50'>{copy.tags}</dt>
-              <dd className='mt-1'>{tags.join(', ')}</dd>
+              <dt className='text-[11px] font-medium uppercase tracking-wider text-white/35'>{copy.tags}</dt>
+              <dd className='mt-1.5 flex flex-wrap gap-1.5'>
+                {tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className='rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-xs text-white/70'
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </dd>
             </div>
           )}
           {data.star_rating > 0 && (
             <div>
-              <dt className='text-white/50'>{copy.rating}</dt>
-              <dd className='mt-1'>{data.star_rating}</dd>
+              <dt className='text-[11px] font-medium uppercase tracking-wider text-white/35'>{copy.rating}</dt>
+              <dd className='mt-1.5 text-white/85'>{data.star_rating}</dd>
             </div>
           )}
           {catalogDate && (
             <div>
-              <dt className='text-white/50'>{copy.cataloged}</dt>
-              <dd className='mt-1'>
+              <dt className='text-[11px] font-medium uppercase tracking-wider text-white/35'>{copy.cataloged}</dt>
+              <dd className='mt-1.5 text-white/85'>
                 <time dateTime={data.collection_time}>{catalogDate}</time>
               </dd>
             </div>
           )}
           <div>
-            <dt className='text-white/50'>{copy.pricing}</dt>
-            <dd className='mt-1'>{copy.pricingValue}</dd>
+            <dt className='text-[11px] font-medium uppercase tracking-wider text-white/35'>{copy.pricing}</dt>
+            <dd className='mt-1.5 text-white/85'>{copy.pricingValue}</dd>
           </div>
         </dl>
       </section>
 
-      <div className='mb-5 px-3 lg:px-0'>
-        <h2 className='my-5 text-2xl text-white/40 lg:my-10'>{t('introduction')}</h2>
-        <MarkdownProse markdown={data.detail || ''} />
+      <div className='px-4 lg:px-6'>
+        <h2 className='text-2xl font-bold tracking-tight text-white lg:text-3xl'>{t('introduction')}</h2>
+        <div className='mt-5'>
+          <MarkdownProse markdown={data.detail || ''} />
+        </div>
       </div>
 
       <section
-        className='mx-3 my-8 rounded-xl border border-white/10 p-5 lg:mx-0'
+        className='card-surface mx-4 my-10 rounded-2xl p-5 lg:mx-6 lg:p-6'
         aria-labelledby='catalog-transparency'
       >
-        <h2 id='catalog-transparency' className='text-xl font-semibold'>
+        <h2 id='catalog-transparency' className='text-lg font-semibold text-white'>
           {copy.trust}
         </h2>
-        <dl className='mt-4 space-y-3 text-sm'>
+        <dl className='mt-5 grid gap-4 text-sm sm:grid-cols-2'>
           <div>
-            <dt className='text-white/50'>{copy.source}</dt>
-            <dd>{copy.sourceValue}</dd>
+            <dt className='text-[11px] font-medium uppercase tracking-wider text-white/35'>{copy.source}</dt>
+            <dd className='mt-1.5 text-white/80'>{copy.sourceValue}</dd>
           </div>
           {catalogDate && (
             <div>
-              <dt className='text-white/50'>{copy.checked}</dt>
-              <dd>{catalogDate}</dd>
+              <dt className='text-[11px] font-medium uppercase tracking-wider text-white/35'>{copy.checked}</dt>
+              <dd className='mt-1.5 text-white/80'>{catalogDate}</dd>
             </div>
           )}
         </dl>
-        <p className='mt-4 text-sm leading-6 text-white/70'>{copy.notVerified}</p>
-        <div className='mt-4 flex flex-wrap gap-4 text-sm underline'>
-          <Link href='/editorial-methodology'>{copy.editorial}</Link>
-          {reportHref && <a href={reportHref}>{copy.report}</a>}
+        <p className='mt-4 text-sm leading-6 text-white/55'>{copy.notVerified}</p>
+        <div className='mt-5 flex flex-wrap gap-4 text-sm font-medium text-brand-light'>
+          <Link href='/editorial-methodology' className='hover:underline'>
+            {copy.editorial}
+          </Link>
+          {reportHref && (
+            <a href={reportHref} className='hover:underline'>
+              {copy.report}
+            </a>
+          )}
         </div>
       </section>
 
       {!!similarTools?.length && (
-        <section className='mx-3 my-10 lg:mx-0' aria-labelledby='similar-tools'>
-          <h2 id='similar-tools' className='text-2xl font-semibold'>
+        <section className='px-4 lg:px-6' aria-labelledby='similar-tools'>
+          <h2 id='similar-tools' className='text-2xl font-bold tracking-tight text-white'>
             {copy.similar}
           </h2>
-          <div className='mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4'>
-            {similarTools.map((tool) => (
-              <WebNavCard key={tool.id} {...tool} />
-            ))}
+          <div className='mt-6'>
+            <WebNavCardList dataList={similarTools} />
           </div>
         </section>
       )}

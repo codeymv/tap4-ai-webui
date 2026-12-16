@@ -1,4 +1,4 @@
-import { SquareArrowOutUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { STARTUP_LIST } from '@/lib/constants';
@@ -12,38 +12,54 @@ export default function DesktopTable() {
 
   return (
     <div className='mb-10 hidden w-full lg:block'>
-      <Table className='border-separate border-spacing-y-3'>
+      <Table className='border-separate border-spacing-y-2'>
         <TableHeader>
-          <TableRow className='tr-rounded h-16 rounded-[4px] border-none bg-[#353746] hover:bg-[#353746]'>
-            <TableHead className='w-[100px] text-2xl font-bold text-white'>{t('da')}</TableHead>
-            <TableHead className='w-[200px] text-2xl font-bold text-white'>{t('website')}</TableHead>
-            <TableHead className='w-[200px] text-2xl font-bold text-white'>{t('tags')}</TableHead>
-            <TableHead className='w-[200px] text-2xl font-bold text-white'>{t('price')}</TableHead>
-            <TableHead className='w-16 text-2xl font-bold text-white'>{t('submission')}</TableHead>
+          <TableRow className='h-12 border-none bg-white/[0.04] hover:bg-white/[0.04]'>
+            <TableHead className='w-[110px] rounded-l-xl px-5 text-xs font-semibold uppercase tracking-wider text-white/45'>
+              {t('da')}
+            </TableHead>
+            <TableHead className='w-[240px] px-5 text-xs font-semibold uppercase tracking-wider text-white/45'>
+              {t('website')}
+            </TableHead>
+            <TableHead className='w-[240px] px-5 text-xs font-semibold uppercase tracking-wider text-white/45'>
+              {t('tags')}
+            </TableHead>
+            <TableHead className='w-[180px] px-5 text-xs font-semibold uppercase tracking-wider text-white/45'>
+              {t('price')}
+            </TableHead>
+            <TableHead className='w-[120px] rounded-r-xl px-5 text-xs font-semibold uppercase tracking-wider text-white/45'>
+              {t('submission')}
+            </TableHead>
           </TableRow>
         </TableHeader>
-        <TableBody className='space-y-3'>
+        <TableBody>
           {STARTUP_LIST.map((item) => (
             <TableRow
-              key={item.DA}
-              className='tr-rounded h-16 rounded-[4px] border-none bg-[#2C2D36] hover:bg-[#353746]'
+              key={`${item.Website}-${item.DA}`}
+              className='card-surface h-16 border-none transition-colors hover:border-brand/30 hover:bg-white/[0.06]'
             >
-              <TableCell className='text-sm'>{item.DA}</TableCell>
-              <TableCell className='text-[18px]'>{item.Website}</TableCell>
-              <TableCell className='flex gap-1'>
-                {item.Tag ? item.Tag.split(',').map((tag) => <TagItem key={tag} title={tag} />) : null}
+              <TableCell className='rounded-l-xl px-5 py-4'>
+                <span className='inline-flex size-9 items-center justify-center rounded-xl border border-brand/25 bg-brand/10 text-sm font-semibold text-brand-light'>
+                  {item.DA}
+                </span>
               </TableCell>
-              <TableCell>
+              <TableCell className='px-5 py-4 text-base font-medium text-white'>{item.Website}</TableCell>
+              <TableCell className='px-5 py-4'>
+                <div className='flex flex-wrap gap-1.5'>
+                  {item.Tag ? item.Tag.split(',').map((tag) => <TagItem key={tag} title={tag} />) : null}
+                </div>
+              </TableCell>
+              <TableCell className='px-5 py-4'>
                 <PriceItem title={item.Price} isFree={item.Price.toLowerCase() === 'free'} />
               </TableCell>
-              <TableCell>
+              <TableCell className='rounded-r-xl px-5 py-4'>
                 <a
                   href={item.URL}
                   target='_blank'
                   rel='noreferrer'
-                  className='flex-center h-10 w-full rounded-[4px] border border-[#686B84] hover:opacity-80'
+                  className='flex-center size-10 rounded-xl border border-white/10 bg-white/[0.04] text-white/60 transition-all hover:border-brand/50 hover:bg-brand/15 hover:text-white'
                 >
-                  <SquareArrowOutUpRight className='text-[#686B84]' />
+                  <ArrowUpRight className='size-4' />
                   <span className='sr-only'>{item.Website}</span>
                 </a>
               </TableCell>

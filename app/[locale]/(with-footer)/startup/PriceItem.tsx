@@ -4,11 +4,11 @@ export default function PriceItem({ title, isFree }: { title: string; isFree: bo
   return (
     <div
       className={cn(
-        'flex-center w-fit gap-1 rounded-[4px] border border-[#686B84] px-[10px] py-[2px] text-sm text-[#686B84]',
-        isFree && 'border-[#2CB65C] text-[#2CB65C]',
+        'flex w-fit items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-white/55',
+        isFree && 'border-emerald-400/25 bg-emerald-400/10 text-emerald-300',
       )}
     >
-      <div className={cn('size-2 rounded-full bg-[#686B84]', isFree && 'bg-[#2CB65C]')} />
+      <div className={cn('size-1.5 rounded-full bg-white/40', isFree && 'bg-emerald-400')} />
       {title}
     </div>
   );

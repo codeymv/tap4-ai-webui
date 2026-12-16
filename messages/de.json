@@ -18,10 +18,12 @@
     "tattoo": "AI Tattoo-Generator",
     "privacy": "Datenschutzrichtlinie",
     "termsConditions": "Nutzungsbedingungen",
-    "contactUs": "Kontaktieren Sie uns"
+    "contactUs": "Kontaktieren Sie uns",
+    "explore": "Entdecken",
+    "editorial": "Redaktionelle Methodik",
+    "legal": "Rechtliches"
   },
   "Faq": {
-    "title": "Häufig gestellte Fragen",
     "1": {
       "question": "Was ist das GetAITools Tools Verzeichnis?",
       "answer": "Das GetAITools Tools Verzeichnis - getaitools.app erstellt ein Verzeichnis von KI-Tools, das Ihnen hilft, Ihre Lieblings-KI-Tools zu finden. Sie können hier KI-Schreibtools, KI-Marketingtools, KI-Paraphrasierungstools, KI-SEO-Tools, KI-Lern-Tools, KI-Generator-Tools, KI-Forschungstools, KI-Kunsttools, KI-Musiktools, KI-Videotools, KI-Coding-Tools, KI-Fototools und mehr finden."
@@ -64,7 +66,8 @@
     "10": {
       "question": "Was sind die Nutzungsrechte der KI-Tools?",
       "answer": "Das GetAITools Tools Verzeichnis ist nur das Verzeichnis für KI-Tools. Die Nutzungsrechte der KI-Tools basieren auf der Website der KI-Tools."
-    }
+    },
+    "title": "Häufig gestellte Fragen"
   },
   "FooterNavigation": {
     "privacyPolicy": {
@@ -121,11 +124,25 @@
     "checkDetail": "Details anzeigen",
     "search": "Suche",
     "result": "Suchergebnis",
-    "empty": "Keine Daten verfügbar"
+    "empty": "Keine Daten verfügbar",
+    "heroBadge": "Kuratiertes AI-Tools-Verzeichnis",
+    "statTools": "AI-Tools",
+    "statCategories": "Kategorien",
+    "statUpdated": "Täglich aktualisiert",
+    "browseCategories": "Nach Kategorie stöbern",
+    "browseCategoriesSub": "Finden Sie das passende AI-Tool für jede Aufgabe und jeden Workflow.",
+    "featured": "Ausgewählte AI-Tools",
+    "featuredSub": "Handverlesene Tools für produktivere Workflows.",
+    "viewAll": "Alle ansehen",
+    "visit": "Besuchen",
+    "categories": "Kategorien",
+    "searchPlaceholder": "AI-Tools, Kategorien oder Anwendungsfälle suchen..."
   },
   "Category": {
     "home": "Startseite",
-    "empty": "Keine Daten verfügbar"
+    "empty": "Keine Daten verfügbar",
+    "toolsCount": "{count} Tools",
+    "relatedGuides": "Ähnliche Ratgeber"
   },
   "Submit": {
     "title": "Reichen Sie Ihr KI-Tool ein",
@@ -136,7 +153,8 @@
     "add": "Hinzufügen",
     "text": "zu Ihrer Website-Startseite, und dann können Sie Ihre Website erfolgreich kostenlos einreichen!",
     "networkError": "Netzwerkfehler",
-    "success": "Erfolg"
+    "success": "Erfolg",
+    "email": "E-Mail"
   },
   "Startup": {
     "title": "Starten Sie Ihren Startup-Launch",

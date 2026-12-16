@@ -1,4 +1,4 @@
-import { SquareArrowOutUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { STARTUP_LIST } from '@/lib/constants';
@@ -10,30 +10,40 @@ export default function MobileTable() {
   const t = useTranslations('Startup.table');
 
   return (
-    <div className='mb-10 space-y-1 lg:hidden'>
-      <div className='flex h-8 items-center justify-between bg-[#353746] px-3 text-xs font-bold'>
+    <div className='mb-10 space-y-3 lg:hidden'>
+      <div className='flex h-10 items-center justify-between rounded-xl bg-white/[0.04] px-4 text-xs font-semibold uppercase tracking-wider text-white/45'>
         <div>{t('website')}</div>
         <div>{t('submission')}</div>
       </div>
-      <div className='flex flex-col gap-1'>
+      <div className='flex flex-col gap-3'>
         {STARTUP_LIST.map((item) => (
-          <div key={item.DA} className='flex min-h-[99px] items-center justify-between bg-[#2C2D36] p-3'>
-            <div className='flex flex-1 flex-col'>
-              <div className='mb-[9px] text-sm'>
-                (DA{item.DA}) {item.Website}
+          <div
+            key={`${item.Website}-${item.DA}`}
+            className='card-surface flex items-center justify-between gap-4 rounded-2xl p-4'
+          >
+            <div className='flex min-w-0 flex-1 flex-col gap-2'>
+              <div className='flex items-center gap-2'>
+                <span className='inline-flex h-7 min-w-7 items-center justify-center rounded-lg border border-brand/25 bg-brand/10 px-1.5 text-xs font-semibold text-brand-light'>
+                  {item.DA}
+                </span>
+                <span className='truncate text-sm font-medium text-white'>{item.Website}</span>
               </div>
-              <div className='mb-[6px] flex flex-wrap gap-1'>
-                {item.Tag ? item.Tag.split(',').map((tag) => <TagItem key={tag} title={tag} />) : null}
-              </div>
+              {item.Tag ? (
+                <div className='flex flex-wrap gap-1.5'>
+                  {item.Tag.split(',').map((tag) => (
+                    <TagItem key={tag} title={tag} />
+                  ))}
+                </div>
+              ) : null}
               <PriceItem title={item.Price} isFree={item.Price.toLowerCase() === 'free'} />
             </div>
             <a
               href={item.URL}
               target='_blank'
               rel='noreferrer'
-              className='flex-center h-[75px] w-9 rounded-[4px] border border-[#686B84] hover:opacity-80'
+              className='flex-center size-11 shrink-0 rounded-xl border border-white/10 bg-white/[0.04] text-white/60 transition-all hover:border-brand/50 hover:bg-brand/15 hover:text-white'
             >
-              <SquareArrowOutUpRight className='text-[#686B84]' />
+              <ArrowUpRight className='size-4' />
               <span className='sr-only'>{item.Website}</span>
             </a>
           </div>

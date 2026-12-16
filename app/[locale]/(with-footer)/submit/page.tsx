@@ -1,5 +1,6 @@
 import React from 'react';
 import { Metadata } from 'next';
+import { Send } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 
@@ -22,10 +23,18 @@ export default function Page() {
   const t = useTranslations('Submit');
 
   return (
-    <div className='mx-auto max-w-pc'>
-      <div className='flex-y-center my-3 flex lg:my-10'>
-        <h1 className='text-5xl font-bold'>{t('title')}</h1>
-        <h2 className='mt-[5px] text-sm font-bold lg:my-3'>{t('subTitle')}</h2>
+    <div className='mx-auto w-full max-w-pc'>
+      <div className='flex flex-col items-center px-4 pt-10 lg:px-6 lg:pt-16'>
+        <span className='inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-1.5 text-xs font-medium text-white/65'>
+          <Send className='size-3.5 text-brand-light' />
+          GetAITools
+        </span>
+        <h1 className='text-gradient mt-5 max-w-3xl text-balance text-center text-3xl font-bold tracking-tight lg:text-5xl'>
+          {t('title')}
+        </h1>
+        <h2 className='mt-4 max-w-2xl text-balance text-center text-sm leading-7 text-white/55 lg:text-base'>
+          {t('subTitle')}
+        </h2>
         <SubmitForm />
       </div>
       <Faq />
