@@ -11,7 +11,7 @@ export default function MobileTable() {
 
   return (
     <div className='mb-10 space-y-3 lg:hidden'>
-      <div className='flex h-10 items-center justify-between rounded-xl bg-white/[0.04] px-4 text-xs font-semibold uppercase tracking-wider text-white/45'>
+      <div className='flex h-10 items-center justify-between rounded-xl bg-white/[0.04] px-4 text-xs font-semibold uppercase tracking-wider text-white/60'>
         <div>{t('website')}</div>
         <div>{t('submission')}</div>
       </div>
@@ -24,6 +24,7 @@ export default function MobileTable() {
             <div className='flex min-w-0 flex-1 flex-col gap-2'>
               <div className='flex items-center gap-2'>
                 <span className='inline-flex h-7 min-w-7 items-center justify-center rounded-lg border border-brand/25 bg-brand/10 px-1.5 text-xs font-semibold text-brand-light'>
+                  <span className='sr-only'>{t('da')} </span>
                   {item.DA}
                 </span>
                 <span className='truncate text-sm font-medium text-white'>{item.Website}</span>

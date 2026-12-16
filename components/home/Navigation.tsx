@@ -32,7 +32,7 @@ export default function Navigation() {
           <Link className='group flex shrink-0 items-center gap-2.5' href='/' title={t('title')}>
             <BaseImage
               src='/images/tap4-ai.svg'
-              alt={t('title')}
+              alt=''
               title={t('title')}
               width={36}
               height={36}
@@ -49,8 +49,9 @@ export default function Navigation() {
                   <Link
                     href={item.href}
                     title={item.code}
+                    aria-current={isActive ? 'page' : undefined}
                     className={cn(
-                      'flex items-center rounded-full px-4 py-2 text-sm font-medium text-white/60 transition-colors hover:bg-white/[0.06] hover:text-white',
+                      'flex items-center rounded-full px-4 py-2 text-sm font-medium text-white/65 transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60',
                       isActive && 'bg-white/[0.08] text-white',
                     )}
                   >
@@ -64,7 +65,7 @@ export default function Navigation() {
             <LocaleSwitcher />
             <Link
               href='/submit'
-              className='hidden h-9 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#7C5CFF] to-[#5B8CFF] px-4 text-sm font-semibold text-white shadow-glow transition-all hover:brightness-110 sm:inline-flex'
+              className='hidden h-9 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#7C5CFF] to-[#5B8CFF] px-4 text-sm font-semibold text-white shadow-glow transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#07070D] sm:inline-flex'
             >
               <Plus className='size-4' />
               {t('submit')}

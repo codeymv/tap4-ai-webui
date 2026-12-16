@@ -54,7 +54,7 @@ export default function SubmitForm({ className }: { className?: string }) {
   };
 
   const inputClassName =
-    'h-11 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 text-sm text-white placeholder:text-white/30 focus-visible:border-brand/60 focus-visible:ring-0 focus-visible:ring-offset-0';
+    'h-11 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 text-sm text-white placeholder:text-white/60 focus-visible:border-brand/60 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-0';
 
   return (
     <Form {...form}>
@@ -111,13 +111,13 @@ export default function SubmitForm({ className }: { className?: string }) {
             type='submit'
             disabled={loading}
             className={cn(
-              'flex-center h-12 w-full gap-2 rounded-xl bg-gradient-to-r from-[#7C5CFF] to-[#5B8CFF] text-center text-sm font-semibold text-white shadow-glow transition-all hover:brightness-110',
+              'flex-center h-12 w-full gap-2 rounded-xl bg-gradient-to-r from-[#7C5CFF] to-[#5B8CFF] text-center text-sm font-semibold text-white shadow-glow transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#07070D]',
               loading && 'cursor-not-allowed opacity-70',
             )}
           >
             {loading ? <Spinning className='size-5' /> : t('submit')}
           </button>
-          <p className='text-xs leading-5 text-white/40'>
+          <p className='text-xs leading-5 text-white/60'>
             {t('add')} <span className='text-white/70'>{WEBSITE_EXAMPLE}</span> {t('text')}
           </p>
         </div>

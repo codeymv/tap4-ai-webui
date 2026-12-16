@@ -1,6 +1,8 @@
 {
   "Common": {
-    "loading": "Cargando..."
+    "loading": "Cargando...",
+    "close": "Cerrar",
+    "backToTop": "Volver arriba"
   },
   "Navigation": {
     "title": "Directorio de Herramientas de IA de GetAITools",
@@ -21,7 +23,8 @@
     "contactUs": "Contáctanos",
     "explore": "Explorar",
     "editorial": "Metodología editorial",
-    "legal": "Legal"
+    "legal": "Legal",
+    "rights": "Todos los derechos reservados."
   },
   "Faq": {
     "1": {
@@ -119,7 +122,6 @@
   "Home": {
     "title": "GetAITools - Descubre las mejores herramientas de IA 2026",
     "subTitle": "Obtén tus herramientas de IA favoritas en el Directorio de Herramientas de IA de GetAITools. La lista de herramientas de IA se actualiza diariamente por GPT-4o. Es gratis enviar aquí para mejorar tu SEO ahora.",
-    "ai-navigate": "Lista de herramientas de IA",
     "exploreMore": "Obtén más herramientas de IA",
     "checkDetail": "Ver detalles",
     "search": "Buscar",
@@ -128,20 +130,20 @@
     "heroBadge": "Directorio de Herramientas de IA",
     "statTools": "Herramientas de IA",
     "statCategories": "Categorías",
-    "statUpdated": "Actualizado a diario",
     "browseCategories": "Explorar por categoría",
     "browseCategoriesSub": "Encuentra la herramienta de IA adecuada para cada tarea y flujo de trabajo.",
-    "featured": "Herramientas de IA destacadas",
-    "featuredSub": "Herramientas seleccionadas para impulsar tu flujo de trabajo.",
+    "featured": "Últimas herramientas de IA",
+    "featuredSub": "Descubre las herramientas de IA más recientes añadidas al directorio.",
     "viewAll": "Ver todo",
     "visit": "Visitar",
-    "categories": "Categorías",
-    "searchPlaceholder": "Busca herramientas de IA, categorías o casos de uso..."
+    "searchPlaceholder": "Busca herramientas de IA, categorías o casos de uso...",
+    "statFrequency": "Frecuencia de actualización",
+    "statDaily": "Diario"
   },
   "Category": {
     "home": "Inicio",
     "empty": "No hay datos disponibles",
-    "toolsCount": "{count} herramientas",
+    "toolsCount": "{count, plural, one {# herramienta} other {# herramientas}}",
     "relatedGuides": "Guías relacionadas"
   },
   "Submit": {

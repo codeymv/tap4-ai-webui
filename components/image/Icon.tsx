@@ -21,8 +21,9 @@ export default function Icon({
       className={cn('h-4 w-4', className)}
       width={width}
       height={height}
-      alt={title || 'icon'}
-      title={title || 'icon'}
+      alt={title || ''}
+      title={title || undefined}
+      aria-hidden={title ? undefined : true}
     />
   );
 }

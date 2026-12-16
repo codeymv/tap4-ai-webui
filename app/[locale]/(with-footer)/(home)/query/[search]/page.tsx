@@ -35,6 +35,7 @@ export default async function Page({ params }: { params: { search?: string } }) 
     listCategories(),
     listTools({ searchDetail: decodeURI(params?.search || ''), order: 'id_desc' }),
   ]);
+  const categoryTitles = Object.fromEntries((categoryList || []).map((item) => [item.name, item.title]));
 
   return (
     <Suspense fallback={<Loading />}>
@@ -54,9 +55,9 @@ export default async function Page({ params }: { params: { search?: string } }) 
           <>
             <h2 className='text-left text-xl font-bold tracking-tight text-white lg:text-2xl'>
               {t('result')}
-              <span className='ml-2 text-sm font-normal text-white/40'>({dataList.length})</span>
+              <span className='ml-2 text-sm font-normal text-white/60'>({dataList.length})</span>
             </h2>
-            <WebNavCardList dataList={dataList!} />
+            <WebNavCardList dataList={dataList!} categoryTitles={categoryTitles} />
           </>
         ) : (
           <div className='card-surface rounded-2xl py-16'>

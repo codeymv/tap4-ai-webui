@@ -1,3 +1,4 @@
+import { HTMLAttributeAnchorTarget } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -6,12 +7,22 @@ import { CONTACT_US_EMAIL } from '@/lib/env';
 
 import BaseImage from '../image/BaseImage';
 
-function InfoLink({ href, title, target, type }: { href: string; title: string; target?: string; type?: string }) {
+function InfoLink({
+  href,
+  title,
+  target,
+  type,
+}: {
+  href: string;
+  title: string;
+  target?: HTMLAttributeAnchorTarget;
+  type?: string;
+}) {
   return (
     <Link
       href={href}
       title={title}
-      className='whitespace-nowrap text-sm text-white/50 transition-colors hover:text-white'
+      className='whitespace-nowrap text-sm text-white/60 transition-colors hover:text-white'
       target={target}
       type={type}
     >
@@ -23,6 +34,7 @@ function InfoLink({ href, title, target, type }: { href: string; title: string; 
 export default function Footer() {
   const t = useTranslations('Footer');
   const navT = useTranslations('Navigation');
+  const year = new Date().getFullYear();
 
   const SupportLinks = [
     {
@@ -101,7 +113,7 @@ export default function Footer() {
             <Link href='/' className='flex items-center gap-2.5'>
               <BaseImage
                 src='/images/tap4-ai.svg'
-                alt={t('title')}
+                alt=''
                 title={t('title')}
                 width={34}
                 height={34}
@@ -109,19 +121,19 @@ export default function Footer() {
               />
               <span className='text-base font-bold tracking-tight text-white'>GetAITools</span>
             </Link>
-            <p className='max-w-xs text-sm leading-6 text-white/50'>{t('subTitle')}</p>
+            <p className='max-w-xs text-sm leading-6 text-white/60'>{t('subTitle')}</p>
             {CONTACT_US_EMAIL && (
               <a
                 href={`mailto:${CONTACT_US_EMAIL}`}
                 className='inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs text-white/60 transition-colors hover:border-brand/40 hover:text-white'
               >
-                <Mail className='size-3.5' />
+                <Mail className='size-3.5' aria-hidden='true' />
                 {CONTACT_US_EMAIL}
               </a>
             )}
           </div>
           <div className='flex flex-col gap-3'>
-            <p className='text-xs font-semibold uppercase tracking-[0.16em] text-white/35'>{t('explore')}</p>
+            <p className='text-xs font-semibold uppercase tracking-[0.16em] text-white/60'>{t('explore')}</p>
             <div className='flex flex-col gap-2.5'>
               {ExploreLinks.map((item) => (
                 <InfoLink key={item.href} href={item.href} title={item.title} />
@@ -129,43 +141,36 @@ export default function Footer() {
             </div>
           </div>
           <div className='flex flex-col gap-3'>
-            <p className='text-xs font-semibold uppercase tracking-[0.16em] text-white/35'>{t('legal')}</p>
+            <p className='text-xs font-semibold uppercase tracking-[0.16em] text-white/60'>{t('legal')}</p>
             <div className='flex flex-col gap-2.5'>
               {INFO_LIST.map((item) => (
                 <InfoLink key={item.href} href={item.href} title={item.title} />
               ))}
-              {CONTACT_US_EMAIL && (
-                <a
-                  href={`mailto:${CONTACT_US_EMAIL}`}
-                  className='whitespace-nowrap text-sm text-white/50 transition-colors hover:text-white'
-                  title={t('contactUs')}
-                >
-                  {t('contactUs')}
-                </a>
-              )}
             </div>
           </div>
           <div className='flex flex-col gap-3'>
-            <p className='text-xs font-semibold uppercase tracking-[0.16em] text-white/35'>{t('support')}</p>
-            <div className='grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2'>
+            <p className='text-xs font-semibold uppercase tracking-[0.16em] text-white/60'>{t('support')}</p>
+            <div className='grid grid-cols-2 gap-x-4 gap-y-2.5'>
               {SupportLinks.map((item) => (
                 <a
                   href={item.href}
                   key={item.href}
                   target='_blank'
                   rel='noreferrer'
-                  className='inline-flex items-center gap-1 text-sm text-white/50 transition-colors hover:text-white'
+                  className='inline-flex items-center gap-1 text-xs text-white/60 transition-colors hover:text-white sm:text-sm'
                   title={item.title}
                 >
                   <span className='truncate'>{item.title}</span>
-                  <ArrowUpRight className='size-3 shrink-0 opacity-50' />
+                  <ArrowUpRight className='size-3 shrink-0 opacity-60' aria-hidden='true' />
                 </a>
               ))}
             </div>
           </div>
         </div>
-        <div className='mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/[0.06] pt-6 text-xs text-white/35 sm:flex-row'>
-          <p>© 2026 GetAITools. All rights reserved.</p>
+        <div className='mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/[0.06] pt-6 text-xs text-white/60 sm:flex-row'>
+          <p>
+            © {year} GetAITools. {t('rights')}
+          </p>
           <p className='text-center sm:text-right'>{t('title')}</p>
         </div>
       </div>

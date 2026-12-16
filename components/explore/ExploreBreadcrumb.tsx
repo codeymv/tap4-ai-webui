@@ -24,7 +24,7 @@ export default function ExploreBreadcrumb({
               {!item.isLast && (
                 <BreadcrumbLink
                   href={item.href}
-                  className='flex items-center gap-1 text-white/45 transition-colors hover:text-white'
+                  className='flex items-center gap-1 text-white/60 transition-colors hover:text-white'
                 >
                   {item.href === '/' && <Home className='size-4' />}
                   {item.title}

@@ -1,6 +1,8 @@
 {
   "Common": {
-    "loading": "加载中..."
+    "loading": "加载中...",
+    "close": "关闭",
+    "backToTop": "回到顶部"
   },
   "Navigation": {
     "title": "最佳的GetAITools工具目录",
@@ -21,7 +23,8 @@
     "contactUs": "联系我们",
     "explore": "探索",
     "editorial": "编辑方法",
-    "legal": "法律条款"
+    "legal": "法律条款",
+    "rights": "保留所有权利。"
   },
   "Faq": {
     "1": {
@@ -119,7 +122,6 @@
   "Home": {
     "title": "GetAITools - 探索最佳AI工具 2026",
     "subTitle": "在GetAITools工具目录中获取您喜欢的AI工具。AI工具列表由GPT-4o每天更新。现在免费提交以增强您的SEO。",
-    "ai-navigate": "AI工具列表",
     "exploreMore": "获取更多AI工具",
     "checkDetail": "查看详情",
     "search": "搜索",
@@ -128,15 +130,15 @@
     "heroBadge": "精选 AI 工具导航",
     "statTools": "AI 工具",
     "statCategories": "分类",
-    "statUpdated": "每日更新",
     "browseCategories": "按分类浏览",
     "browseCategoriesSub": "为每种任务和工作流找到合适的 AI 工具。",
-    "featured": "精选 AI 工具",
-    "featuredSub": "精心挑选，助力你的工作流提效。",
+    "featured": "最新 AI 工具",
+    "featuredSub": "探索最近收录的最新 AI 工具。",
     "viewAll": "查看全部",
     "visit": "访问",
-    "categories": "分类",
-    "searchPlaceholder": "搜索 AI 工具、分类或使用场景..."
+    "searchPlaceholder": "搜索 AI 工具、分类或使用场景...",
+    "statFrequency": "更新频率",
+    "statDaily": "每日"
   },
   "Category": {
     "home": "首页",

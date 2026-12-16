@@ -1,6 +1,8 @@
 {
   "Common": {
-    "loading": "loading..."
+    "loading": "loading...",
+    "close": "Close",
+    "backToTop": "Back to top"
   },
   "Navigation": {
     "title": "Best GetAITools Tools Directory",
@@ -21,7 +23,8 @@
     "contactUs": "Contact Us",
     "explore": "Explore",
     "editorial": "Editorial Methodology",
-    "legal": "Legal"
+    "legal": "Legal",
+    "rights": "All rights reserved."
   },
   "Faq": {
     "1": {
@@ -119,7 +122,6 @@
   "Home": {
     "title": "Discover The Best AI Tools 2026",
     "subTitle": "Get your favorite AI tools in Best GetAITools Tools Directory. AI tools list are updated daily by GPT-4o. It's free to submit here to enhance your SEO now. ",
-    "ai-navigate": "AI Tools List",
     "exploreMore": "Get More AI Tools",
     "checkDetail": "View Detail",
     "search": "Search",
@@ -128,20 +130,20 @@
     "heroBadge": "Curated AI Tools Directory",
     "statTools": "AI Tools",
     "statCategories": "Categories",
-    "statUpdated": "Updated Daily",
     "browseCategories": "Browse by Category",
     "browseCategoriesSub": "Find the right AI tool for every task and workflow.",
-    "featured": "Featured AI Tools",
-    "featuredSub": "Handpicked tools to supercharge your workflow.",
+    "featured": "Latest AI Tools",
+    "featuredSub": "Explore the newest AI tools added to the directory.",
     "viewAll": "View all",
     "visit": "Visit",
-    "categories": "Categories",
-    "searchPlaceholder": "Search AI tools, categories, or use cases..."
+    "searchPlaceholder": "Search AI tools, categories, or use cases...",
+    "statFrequency": "Update frequency",
+    "statDaily": "Daily"
   },
   "Category": {
     "home": "home",
     "empty": "No data available",
-    "toolsCount": "{count} tools",
+    "toolsCount": "{count, plural, one {# tool} other {# tools}}",
     "relatedGuides": "Related guides"
   },
   "Submit": {

@@ -45,6 +45,7 @@ export default async function Page() {
 
   const categories = categoryList || [];
   const tools = navigationList || [];
+  const categoryTitles = Object.fromEntries(categories.map((item) => [item.name, item.title]));
 
   return (
     <div className='relative w-full'>
@@ -57,7 +58,7 @@ export default async function Page() {
             <Sparkles className='size-3.5 text-brand-light' />
             {t('heroBadge')}
           </span>
-          <h1 className='text-gradient mt-6 max-w-4xl text-balance text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl'>
+          <h1 className='text-gradient mt-6 max-w-4xl text-balance text-3xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl'>
             {t('title')}
           </h1>
           <p className='mt-5 max-w-2xl text-balance text-sm leading-7 text-white/55 lg:text-base'>{t('subTitle')}</p>
@@ -71,25 +72,29 @@ export default async function Page() {
               }))}
             />
           </div>
-          <dl className='mt-10 grid w-full max-w-2xl grid-cols-3 gap-3 lg:mt-14 lg:gap-4'>
-            <div className='glass-panel flex flex-col items-center gap-1 rounded-2xl px-3 py-4 lg:py-5'>
-              <dt className='order-2 text-[11px] font-medium uppercase tracking-wider text-white/40 lg:text-xs'>
+          <dl className='mt-10 grid w-full max-w-2xl grid-cols-3 gap-2 sm:gap-3 lg:mt-14 lg:gap-4'>
+            <div className='glass-panel flex min-h-[88px] flex-col items-center justify-center gap-1 rounded-2xl px-1.5 py-4 sm:px-3 lg:py-5'>
+              <dt className='order-2 break-words text-center text-[10px] font-medium uppercase leading-tight tracking-wider text-white/60 sm:text-[11px] lg:text-xs'>
                 {t('statTools')}
               </dt>
-              <dd className='order-1 text-2xl font-bold text-white lg:text-3xl'>{totalTools}+</dd>
+              <dd className='order-1 break-words text-center text-base font-bold leading-tight text-white sm:text-2xl lg:text-3xl'>
+                {totalTools}+
+              </dd>
             </div>
-            <div className='glass-panel flex flex-col items-center gap-1 rounded-2xl px-3 py-4 lg:py-5'>
-              <dt className='order-2 text-[11px] font-medium uppercase tracking-wider text-white/40 lg:text-xs'>
+            <div className='glass-panel flex min-h-[88px] flex-col items-center justify-center gap-1 rounded-2xl px-1.5 py-4 sm:px-3 lg:py-5'>
+              <dt className='order-2 break-words text-center text-[10px] font-medium uppercase leading-tight tracking-wider text-white/60 sm:text-[11px] lg:text-xs'>
                 {t('statCategories')}
               </dt>
-              <dd className='order-1 text-2xl font-bold text-white lg:text-3xl'>{categories.length}</dd>
+              <dd className='order-1 break-words text-center text-base font-bold leading-tight text-white sm:text-2xl lg:text-3xl'>
+                {categories.length}
+              </dd>
             </div>
-            <div className='glass-panel flex flex-col items-center gap-1 rounded-2xl px-3 py-4 lg:py-5'>
-              <dt className='order-2 text-[11px] font-medium uppercase tracking-wider text-white/40 lg:text-xs'>
-                {t('statUpdated')}
+            <div className='glass-panel flex min-h-[88px] flex-col items-center justify-center gap-1 rounded-2xl px-1.5 py-4 sm:px-3 lg:py-5'>
+              <dt className='order-2 break-words text-center text-[10px] font-medium uppercase leading-tight tracking-wider text-white/60 sm:text-[11px] lg:text-xs'>
+                {t('statFrequency')}
               </dt>
-              <dd className='order-1 bg-gradient-to-r from-brand-light to-brand-cyan bg-clip-text text-2xl font-bold text-transparent lg:text-3xl'>
-                24/7
+              <dd className='order-1 max-w-full break-words bg-gradient-to-r from-brand-light to-brand-cyan bg-clip-text text-center text-base font-bold leading-tight text-transparent sm:text-2xl lg:text-3xl'>
+                {t('statDaily')}
               </dd>
             </div>
           </dl>
@@ -104,7 +109,7 @@ export default async function Page() {
                 <h2 id='browse-categories' className='text-2xl font-bold tracking-tight text-white lg:text-3xl'>
                   {t('browseCategories')}
                 </h2>
-                <p className='mt-2 text-sm text-white/50'>{t('browseCategoriesSub')}</p>
+                <p className='mt-2 text-sm text-white/60'>{t('browseCategoriesSub')}</p>
               </div>
             </div>
             <div className='mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4'>
@@ -113,7 +118,7 @@ export default async function Page() {
                   key={item.id}
                   href={`/category/${item.name}`}
                   title={item.title}
-                  className='card-surface group flex items-center gap-3 rounded-2xl p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-glow lg:p-4'
+                  className='card-surface group flex items-center gap-3 rounded-2xl p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-glow motion-reduce:hover:translate-y-0 lg:p-4'
                 >
                   <CategoryIcon label={`${item.name} ${item.title}`} className='size-9 sm:size-10' />
                   <span className='min-w-0 flex-1 text-xs font-medium leading-snug text-white/85 transition-colors group-hover:text-white sm:text-sm'>
@@ -132,7 +137,7 @@ export default async function Page() {
               <h2 id='ai-tools-list' className='text-2xl font-bold tracking-tight text-white lg:text-3xl'>
                 {t('featured')}
               </h2>
-              <p className='mt-2 text-sm text-white/50'>{t('featuredSub')}</p>
+              <p className='mt-2 text-sm text-white/60'>{t('featuredSub')}</p>
             </div>
             <Link
               href='/explore'
@@ -143,7 +148,7 @@ export default async function Page() {
             </Link>
           </div>
           <div className='mt-7'>
-            <WebNavCardList dataList={tools} />
+            <WebNavCardList dataList={tools} categoryTitles={categoryTitles} />
           </div>
           <div className='mt-10 flex justify-center'>
             <Link

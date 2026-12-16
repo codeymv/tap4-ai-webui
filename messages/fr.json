@@ -1,6 +1,8 @@
 {
   "Common": {
-    "loading": "Chargement..."
+    "loading": "Chargement...",
+    "close": "Fermer",
+    "backToTop": "Retour en haut"
   },
   "Navigation": {
     "title": "Répertoire des outils AI de GetAITools",
@@ -21,7 +23,8 @@
     "contactUs": "Contactez-nous",
     "explore": "Explorer",
     "editorial": "Méthodologie éditoriale",
-    "legal": "Mentions légales"
+    "legal": "Mentions légales",
+    "rights": "Tous droits réservés."
   },
   "Faq": {
     "1": {
@@ -119,7 +122,6 @@
   "Home": {
     "title": "GetAITools - Découvrez les meilleurs outils d'IA 2026",
     "subTitle": "Obtenez vos outils IA préférés dans l'annuaire des outils GetAITools. Les listes d'outils IA sont mises à jour quotidiennement par GPT-4o. C'est gratuit de soumettre ici pour améliorer votre SEO maintenant.",
-    "ai-navigate": "Liste des outils IA",
     "exploreMore": "Obtenez plus d'outils IA",
     "checkDetail": "Voir le détail",
     "search": "Recherche",
@@ -128,20 +130,20 @@
     "heroBadge": "Annuaire d'outils IA sélectionnés",
     "statTools": "Outils IA",
     "statCategories": "Catégories",
-    "statUpdated": "Mis à jour quotidiennement",
     "browseCategories": "Parcourir par catégorie",
     "browseCategoriesSub": "Trouvez l'outil IA adapté à chaque tâche et flux de travail.",
-    "featured": "Outils IA à la une",
-    "featuredSub": "Une sélection d’outils pour accélérer votre flux de travail.",
+    "featured": "Derniers outils IA",
+    "featuredSub": "Découvrez les derniers outils IA ajoutés à l'annuaire.",
     "viewAll": "Tout voir",
     "visit": "Visiter",
-    "categories": "Catégories",
-    "searchPlaceholder": "Rechercher des outils IA, catégories ou usages..."
+    "searchPlaceholder": "Rechercher des outils IA, catégories ou usages...",
+    "statFrequency": "Fréquence de mise à jour",
+    "statDaily": "Quotidien"
   },
   "Category": {
     "home": "Accueil",
     "empty": "Aucune donnée disponible",
-    "toolsCount": "{count} outils",
+    "toolsCount": "{count, plural, one {# outil} other {# outils}}",
     "relatedGuides": "Guides associés"
   },
   "Submit": {

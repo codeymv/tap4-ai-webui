@@ -2,7 +2,7 @@
 
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { countTools, getCategory, listTools } from '@/db/queries';
+import { countTools, getCategory, listCategories, listTools } from '@/db/queries';
 
 import { InfoPageSize, RevalidateOneHour } from '@/lib/constants';
 import { languageAlternates } from '@/lib/seo';
@@ -23,11 +23,13 @@ export async function generateMetadata({ params }: { params: { code: string; loc
 }
 
 export default async function Page({ params }: { params: { code: string } }) {
-  const [category, navigationList, count] = await Promise.all([
+  const [category, navigationList, count, categoryList] = await Promise.all([
     getCategory(params.code),
     listTools({ category: params.code, limit: InfoPageSize }),
     countTools(params.code),
+    listCategories(),
   ]);
+  const categoryTitles = Object.fromEntries((categoryList || []).map((item) => [item.name, item.title]));
 
   if (!category) notFound();
 
@@ -39,6 +41,7 @@ export default async function Page({ params }: { params: { code: string } }) {
       total={count!}
       pageSize={InfoPageSize}
       route={`/category/${params.code}`}
+      categoryTitles={categoryTitles}
     />
   );
 }

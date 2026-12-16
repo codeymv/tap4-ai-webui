@@ -19,6 +19,7 @@ export default async function ExploreList({ pageNum }: { pageNum?: string }) {
     listTools({ limit: WEB_PAGE_SIZE, offset: start, order: 'collection_time_desc' }),
     countTools(),
   ]);
+  const categoryTitles = Object.fromEntries((categoryList || []).map((item) => [item.name, item.title]));
 
   return (
     <>
@@ -35,7 +36,7 @@ export default async function ExploreList({ pageNum }: { pageNum?: string }) {
         />
       </div>
       <div className='w-full'>
-        <WebNavCardList dataList={navigationList!} />
+        <WebNavCardList dataList={navigationList!} categoryTitles={categoryTitles} />
         <BasePagination
           currentPage={currentPage}
           pageSize={WEB_PAGE_SIZE}

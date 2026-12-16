@@ -1,6 +1,8 @@
 {
   "Common": {
-    "loading": "読み込み中..."
+    "loading": "読み込み中...",
+    "close": "閉じる",
+    "backToTop": "トップへ戻る"
   },
   "Navigation": {
     "title": "GetAITools ツールディレクトリ",
@@ -21,7 +23,8 @@
     "contactUs": "お問い合わせ",
     "explore": "探索",
     "editorial": "編集方針",
-    "legal": "法的情報"
+    "legal": "法的情報",
+    "rights": "無断転載を禁じます。"
   },
   "Faq": {
     "1": {
@@ -111,7 +114,6 @@
   "Home": {
     "title": "GetAITools - 最高のAIツールを発見 2026",
     "subTitle": "GetAIToolsツールディレクトリでお気に入りのAIツールを入手してください。AIツールリストはGPT-4oによって毎日更新されます。今すぐSEOを強化するためにここで無料で提出できます。",
-    "ai-navigate": "AIツールリスト",
     "exploreMore": "さらに多くのAIツールを入手",
     "checkDetail": "詳細を見る",
     "search": "検索",
@@ -120,15 +122,15 @@
     "heroBadge": "厳選 AI ツールディレクトリ",
     "statTools": "AI ツール",
     "statCategories": "カテゴリ",
-    "statUpdated": "毎日更新",
     "browseCategories": "カテゴリから探す",
     "browseCategoriesSub": "あらゆるタスクとワークフローに最適な AI ツールを見つけましょう。",
-    "featured": "注目の AI ツール",
-    "featuredSub": "ワークフローを加速する厳選ツール。",
+    "featured": "新着 AI ツール",
+    "featuredSub": "ディレクトリに追加された最新の AI ツールを見つけましょう。",
     "viewAll": "すべて見る",
     "visit": "訪問",
-    "categories": "カテゴリ",
-    "searchPlaceholder": "AI ツール、カテゴリ、用途で検索..."
+    "searchPlaceholder": "AI ツール、カテゴリ、用途で検索...",
+    "statFrequency": "更新頻度",
+    "statDaily": "毎日"
   },
   "Category": {
     "home": "ホーム",

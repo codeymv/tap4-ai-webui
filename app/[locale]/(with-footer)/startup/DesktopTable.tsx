@@ -15,19 +15,19 @@ export default function DesktopTable() {
       <Table className='border-separate border-spacing-y-2'>
         <TableHeader>
           <TableRow className='h-12 border-none bg-white/[0.04] hover:bg-white/[0.04]'>
-            <TableHead className='w-[110px] rounded-l-xl px-5 text-xs font-semibold uppercase tracking-wider text-white/45'>
+            <TableHead className='w-[110px] rounded-l-xl px-5 text-xs font-semibold uppercase tracking-wider text-white/60'>
               {t('da')}
             </TableHead>
-            <TableHead className='w-[240px] px-5 text-xs font-semibold uppercase tracking-wider text-white/45'>
+            <TableHead className='w-[240px] px-5 text-xs font-semibold uppercase tracking-wider text-white/60'>
               {t('website')}
             </TableHead>
-            <TableHead className='w-[240px] px-5 text-xs font-semibold uppercase tracking-wider text-white/45'>
+            <TableHead className='w-[240px] px-5 text-xs font-semibold uppercase tracking-wider text-white/60'>
               {t('tags')}
             </TableHead>
-            <TableHead className='w-[180px] px-5 text-xs font-semibold uppercase tracking-wider text-white/45'>
+            <TableHead className='w-[180px] px-5 text-xs font-semibold uppercase tracking-wider text-white/60'>
               {t('price')}
             </TableHead>
-            <TableHead className='w-[120px] rounded-r-xl px-5 text-xs font-semibold uppercase tracking-wider text-white/45'>
+            <TableHead className='w-[120px] rounded-r-xl px-5 text-xs font-semibold uppercase tracking-wider text-white/60'>
               {t('submission')}
             </TableHead>
           </TableRow>

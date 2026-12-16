@@ -1,6 +1,8 @@
 {
   "Common": {
-    "loading": "Wird geladen..."
+    "loading": "Wird geladen...",
+    "close": "Schließen",
+    "backToTop": "Nach oben"
   },
   "Navigation": {
     "title": "GetAITools Tools Verzeichnis",
@@ -21,7 +23,8 @@
     "contactUs": "Kontaktieren Sie uns",
     "explore": "Entdecken",
     "editorial": "Redaktionelle Methodik",
-    "legal": "Rechtliches"
+    "legal": "Rechtliches",
+    "rights": "Alle Rechte vorbehalten."
   },
   "Faq": {
     "1": {
@@ -119,7 +122,6 @@
   "Home": {
     "title": "GetAITools - Entdecken Sie die besten AI-Tools 2026",
     "subTitle": "Holen Sie sich Ihre bevorzugten AI-Tools im GetAITools Tools Directory. AI-Toollisten werden täglich von GPT-4o aktualisiert. Es ist kostenlos, hier einzureichen, um Ihr SEO jetzt zu verbessern.",
-    "ai-navigate": "AI-Tool-Liste",
     "exploreMore": "Weitere AI-Tools erhalten",
     "checkDetail": "Details anzeigen",
     "search": "Suche",
@@ -128,20 +130,20 @@
     "heroBadge": "Kuratiertes AI-Tools-Verzeichnis",
     "statTools": "AI-Tools",
     "statCategories": "Kategorien",
-    "statUpdated": "Täglich aktualisiert",
     "browseCategories": "Nach Kategorie stöbern",
     "browseCategoriesSub": "Finden Sie das passende AI-Tool für jede Aufgabe und jeden Workflow.",
-    "featured": "Ausgewählte AI-Tools",
-    "featuredSub": "Handverlesene Tools für produktivere Workflows.",
+    "featured": "Neueste AI-Tools",
+    "featuredSub": "Entdecken Sie die neuesten AI-Tools im Verzeichnis.",
     "viewAll": "Alle ansehen",
     "visit": "Besuchen",
-    "categories": "Kategorien",
-    "searchPlaceholder": "AI-Tools, Kategorien oder Anwendungsfälle suchen..."
+    "searchPlaceholder": "AI-Tools, Kategorien oder Anwendungsfälle suchen...",
+    "statFrequency": "Aktualisierung",
+    "statDaily": "Täglich"
   },
   "Category": {
     "home": "Startseite",
     "empty": "Keine Daten verfügbar",
-    "toolsCount": "{count} Tools",
+    "toolsCount": "{count, plural, one {# Tool} other {# Tools}}",
     "relatedGuides": "Ähnliche Ratgeber"
   },
   "Submit": {

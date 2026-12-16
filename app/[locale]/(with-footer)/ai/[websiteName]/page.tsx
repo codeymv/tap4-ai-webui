@@ -2,7 +2,7 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Script from 'next/script';
-import { getToolByName, listTools } from '@/db/queries';
+import { getCategory, getToolByName, listTools } from '@/db/queries';
 import { ArrowUpRight, Star } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
@@ -57,12 +57,17 @@ export default async function Page({
   const data = await getToolByName(websiteName);
   if (!data) notFound();
 
-  const similarTools = await listTools({
-    category: data.category_name,
-    excludeId: data.id,
-    limit: 4,
-    order: 'collection_time_desc',
-  });
+  const [similarTools, category] = await Promise.all([
+    listTools({
+      category: data.category_name,
+      excludeId: data.id,
+      limit: 4,
+      order: 'collection_time_desc',
+    }),
+    getCategory(data.category_name),
+  ]);
+  const categoryTitle = category?.title || formatCategoryLabel(data.category_name);
+  const categoryTitles = { [data.category_name]: categoryTitle };
   const copy = detailCopy[getIntentLocale(locale)];
   const tags =
     data.tag_name
@@ -114,7 +119,7 @@ export default async function Page({
         dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
       <nav
-        className='flex flex-wrap items-center gap-2 px-4 pt-6 text-sm text-white/45 lg:px-6'
+        className='flex flex-wrap items-center gap-2 px-4 pt-6 text-sm text-white/60 lg:px-6'
         aria-label='Breadcrumb'
       >
         <Link href='/' className='transition-colors hover:text-white'>
@@ -122,7 +127,7 @@ export default async function Page({
         </Link>
         <span aria-hidden='true'>/</span>
         <Link href={`/category/${data.category_name}`} className='transition-colors hover:text-white'>
-          {formatCategoryLabel(data.category_name)}
+          {categoryTitle}
         </Link>
         <span aria-hidden='true'>/</span>
         <span className='text-white/80'>{data.title}</span>
@@ -139,7 +144,7 @@ export default async function Page({
                   href={`/category/${data.category_name}`}
                   className='rounded-full border border-brand/30 bg-brand/15 px-3 py-1 text-xs font-medium text-brand-light transition-colors hover:bg-brand/25'
                 >
-                  {formatCategoryLabel(data.category_name)}
+                  {categoryTitle}
                 </Link>
                 {data.star_rating > 0 && (
                   <span className='inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-white/70'>
@@ -163,28 +168,19 @@ export default async function Page({
                   <ArrowUpRight className='size-4' />
                 </a>
                 {catalogDate && (
-                  <span className='text-xs text-white/40'>
+                  <span className='text-xs text-white/60'>
                     {copy.checked}: {catalogDate}
                   </span>
                 )}
               </div>
             </div>
-            <a
-              href={data.url}
-              target='_blank'
-              rel='nofollow noreferrer'
-              className='group relative block w-full shrink-0 lg:w-[430px]'
-            >
+            <div className='relative block w-full shrink-0 lg:w-[430px]'>
               <CoverImage
                 title={data.title}
                 src={data.thumbnail_url || ''}
                 className='aspect-[16/10] w-full rounded-2xl border border-white/10 shadow-card'
               />
-              <div className='absolute inset-0 z-20 hidden items-center justify-center gap-2 rounded-2xl bg-black/55 text-base font-semibold text-white backdrop-blur-[2px] transition-all duration-200 group-hover:flex'>
-                {t('visitWebsite')}
-                <ArrowUpRight className='size-5' />
-              </div>
-            </a>
+            </div>
           </div>
         </div>
       </section>
@@ -198,16 +194,16 @@ export default async function Page({
         </h2>
         <dl className='mt-5 grid gap-5 text-sm sm:grid-cols-2 lg:grid-cols-4'>
           <div>
-            <dt className='text-[11px] font-medium uppercase tracking-wider text-white/35'>{copy.category}</dt>
+            <dt className='text-[11px] font-medium uppercase tracking-wider text-white/60'>{copy.category}</dt>
             <dd className='mt-1.5'>
               <Link href={`/category/${data.category_name}`} className='text-brand-light hover:underline'>
-                {formatCategoryLabel(data.category_name)}
+                {categoryTitle}
               </Link>
             </dd>
           </div>
           {tags.length > 0 && (
             <div>
-              <dt className='text-[11px] font-medium uppercase tracking-wider text-white/35'>{copy.tags}</dt>
+              <dt className='text-[11px] font-medium uppercase tracking-wider text-white/60'>{copy.tags}</dt>
               <dd className='mt-1.5 flex flex-wrap gap-1.5'>
                 {tags.map((tag) => (
                   <span
@@ -222,20 +218,20 @@ export default async function Page({
           )}
           {data.star_rating > 0 && (
             <div>
-              <dt className='text-[11px] font-medium uppercase tracking-wider text-white/35'>{copy.rating}</dt>
+              <dt className='text-[11px] font-medium uppercase tracking-wider text-white/60'>{copy.rating}</dt>
               <dd className='mt-1.5 text-white/85'>{data.star_rating}</dd>
             </div>
           )}
           {catalogDate && (
             <div>
-              <dt className='text-[11px] font-medium uppercase tracking-wider text-white/35'>{copy.cataloged}</dt>
+              <dt className='text-[11px] font-medium uppercase tracking-wider text-white/60'>{copy.cataloged}</dt>
               <dd className='mt-1.5 text-white/85'>
                 <time dateTime={data.collection_time}>{catalogDate}</time>
               </dd>
             </div>
           )}
           <div>
-            <dt className='text-[11px] font-medium uppercase tracking-wider text-white/35'>{copy.pricing}</dt>
+            <dt className='text-[11px] font-medium uppercase tracking-wider text-white/60'>{copy.pricing}</dt>
             <dd className='mt-1.5 text-white/85'>{copy.pricingValue}</dd>
           </div>
         </dl>
@@ -257,12 +253,12 @@ export default async function Page({
         </h2>
         <dl className='mt-5 grid gap-4 text-sm sm:grid-cols-2'>
           <div>
-            <dt className='text-[11px] font-medium uppercase tracking-wider text-white/35'>{copy.source}</dt>
+            <dt className='text-[11px] font-medium uppercase tracking-wider text-white/60'>{copy.source}</dt>
             <dd className='mt-1.5 text-white/80'>{copy.sourceValue}</dd>
           </div>
           {catalogDate && (
             <div>
-              <dt className='text-[11px] font-medium uppercase tracking-wider text-white/35'>{copy.checked}</dt>
+              <dt className='text-[11px] font-medium uppercase tracking-wider text-white/60'>{copy.checked}</dt>
               <dd className='mt-1.5 text-white/80'>{catalogDate}</dd>
             </div>
           )}
@@ -286,7 +282,7 @@ export default async function Page({
             {copy.similar}
           </h2>
           <div className='mt-6'>
-            <WebNavCardList dataList={similarTools} />
+            <WebNavCardList dataList={similarTools} categoryTitles={categoryTitles} />
           </div>
         </section>
       )}

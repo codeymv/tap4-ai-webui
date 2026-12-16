@@ -18,7 +18,7 @@ export default function Page() {
             {t('title')}
           </h1>
           <h2 className='max-w-3xl text-balance text-sm leading-7 text-white/55 lg:text-base'>{t('subTitle')}</h2>
-          <p className='mt-1 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-xs text-white/45'>
+          <p className='mt-1 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-xs text-white/60'>
             {t('updateTime')} {formatTime(new Date().setDate(new Date().getDate() - 1), 'YYYY-MM-DD')}
           </p>
         </div>

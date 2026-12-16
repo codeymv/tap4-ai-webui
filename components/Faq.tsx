@@ -24,7 +24,7 @@ export default function Faq() {
   return (
     <section className='mx-auto w-full max-w-pc px-4 py-12 lg:px-6 lg:py-16'>
       <div className='mb-8 flex flex-col items-center gap-3 text-center'>
-        <span className='rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium uppercase tracking-[0.16em] text-white/45'>
+        <span className='rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium uppercase tracking-[0.16em] text-white/60'>
           FAQ
         </span>
         <h2 className='text-gradient text-2xl font-bold tracking-tight lg:text-3xl'>{t('title')}</h2>
@@ -43,7 +43,7 @@ export default function Faq() {
             </div>
             <div className='mt-3 space-y-1.5 pl-10'>
               {entry.answers.map((answer) => (
-                <p key={answer} className='text-sm leading-6 text-white/50'>
+                <p key={answer} className='text-sm leading-6 text-white/60'>
                   {answer}
                 </p>
               ))}

@@ -2,10 +2,11 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Script from 'next/script';
-import { listTools } from '@/db/queries';
+import { getCategory, listTools } from '@/db/queries';
 
 import { getIntentLocale, getIntentPage, intentCopy, intentPages, interpolate } from '@/lib/intent-pages';
 import { languageAlternates, localizedUrl, safeJsonLd } from '@/lib/seo';
+import { formatCategoryLabel } from '@/lib/utils';
 import WebNavCardList from '@/components/webNav/WebNavCardList';
 
 export const revalidate = 21600;
@@ -41,7 +42,13 @@ export default async function IntentPage({ params }: { params: { locale: string;
   const copy = intentCopy[locale];
   const name = page.labels[locale];
   const title = interpolate(copy.title, name);
-  const tools = await listTools({ category: page.category, limit: 12, order: 'collection_time_desc' });
+  const [tools, category] = await Promise.all([
+    listTools({ category: page.category, limit: 12, order: 'collection_time_desc' }),
+    getCategory(page.category),
+  ]);
+  const categoryTitles = {
+    [page.category]: category?.title || formatCategoryLabel(page.category),
+  };
   const path = `/best/${page.slug}`;
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -71,15 +78,15 @@ export default async function IntentPage({ params }: { params: { locale: string;
       <header className='mx-auto flex max-w-3xl flex-col items-center gap-4 text-center'>
         <h1 className='text-gradient text-balance text-3xl font-bold tracking-tight lg:text-5xl'>{title}</h1>
         <p className='text-sm leading-7 text-white/60 lg:text-base'>{copy.intro}</p>
-        <p className='text-sm leading-7 text-white/45'>{copy.catalogNote}</p>
+        <p className='text-sm leading-7 text-white/60'>{copy.catalogNote}</p>
       </header>
 
       {tools?.length ? (
         <section className='mt-12' aria-label={name}>
-          <WebNavCardList dataList={tools} />
+          <WebNavCardList dataList={tools} categoryTitles={categoryTitles} />
         </section>
       ) : (
-        <p className='mt-10 text-center text-white/50'>{copy.empty}</p>
+        <p className='mt-10 text-center text-white/60'>{copy.empty}</p>
       )}
 
       <section className='glass-panel mx-auto mt-14 max-w-3xl rounded-2xl p-6 lg:p-8'>

@@ -17,6 +17,7 @@ export default function Content({
   total,
   pageSize,
   route,
+  categoryTitles,
 }: {
   headerTitle: string;
   navigationList: WebNavigation[];
@@ -24,6 +25,7 @@ export default function Content({
   total: number;
   pageSize: number;
   route: string;
+  categoryTitles?: Record<string, string>;
 }) {
   const t = useTranslations('Category');
   const locale = getIntentLocale(useLocale());
@@ -50,13 +52,13 @@ export default function Content({
             <CategoryIcon label={headerTitle} className='size-14 rounded-2xl' iconClassName='size-7' />
             <div>
               <h1 className='text-gradient text-3xl font-bold tracking-tight lg:text-5xl'>{headerTitle}</h1>
-              <p className='mt-2 text-sm text-white/45'>{t('toolsCount', { count: total })}</p>
+              <p className='mt-2 text-sm text-white/60'>{t('toolsCount', { count: total })}</p>
             </div>
           </div>
         </div>
         {relatedIntents.length > 0 && (
           <nav className='flex flex-wrap items-center gap-2' aria-label={t('relatedGuides')}>
-            <span className='mr-1 text-xs font-medium uppercase tracking-wider text-white/35'>
+            <span className='mr-1 text-xs font-medium uppercase tracking-wider text-white/60'>
               {t('relatedGuides')}
             </span>
             {relatedIntents.map((intent) => (
@@ -74,7 +76,7 @@ export default function Content({
       <div className='pb-4'>
         {navigationList && !!navigationList?.length ? (
           <>
-            <WebNavCardList dataList={navigationList} />
+            <WebNavCardList dataList={navigationList} categoryTitles={categoryTitles} />
             <div className='my-8 flex items-center justify-center lg:my-12'>
               <BasePagination
                 currentPage={currentPage}
