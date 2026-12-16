@@ -6,6 +6,7 @@ import { CircleChevronRight } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
 import { RevalidateOneHour } from '@/lib/constants';
+import { BASE_URL } from '@/lib/env';
 import Faq from '@/components/Faq';
 import SearchForm from '@/components/home/SearchForm';
 import WebNavCardList from '@/components/webNav/WebNavCardList';
@@ -21,7 +22,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   });
 
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL as string),
+    metadataBase: new URL(BASE_URL),
     title: t('title'),
     description: t('description'),
     keywords: t('keywords'),
