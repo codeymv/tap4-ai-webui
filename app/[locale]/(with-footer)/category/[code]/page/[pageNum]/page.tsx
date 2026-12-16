@@ -38,7 +38,8 @@ export async function generateMetadata({
   const t = await getTranslations({ locale: params.locale, namespace: 'Metadata.category' });
   const categoryLabel = getCategoryLabel(category.name, category.title, params.locale);
   const count = await countTools(params.code);
-  const title = t('pageTitle', { category: categoryLabel, page });
+  const titleKey = /^(AI|KI|ИИ)/i.test(categoryLabel) ? 'pageTitleShort' : 'pageTitle';
+  const title = t(titleKey, { category: categoryLabel, page });
   const description = t('description', { category: categoryLabel, count });
   const path = `/category/${params.code}/page/${page}`;
 
@@ -91,7 +92,8 @@ export default async function Page({
   const faqT = await getTranslations({ locale: params.locale, namespace: 'Faq' });
   const categoryT = await getTranslations({ locale: params.locale, namespace: 'Category' });
   const catalogT = await getTranslations({ locale: params.locale, namespace: 'Catalog' });
-  const title = t('pageTitle', { category: headerTitle, page: currentPage });
+  const titleKey = /^(AI|KI|ИИ)/i.test(headerTitle) ? 'pageTitleShort' : 'pageTitle';
+  const title = t(titleKey, { category: headerTitle, page: currentPage });
   const description = t('description', { category: headerTitle, count: count || 0 });
   const path = `/category/${params.code}`;
   const jsonLd = jsonLdGraph([

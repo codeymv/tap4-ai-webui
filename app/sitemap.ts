@@ -1,5 +1,5 @@
 import { type MetadataRoute } from 'next';
-import { countTools, getLatestCollectionTimes, listCategories, listSitemapTools } from '@/db/queries';
+import { countTools, getLatestCollectionTimes, listCategoriesWithCounts, listSitemapTools } from '@/db/queries';
 import { locales } from '@/i18n';
 
 import { InfoPageSize } from '@/lib/constants';
@@ -32,11 +32,12 @@ async function fetchAllTools(offset = 0): Promise<SitemapTool[]> {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [{ overall, byCategory }, categories, toolCount] = await Promise.all([
+  const [{ overall, byCategory }, allCategories, toolCount] = await Promise.all([
     getLatestCollectionTimes(),
-    listCategories(),
+    listCategoriesWithCounts(),
     countTools(),
   ]);
+  const categories = (allCategories || []).filter((category) => category.tool_count > 0);
   const latestOverall = toDate(overall);
 
   const routes: Route[] = [
@@ -65,28 +66,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     );
   }
 
-  await Promise.all(
-    (categories || []).map(async (category) => {
-      const latest = toDate(byCategory[category.name]) || latestOverall;
+  categories.forEach((category) => {
+    const latest = toDate(byCategory[category.name]) || latestOverall;
+    routes.push(
+      withDate({ path: `/category/${category.name}`, changeFrequency: 'daily' as const, priority: 0.8 }, latest),
+    );
+    const pageCount = Math.ceil(category.tool_count / InfoPageSize);
+    for (let page = 2; page <= pageCount; page += 1) {
       routes.push(
-        withDate({ path: `/category/${category.name}`, changeFrequency: 'daily' as const, priority: 0.8 }, latest),
+        withDate(
+          {
+            path: `/category/${category.name}/page/${page}`,
+            changeFrequency: 'daily' as const,
+            priority: 0.6,
+          },
+          latest,
+        ),
       );
-      const count = await countTools(category.name);
-      const pageCount = Math.ceil(count / InfoPageSize);
-      for (let page = 2; page <= pageCount; page += 1) {
-        routes.push(
-          withDate(
-            {
-              path: `/category/${category.name}/page/${page}`,
-              changeFrequency: 'daily' as const,
-              priority: 0.6,
-            },
-            latest,
-          ),
-        );
-      }
-    }),
-  );
+    }
+  });
 
   const tools = await fetchAllTools();
   tools.forEach((tool) =>

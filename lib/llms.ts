@@ -38,6 +38,7 @@ async function buildSharedSections() {
   const faqEntries = buildFaqEntries(faqEn);
 
   const categoriesSection = categoryList
+    .filter((category) => category.tool_count > 0)
     .map(
       (category) =>
         `- ${getCategoryLabel(category.name, category.title, 'en')} (${category.tool_count} tools): ${localizedUrl('en', `/category/${category.name}`)}`,
@@ -79,6 +80,7 @@ export async function buildLlmsText() {
 - Startup launch directory: ${localizedUrl('en', '/startup')}
 - Editorial methodology: ${localizedUrl('en', '/editorial-methodology')}
 - Sitemap: ${localizedUrl('en', '/sitemap.xml')}
+- Full directory (llms-full.txt): ${localizedUrl('en', '/llms-full.txt')}
 
 ## Categories
 

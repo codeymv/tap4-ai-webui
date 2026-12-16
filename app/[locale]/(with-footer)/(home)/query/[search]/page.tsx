@@ -22,7 +22,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   });
 
   return {
-    title: t('title'),
+    title: { absolute: t('title') },
     description: t('description'),
     keywords: t('keywords'),
     robots: { index: false, follow: true },

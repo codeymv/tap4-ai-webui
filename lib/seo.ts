@@ -108,7 +108,7 @@ export function organizationJsonLd() {
 export function websiteJsonLd(locale: string, description: string) {
   return {
     '@type': 'WebSite',
-    '@id': `${localizedUrl(locale)}#website`,
+    '@id': `${localizedUrl(locale)}/#website`,
     name: SITE_NAME,
     url: localizedUrl(locale),
     description,

@@ -29,47 +29,44 @@
   },
   "Faq": {
     "1": {
-      "question": "Was ist das GetAITools Tools Verzeichnis?",
-      "answer": "Das GetAITools Tools Verzeichnis - getaitools.app erstellt ein Verzeichnis von KI-Tools, das Ihnen hilft, Ihre Lieblings-KI-Tools zu finden. Sie können hier KI-Schreibtools, KI-Marketingtools, KI-Paraphrasierungstools, KI-SEO-Tools, KI-Lern-Tools, KI-Generator-Tools, KI-Forschungstools, KI-Kunsttools, KI-Musiktools, KI-Videotools, KI-Coding-Tools, KI-Fototools und mehr finden."
+      "question": "Was ist GetAITools?",
+      "answer": "GetAITools ist ein Verzeichnis von KI-Tools, geordnet nach Kategorien und Anwendungsfällen. Einträge fassen Anbieterwebsites und öffentlich verfügbare Seiteninhalte zusammen."
     },
     "2": {
-      "question": "Wie finde ich Ihre KI-Tools im GetAITools Tools Verzeichnis?",
-      "answer-1": "1. Öffnen Sie getaitools.app.",
-      "answer-2": "2. Erkunden Sie die KI-Tools im GetAITools Tools Verzeichnis.",
-      "answer-3": "3. Klicken Sie auf die KI-Tools, die Sie benötigen, um die Details zu erhalten und besuchen Sie sie."
+      "question": "Wie finde ich ein KI-Tool?",
+      "answer": "Durchsuchen Sie Kategorien, die Suche oder die Ratgeber für die besten KI-Tools. Auf der Toolseite finden Sie eine Zusammenfassung und den Link zum Anbieter."
     },
     "3": {
-      "question": "Was sind die Hauptmerkmale des GetAITools Tools Verzeichnisses?",
-      "answer-1": "1. Kostenloses KI-Tools Verzeichnis: Es ist kostenlos, Ihre Lieblings-KI-Tools hier zu finden.",
-      "answer-2": "2. Startup-Liste: Die kostenlose Startupliste für KI-Tools-Entwickler."
+      "question": "Sind die Bewertungen Nutzerrezensionen?",
+      "answer": "Nein. Katalogbewertungen sind redaktionelle Bewertungen von GetAITools, keine Nutzer- oder Drittanbieterbewertungen. Funktionen und Preise beim Anbieter prüfen."
     },
     "4": {
-      "question": "Ist es kostenlos, KI-Tools im GetAITools Tools Verzeichnis einzureichen?",
-      "answer": "Ja, es ist derzeit kostenlos. Aber Sie sollten einen Backlink für das GetAITools Tools Verzeichnis teilen!"
+      "question": "Wie oft wird der Katalog aktualisiert?",
+      "answer": "Der Katalog wird regelmäßig aktualisiert. Jede Toolseite zeigt ein Katalogdatum für Aufnahme oder Aktualisierung."
     },
     "5": {
-      "question": "Welche Kategorien von KI-Tools unterstützt das GetAITools Tools Verzeichnis?",
-      "answer": "Wir werden später alle Arten von KI-Tools unterstützen. Bitte warten Sie ein paar Tage."
+      "question": "Wie werden die Inhalte erstellt?",
+      "answer": "Beschreibungen fassen Anbieterwebsites und öffentliche Seiteninhalte zusammen. GetAITools beansprucht keine unabhängige Prüfung; aktuelle Funktionen, Preise und Bedingungen beim Anbieter prüfen."
     },
     "6": {
-      "question": "Wie oft wird die Liste der KI-Tools im GetAITools Verzeichnis aktualisiert?",
-      "answer": "Die Liste der KI-Tools wird täglich aktualisiert."
+      "question": "Kann ich ein KI-Tool einreichen?",
+      "answer": "Ja. Nutzen Sie die Seite „Einreichen“, um ein Tool vorzuschlagen. Einsendungen werden vor der Aufnahme geprüft."
     },
     "7": {
-      "question": "Unterstützt es hier GPT-4o oder Sora AI?",
-      "answer": "Sie können das GPT-4o oder Sora AI Tool hier bekommen. Hier ist die Einführung von GPT-4o und Sora Video, und Sie können die Website der Tools besuchen."
+      "question": "Wie melde ich Änderungen oder veraltete Angaben?",
+      "answer": "Nutzen Sie auf der Detailseite den Link „Dieses Tool aktualisieren“ oder melden Sie dort veraltete Informationen."
     },
     "8": {
-      "question": "Fehlerbehebung",
-      "answer": "Wenn die Inhalte nicht angezeigt werden, versuchen Sie es mit einem anderen Browser oder löschen Sie Ihren Cache. Wenn die Probleme weiterhin bestehen, kontaktieren Sie uns unter geekymv2024@gmail.com."
+      "question": "Warum weichen Angaben von der Anbieterseite ab?",
+      "answer": "Anbieter ändern Funktionen, Preise und Verfügbarkeit häufig. Katalogdaten können veraltet sein; entscheidungsrelevante Angaben auf der Anbieterseite prüfen."
     },
     "9": {
-      "question": "Wie wird der Inhalt des GetAITools Verzeichnisses generiert?",
-      "answer": "Der Inhalt der Beschreibung der KI-Tools wird von GPT-4o von OpenAI generiert."
+      "question": "Sind alle KI-Tools gelistet?",
+      "answer": "Der Katalog deckt viele Kategorien ab und wächst weiter. Fehlende Tools können über die Seite „Einreichen“ vorgeschlagen werden."
     },
     "10": {
-      "question": "Was sind die Nutzungsrechte der KI-Tools?",
-      "answer": "Das GetAITools Tools Verzeichnis ist nur das Verzeichnis für KI-Tools. Die Nutzungsrechte der KI-Tools basieren auf der Website der KI-Tools."
+      "question": "Was gilt für Links zu externen Websites?",
+      "answer": "Toolseiten verlinken auf Anbieterwebsites. GetAITools ist ein unabhängiges Verzeichnis und nicht verantwortlich für Inhalte, Preise oder Datenschutzpraktiken Dritter."
     },
     "title": "Häufig gestellte Fragen"
   },
@@ -207,7 +204,9 @@
       "title": "Beste {category} KI-Tools (2026)",
       "pageTitle": "Beste {category} KI-Tools (2026) – Seite {page}",
       "description": "Durchsuchen Sie {count} {category} KI-Tools im GetAITools-Verzeichnis. Vergleichen Sie Katalogbeschreibungen, Tags und Katalogdaten und prüfen Sie Funktionen und Preise beim Anbieter.",
-      "intro": "Entdecken Sie {count} KI-Tools in der Kategorie {category}. Vergleichen Sie Optionen für typische Anwendungsfälle, Tags und Katalogdaten; die Einträge sind nach Katalogdatum oder Katalogbewertung sortiert. Details bitte auf der Anbieterseite prüfen."
+      "intro": "Entdecken Sie {count} KI-Tools in der Kategorie {category}. Vergleichen Sie Optionen für typische Anwendungsfälle, Tags und Katalogdaten; die Einträge sind nach Katalogdatum oder Katalogbewertung sortiert. Details bitte auf der Anbieterseite prüfen.",
+      "titleShort": "Beste {category} (2026)",
+      "pageTitleShort": "Beste {category} (2026) – Seite {page}"
     },
     "privacy": {
       "title": "Datenschutzerklärung",

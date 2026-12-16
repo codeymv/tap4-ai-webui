@@ -29,47 +29,44 @@
   },
   "Faq": {
     "1": {
-      "question": "O que é o Diretório de Ferramentas de IA do GetAITools?",
-      "answer": "O Diretório de Ferramentas de IA do GetAITools - getaitools.app está construindo um diretório de ferramentas de IA que ajuda você a obter suas ferramentas de IA favoritas. Você pode obter ferramentas de escrita de IA, ferramentas de marketing de IA, ferramentas de parafraseamento de IA, ferramentas de SEO de IA, ferramentas de estudo de IA, ferramentas de geração de IA, ferramentas de pesquisa de IA, ferramentas de arte de IA, ferramentas de música de IA, ferramentas de vídeo de IA, ferramentas de codificação de IA, ferramentas de foto de IA e muito mais aqui."
+      "question": "O que é o GetAITools?",
+      "answer": "O GetAITools é um diretório de ferramentas de IA organizado por categoria e caso de uso. As fichas resumem sites de fornecedores e conteúdo público."
     },
     "2": {
-      "question": "Como encontrar suas ferramentas de IA no diretório de ferramentas de IA do GetAITools?",
-      "answer-1": "1. Abra getaitools.app.",
-      "answer-2": "2. Explore as ferramentas de IA no diretório de ferramentas de IA do GetAITools.",
-      "answer-3": "3. Clique nas ferramentas de IA que você precisa para obter detalhes e visitá-las."
+      "question": "Como encontro uma ferramenta de IA?",
+      "answer": "Explore as categorias, use a busca ou consulte os guias. Abra a página da ferramenta para ver o resumo e visitar o fornecedor."
     },
     "3": {
-      "question": "Quais são os principais recursos do Diretório de Ferramentas de IA do GetAITools?",
-      "answer-1": "1. Diretório de Ferramentas de IA Grátis: É grátis encontrar suas ferramentas de IA favoritas aqui.",
-      "answer-2": "2. Lista de Inicialização: A lista de inicialização gratuita para desenvolvedores de ferramentas de IA."
+      "question": "As avaliações são comentários de usuários?",
+      "answer": "Não. As avaliações do catálogo são editoriais do GetAITools, não comentários de usuários nem de terceiros. Confirme recursos e preços com cada fornecedor."
     },
     "4": {
-      "question": "É gratuito enviar ferramentas de IA para o Diretório de Ferramentas de IA do GetAITools?",
-      "answer": "Sim, é grátis atualmente. Mas você deve compartilhar o backlink para o Diretório de Ferramentas de IA do GetAITools!"
+      "question": "Com que frequência o catálogo é atualizado?",
+      "answer": "O catálogo é atualizado regularmente. Cada página mostra uma data de catálogo indicando quando o item foi incluído ou atualizado."
     },
     "5": {
-      "question": "Qual é a lista de categorias de Ferramentas de IA que o Diretório de Ferramentas de IA do GetAITools suporta?",
-      "answer": "Vamos apoiar todos os tipos de Ferramentas de IA mais tarde. Por favor, aguarde alguns dias."
+      "question": "Como o conteúdo das fichas é gerado?",
+      "answer": "As descrições resumem sites de fornecedores e conteúdo público. O GetAITools não afirma verificação independente; confirme recursos, preços e termos atuais com o fornecedor."
     },
     "6": {
-      "question": "Qual é a frequência para a atualização de ferramentas de IA no Diretório de IA do GetAITools?",
-      "answer": "A lista de ferramentas de IA será atualizada diariamente."
+      "question": "Posso enviar uma ferramenta de IA?",
+      "answer": "Sim. Use a página Enviar para sugerir uma ferramenta. As sugestões são analisadas antes da publicação."
     },
     "7": {
-      "question": "Ele suporta o GPT-4o ou Sora AI aqui?",
-      "answer": "Você pode obter a ferramenta GPT-4o ou Sora AI aqui. Aqui está a introdução do vídeo GPT-4o e Sora, e você pode visitar o site das ferramentas."
+      "question": "Como sugiro uma atualização ou informo dados desatualizados?",
+      "answer": "Use o link “Atualizar esta ferramenta” na página de detalhes para enviar alterações ou relatar informações desatualizadas."
     },
     "8": {
-      "question": "Resolução de problemas",
-      "answer": "Se o conteúdo não estiver aparecendo, tente um navegador diferente, limpe seu cache. Se os problemas persistirem, entre em contato conosco em geekymv2024@gmail.com."
+      "question": "Por que os dados diferem do site do fornecedor?",
+      "answer": "Fornecedores alteram recursos, preços e disponibilidade com frequência. Os dados do catálogo podem estar defasados; confirme detalhes importantes no site do fornecedor."
     },
     "9": {
-      "question": "Como o conteúdo do Diretório de IA do GetAITools é gerado?",
-      "answer": "O conteúdo da descrição das ferramentas de IA é gerado pelo GPT-4o da OpenAI."
+      "question": "Todas as ferramentas de IA estão listadas?",
+      "answer": "O catálogo cobre muitas categorias e continua crescendo. Se faltar uma ferramenta, envie-a pela página Enviar."
     },
     "10": {
-      "question": "Quais são os direitos de uso das ferramentas de IA?",
-      "answer": "O Diretório de Ferramentas de IA do GetAITools é apenas o Diretório de IA para ferramentas de IA. Os direitos de uso das ferramentas de IA são baseados no site das ferramentas de IA."
+      "question": "E os links para sites externos?",
+      "answer": "As páginas das ferramentas apontam para sites de fornecedores. O GetAITools é um diretório independente e não se responsabiliza por conteúdo, preços ou práticas de privacidade de terceiros."
     },
     "title": "Perguntas Frequentes"
   },
@@ -207,7 +204,9 @@
       "title": "Melhores ferramentas de IA de {category} (2026)",
       "pageTitle": "Melhores ferramentas de IA de {category} (2026) – Página {page}",
       "description": "Explore {count} ferramentas de IA de {category} no diretório GetAITools. Compare descrições, tags e datas do catálogo e confirme recursos e preços com cada fornecedor.",
-      "intro": "Descubra {count} ferramentas de IA catalogadas em {category}. Compare opções por casos de uso, tags e datas do catálogo; a lista é ordenada por data ou avaliação do catálogo. Confirme os detalhes no site de cada fornecedor."
+      "intro": "Descubra {count} ferramentas de IA catalogadas em {category}. Compare opções por casos de uso, tags e datas do catálogo; a lista é ordenada por data ou avaliação do catálogo. Confirme os detalhes no site de cada fornecedor.",
+      "titleShort": "Melhores {category} (2026)",
+      "pageTitleShort": "Melhores {category} (2026) – Página {page}"
     },
     "privacy": {
       "title": "Política de Privacidade",

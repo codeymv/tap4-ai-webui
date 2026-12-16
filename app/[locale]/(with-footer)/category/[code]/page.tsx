@@ -32,7 +32,8 @@ export async function generateMetadata({ params }: { params: { code: string; loc
 
   const t = await getTranslations({ locale: params.locale, namespace: 'Metadata.category' });
   const categoryLabel = getCategoryLabel(category.name, category.title, params.locale);
-  const title = t('title', { category: categoryLabel });
+  const titleKey = /^(AI|KI|ИИ)/i.test(categoryLabel) ? 'titleShort' : 'title';
+  const title = t(titleKey, { category: categoryLabel });
   const description = t('description', { category: categoryLabel, count });
   const path = `/category/${params.code}`;
 
@@ -40,6 +41,7 @@ export async function generateMetadata({ params }: { params: { code: string; loc
     title,
     description,
     alternates: languageAlternates(params.locale, path),
+    ...(count === 0 ? { robots: { index: false, follow: true } } : {}),
     ...socialMetadata({ locale: params.locale, path, title, description }),
   };
 }
@@ -74,7 +76,8 @@ export default async function Page({
   const faqT = await getTranslations({ locale: params.locale, namespace: 'Faq' });
   const categoryT = await getTranslations({ locale: params.locale, namespace: 'Category' });
   const catalogT = await getTranslations({ locale: params.locale, namespace: 'Catalog' });
-  const title = t('title', { category: headerTitle });
+  const titleKey = /^(AI|KI|ИИ)/i.test(headerTitle) ? 'titleShort' : 'title';
+  const title = t(titleKey, { category: headerTitle });
   const description = t('description', { category: headerTitle, count: count || 0 });
   const intro = t('intro', { category: headerTitle, count: count || 0 });
   const path = `/category/${params.code}`;

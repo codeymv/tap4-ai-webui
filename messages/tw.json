@@ -29,47 +29,44 @@
   },
   "Faq": {
     "1": {
-      "question": "GetAITools工具目錄是什麼？",
-      "answer": "GetAITools工具目錄 - getaitools.app正在建立一個AI工具目錄，幫助您獲取您喜愛的AI工具。您可以在這裡找到AI寫作工具、AI營銷工具、AI改寫工具、AI SEO工具、AI學習工具、AI生成工具、AI研究工具、AI藝術工具、AI音樂工具、AI視頻工具、AI編碼工具、AI照片工具等。"
+      "question": "GetAITools 是什麼？",
+      "answer": "GetAITools 是依分類和使用情境整理的 AI 工具目錄。收錄內容摘要自服務商網站及公開頁面資訊。"
     },
     "2": {
-      "question": "如何在GetAITools工具目錄中找到您的AI工具？",
-      "answer-1": "1. 打開getaitools.app。",
-      "answer-2": "2. 在GetAITools工具目錄中探索AI工具。",
-      "answer-3": "3. 點擊您需要的AI工具以獲取詳情並訪問它。"
+      "question": "如何尋找 AI 工具？",
+      "answer": "可以瀏覽分類、使用搜尋框或查看最佳 AI 工具指南。進入工具詳情頁查看摘要並前往服務商網站。"
     },
     "3": {
-      "question": "GetAITools工具目錄的主要功能是什麼？",
-      "answer-1": "1. 免費的AI工具目錄：在這裡免費找到您喜愛的AI工具。",
-      "answer-2": "2. 創業公司列表：為AI工具開發者提供免費的創業公司列表。"
+      "question": "目錄評分是使用者評價嗎？",
+      "answer": "不是。目錄評分是 GetAITools 的編輯評分，並非使用者評價或第三方評價。請向服務商確認功能和價格。"
     },
     "4": {
-      "question": "提交AI工具到GetAITools工具目錄是免費的嗎？",
-      "answer": "是的，目前是免費的。但您應該分享GetAITools工具目錄的反向連結！"
+      "question": "目錄多久更新一次？",
+      "answer": "目錄會定期更新。每個工具頁面都會顯示收錄或更新日期。"
     },
     "5": {
-      "question": "GetAITools工具目錄支持哪些類別的AI工具？",
-      "answer": "我們將來會支持所有類型的AI工具。請稍候幾天。"
+      "question": "收錄內容如何產生？",
+      "answer": "描述內容摘要自服務商網站和公開頁面。GetAITools 不聲稱已經獨立驗證，請前往服務商網站確認最新功能、價格和條款。"
     },
     "6": {
-      "question": "GetAITools目錄的AI工具更新頻率是多少？",
-      "answer": "AI工具列表將每天更新。"
+      "question": "可以提交 AI 工具嗎？",
+      "answer": "可以。請透過提交頁面推薦工具，我們會在審核後收錄。"
     },
     "7": {
-      "question": "這裡支持GPT-4o或Sora AI嗎？",
-      "answer": "您可以在這裡找到GPT-4o或Sora AI工具。這裡有GPT-4o和Sora的介紹視頻，您可以訪問這些工具的網站。"
+      "question": "如何建議更新或回報過時資訊？",
+      "answer": "請在詳情頁點擊「更新此工具」提交修改建議，或在同一頁面回報過時資訊。"
     },
     "8": {
-      "question": "故障排除",
-      "answer": "如果內容未顯示，請嘗試使用其他瀏覽器，清除緩存。如果問題仍然存在，請通過geekymv2024@gmail.com聯繫我們。"
+      "question": "為什麼內容與服務商網站不一致？",
+      "answer": "服務商可能頻繁調整功能、價格和可用性，目錄資訊可能存在延遲。關鍵資訊請以服務商網站為準。"
     },
     "9": {
-      "question": "GetAITools目錄的內容是如何生成的？",
-      "answer": "AI工具描述的內容由OpenAI的GPT-4o生成。"
+      "question": "是否收錄了所有 AI 工具？",
+      "answer": "目錄涵蓋多個分類並持續補充。如果發現遺漏的工具，可以透過提交頁面推薦。"
     },
     "10": {
-      "question": "AI工具的使用權限是什麼？",
-      "answer": "GetAITools工具目錄只是AI工具的目錄。AI工具的使用權限基於AI工具的網站。"
+      "question": "外部網站連結如何處理？",
+      "answer": "工具頁面會連結到服務商網站。GetAITools 是獨立目錄，不對第三方內容、價格或隱私做法負責。"
     },
     "title": "常見問題"
   },
@@ -207,7 +204,9 @@
       "title": "2026 年最佳 {category} AI 工具",
       "pageTitle": "2026 年最佳 {category} AI 工具 – 第 {page} 頁",
       "description": "在 GetAITools 目錄中瀏覽 {count} 款 {category} AI 工具，比較目錄描述、標籤和收錄時間，並前往服務商網站確認功能與價格。",
-      "intro": "本頁收錄 {category} 分類下的 {count} 款 AI 工具，可依使用情境、標籤和收錄時間進行比較，並支援依收錄時間或目錄評分排序。詳情請以各服務商網站為準。"
+      "intro": "本頁收錄 {category} 分類下的 {count} 款 AI 工具，可依使用情境、標籤和收錄時間進行比較，並支援依收錄時間或目錄評分排序。詳情請以各服務商網站為準。",
+      "titleShort": "2026 年最佳 {category}",
+      "pageTitleShort": "2026 年最佳 {category} – 第 {page} 頁"
     },
     "privacy": {
       "title": "隱私權政策",

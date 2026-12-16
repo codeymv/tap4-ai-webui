@@ -29,47 +29,44 @@
   },
   "Faq": {
     "1": {
-      "question": "Qu'est-ce que le Répertoire des outils AI de GetAITools ?",
-      "answer": "Le Répertoire des outils AI de GetAITools - getaitools.app est en train de construire un répertoire d'outils AI pour vous aider à obtenir vos outils AI préférés. Vous pouvez y trouver des outils d'écriture AI, des outils de marketing AI, des outils de réécriture AI, des outils SEO AI, des outils d'apprentissage AI, des outils de génération AI, des outils de recherche AI, des outils artistiques AI, des outils de musique AI, des outils vidéo AI, des outils de codage AI, des outils photo AI, etc."
+      "question": "Qu’est-ce que GetAITools ?",
+      "answer": "GetAITools est un annuaire d’outils IA organisé par catégorie et cas d’usage. Les fiches résument les sites des fournisseurs et des contenus publics."
     },
     "2": {
-      "question": "Comment trouver votre outil AI dans le Répertoire des outils AI de GetAITools ?",
-      "answer-1": "1. Ouvrez getaitools.app.",
-      "answer-2": "2. Explorez les outils AI dans le Répertoire des outils AI de GetAITools.",
-      "answer-3": "3. Cliquez sur l'outil AI dont vous avez besoin pour obtenir les détails et y accéder."
+      "question": "Comment trouver un outil IA ?",
+      "answer": "Parcourez les catégories, utilisez la recherche ou consultez les guides. Ouvrez une fiche pour voir le résumé et visiter le site du fournisseur."
     },
     "3": {
-      "question": "Quelles sont les principales caractéristiques du Répertoire des outils AI de GetAITools ?",
-      "answer-1": "1. Répertoire d'outils AI gratuit : trouvez gratuitement vos outils AI préférés ici.",
-      "answer-2": "2. Liste des startups : liste gratuite pour les développeurs d'outils AI."
+      "question": "Les notes sont-elles des avis d’utilisateurs ?",
+      "answer": "Non. Les notes du catalogue sont des notes éditoriales de GetAITools, pas des avis d’utilisateurs ni de tiers. Vérifiez fonctions et tarifs auprès du fournisseur."
     },
     "4": {
-      "question": "La soumission d'outils AI au Répertoire des outils AI de GetAITools est-elle gratuite ?",
-      "answer": "Oui, actuellement c'est gratuit. Mais vous devez partager le lien retour du Répertoire des outils AI de GetAITools !"
+      "question": "À quelle fréquence le catalogue est-il mis à jour ?",
+      "answer": "Le catalogue est mis à jour régulièrement. Chaque fiche indique une date de catalogue correspondant à l’ajout ou à l’actualisation."
     },
     "5": {
-      "question": "Quelles catégories d'outils AI sont prises en charge par le Répertoire des outils AI de GetAITools ?",
-      "answer": "Nous allons prendre en charge tous les types d'outils AI à l'avenir. Veuillez patienter quelques jours."
+      "question": "Comment le contenu des fiches est-il généré ?",
+      "answer": "Les descriptions résument les sites des fournisseurs et des contenus publics. GetAITools ne revendique pas de vérification indépendante ; vérifiez fonctions, tarifs et conditions auprès du fournisseur."
     },
     "6": {
-      "question": "Quelle est la fréquence de mise à jour des outils AI dans le Répertoire des outils AI de GetAITools ?",
-      "answer": "La liste des outils AI sera mise à jour quotidiennement."
+      "question": "Puis-je soumettre un outil IA ?",
+      "answer": "Oui. Utilisez la page Soumettre pour proposer un outil. Les soumissions sont examinées avant publication."
     },
     "7": {
-      "question": "GPT-4o ou Sora AI sont-ils pris en charge ici ?",
-      "answer": "Vous pouvez obtenir des outils GPT-4o ou Sora AI ici. Il y a des vidéos d'introduction de GPT-4o et Sora, et vous pouvez accéder aux sites web des outils."
+      "question": "Comment suggérer une mise à jour ou signaler une information obsolète ?",
+      "answer": "Utilisez le lien « Mettre à jour cet outil » sur la fiche pour envoyer des modifications ou signaler une information obsolète."
     },
     "8": {
-      "question": "Dépannage",
-      "answer": "Si le contenu n'apparaît pas, essayez un autre navigateur et effacez le cache. Si le problème persiste, contactez-nous à : geekymv2024@gmail.com."
+      "question": "Pourquoi les informations diffèrent-elles du site du fournisseur ?",
+      "answer": "Les fournisseurs modifient souvent fonctions, tarifs et disponibilité. Les données du catalogue peuvent être en retard ; confirmez les points importants sur le site du fournisseur."
     },
     "9": {
-      "question": "Comment le contenu du Répertoire des outils AI de GetAITools est-il généré ?",
-      "answer": "Le contenu descriptif des outils AI est généré par GPT-4o d'OpenAI."
+      "question": "Tous les outils IA sont-ils référencés ?",
+      "answer": "Le catalogue couvre de nombreuses catégories et s’enrichit continuellement. Si un outil manque, proposez-le via la page Soumettre."
     },
     "10": {
-      "question": "Quelles sont les autorisations d'utilisation des outils AI ?",
-      "answer": "Le Répertoire des outils AI de GetAITools est simplement un répertoire d'outils AI. Les autorisations d'utilisation des outils AI sont basées sur le site web de l'outil AI."
+      "question": "Et les liens vers des sites externes ?",
+      "answer": "Les fiches renvoient vers les sites des fournisseurs. GetAITools est un annuaire indépendant et n’est pas responsable des contenus, tarifs ou pratiques de confidentialité de tiers."
     },
     "title": "FAQ"
   },
@@ -207,7 +204,9 @@
       "title": "Meilleurs outils IA de {category} (2026)",
       "pageTitle": "Meilleurs outils IA de {category} (2026) – Page {page}",
       "description": "Parcourez {count} outils IA de {category} dans l’annuaire GetAITools. Comparez descriptions, tags et dates du catalogue, puis vérifiez fonctions et tarifs auprès de chaque fournisseur.",
-      "intro": "Découvrez {count} outils IA référencés dans {category}. Comparez les options selon les cas d’usage, les tags et les dates du catalogue ; la liste est triée par date ou note du catalogue. Vérifiez les détails sur le site de chaque fournisseur."
+      "intro": "Découvrez {count} outils IA référencés dans {category}. Comparez les options selon les cas d’usage, les tags et les dates du catalogue ; la liste est triée par date ou note du catalogue. Vérifiez les détails sur le site de chaque fournisseur.",
+      "titleShort": "Meilleurs {category} (2026)",
+      "pageTitleShort": "Meilleurs {category} (2026) – Page {page}"
     },
     "privacy": {
       "title": "Politique de confidentialité",

@@ -8,6 +8,7 @@ const intlMiddleware = createMiddleware({
   locales,
   defaultLocale: 'en',
   localePrefix,
+  alternateLinks: false,
 });
 
 export default intlMiddleware;
