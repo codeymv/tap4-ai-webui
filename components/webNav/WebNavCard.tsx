@@ -21,7 +21,7 @@ export default function WebNavCard({
   const category = categoryLabel || (category_name ? formatCategoryLabel(category_name) : '');
 
   return (
-    <article className='card-surface group relative flex h-full flex-col overflow-hidden rounded-2xl shadow-card transition-all duration-300 focus-within:border-brand/40 hover:-translate-y-1 hover:border-brand/40 hover:shadow-glow motion-reduce:hover:translate-y-0'>
+    <article className='card-surface group relative flex h-full flex-col overflow-hidden rounded-2xl shadow-card transition-all duration-300 focus-within:border-brand/40 focus-within:ring-2 focus-within:ring-brand/60 hover:-translate-y-1 hover:border-brand/40 hover:shadow-glow motion-reduce:hover:translate-y-0'>
       <div className='relative block overflow-hidden'>
         <CoverImage
           src={thumbnail_url || ''}
@@ -29,7 +29,7 @@ export default function WebNavCard({
           className='aspect-[16/10] w-full transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transform-none'
         />
         {category && (
-          <span className='absolute left-3 top-3 z-20 max-w-[70%] truncate rounded-full border border-white/10 bg-black/50 px-2.5 py-1 text-[11px] font-medium text-white/80 backdrop-blur-md'>
+          <span className='pointer-events-none absolute left-3 top-3 z-20 max-w-[70%] truncate rounded-full border border-white/10 bg-black/50 px-2.5 py-1 text-[11px] font-medium text-white/80 backdrop-blur-md'>
             {category}
           </span>
         )}

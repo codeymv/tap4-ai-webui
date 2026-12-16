@@ -54,8 +54,16 @@ export default function NavigationDrawer({ open, setOpen }: { open: boolean; set
       }
     };
 
+    const desktopQuery = window.matchMedia('(min-width: 1024px)');
+    const onDesktopChange = (event: MediaQueryListEvent) => {
+      if (event.matches) handleClose();
+    };
+    desktopQuery.addEventListener('change', onDesktopChange);
+    if (desktopQuery.matches) handleClose();
+
     document.addEventListener('keydown', onKeyDown);
     return () => {
+      desktopQuery.removeEventListener('change', onDesktopChange);
       document.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = previousOverflow;
       previousFocus?.focus?.();
