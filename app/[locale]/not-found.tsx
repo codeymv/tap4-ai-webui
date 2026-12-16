@@ -1,7 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
-import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+
+import { Link } from '@/app/navigation';
 
 export default function NotFound() {
   const t = useTranslations('NotFound');

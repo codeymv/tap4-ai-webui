@@ -1,12 +1,12 @@
 'use client';
 
-import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Pagination from 'rc-pagination';
 
 import { cn } from '@/lib/utils';
 import { objToQueryStr } from '@/lib/utils/stringUtils';
+import { Link } from '@/app/navigation';
 
 type BasePaginationProps = {
   route: string;

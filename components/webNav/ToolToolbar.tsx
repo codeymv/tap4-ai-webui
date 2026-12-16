@@ -1,9 +1,9 @@
-import Link from 'next/link';
 import { Clock3, LayoutGrid, List, Star } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { buildCatalogHref, ToolSort, ToolView } from '@/lib/catalog';
 import { cn } from '@/lib/utils';
+import { Link } from '@/app/navigation';
 
 export default function ToolToolbar({
   sort,

@@ -1,5 +1,4 @@
 /* eslint-disable react/jsx-props-no-spreading */
-import Link from 'next/link';
 import { CategoryWithCount } from '@/db/queries';
 import { WebNavigation } from '@/db/types';
 import { ArrowRight, Plus, Star } from 'lucide-react';
@@ -16,6 +15,7 @@ import CoverImage from '@/components/image/CoverImage';
 import BasePagination from '@/components/page/BasePagination';
 import ToolToolbar from '@/components/webNav/ToolToolbar';
 import WebNavCardList from '@/components/webNav/WebNavCardList';
+import { Link } from '@/app/navigation';
 
 export default function Content({
   headerTitle,

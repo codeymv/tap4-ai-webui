@@ -1,12 +1,12 @@
 /* eslint-disable react/jsx-no-target-blank */
 
-import Link from 'next/link';
 import { WebNavigation } from '@/db/types';
 import { ArrowUpRight, ChevronDown, Star } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { formatCategoryLabel } from '@/lib/utils';
 import CoverImage from '@/components/image/CoverImage';
+import { Link } from '@/app/navigation';
 
 export default function WebNavRow({
   name,

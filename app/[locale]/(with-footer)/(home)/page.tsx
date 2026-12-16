@@ -1,6 +1,5 @@
 import { Metadata } from 'next';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
 import { countTools, listCategoriesWithCounts, listTools } from '@/db/queries';
 import { ArrowRight, Plus, Sparkles, Star } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
@@ -25,6 +24,7 @@ import SearchForm from '@/components/home/SearchForm';
 import CoverImage from '@/components/image/CoverImage';
 import ToolToolbar from '@/components/webNav/ToolToolbar';
 import WebNavCardList from '@/components/webNav/WebNavCardList';
+import { Link } from '@/app/navigation';
 
 import { TagList } from './Tag';
 

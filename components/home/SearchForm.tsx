@@ -1,7 +1,6 @@
 'use client';
 
 /* eslint-disable react/jsx-props-no-spreading */
-import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Search } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -11,6 +10,7 @@ import { z } from 'zod';
 import { cn } from '@/lib/utils';
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
+import { useRouter } from '@/app/navigation';
 
 const FormSchema = z.object({
   search: z.string(),

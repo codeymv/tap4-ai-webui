@@ -1,9 +1,9 @@
 import { HTMLAttributeAnchorTarget } from 'react';
-import Link from 'next/link';
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { CONTACT_US_EMAIL } from '@/lib/env';
+import { Link } from '@/app/navigation';
 
 import BaseImage from '../image/BaseImage';
 

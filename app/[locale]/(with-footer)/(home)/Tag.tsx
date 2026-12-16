@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from '@/app/navigation';
 
 export function TagItem({ children }: { children: React.ReactNode }) {
   return (

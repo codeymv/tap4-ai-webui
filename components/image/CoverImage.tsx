@@ -19,7 +19,7 @@ export default function CoverImage({ className, compact = false, imageClassName,
 
   useEffect(() => setFailed(false), [src]);
 
-  const initial = title.trim().charAt(0).toUpperCase() || 'AI';
+  const initial = Array.from(title.trim())[0]?.toUpperCase() || 'AI';
 
   return (
     <div

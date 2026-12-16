@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { countTools, listCategoriesWithCounts } from '@/db/queries';
 import { ArrowRight, LayoutGrid } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
@@ -22,6 +21,7 @@ import {
 import CategoryIcon from '@/components/CategoryIcon';
 import ExploreBreadcrumb from '@/components/explore/ExploreBreadcrumb';
 import Faq from '@/components/Faq';
+import { Link } from '@/app/navigation';
 
 export const revalidate = RevalidateOneHour * 6;
 
