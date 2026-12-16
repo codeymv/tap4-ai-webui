@@ -4,6 +4,10 @@ export const NAV_LINKS = [
     href: '/explore',
   },
   {
+    code: 'categories',
+    href: '/category',
+  },
+  {
     code: 'submit',
     href: '/submit',
   },

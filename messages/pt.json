@@ -10,7 +10,8 @@
     "submit": "Enviar",
     "newtools": "Novas Ferramentas",
     "startup": "Inicialização",
-    "menu": "menu"
+    "menu": "menu",
+    "categories": "Categorias"
   },
   "Footer": {
     "title": "GetAITools Diretório de Ferramentas de IA",
@@ -156,7 +157,8 @@
     "text": "para a página inicial do seu site. Em seguida, você pode enviar seu site com sucesso gratuitamente!",
     "networkError": "Erro de rede",
     "success": "sucesso",
-    "email": "E-mail"
+    "email": "E-mail",
+    "updateHint": "Você está sugerindo uma atualização para uma ferramenta existente. Vamos revisar os detalhes antes de alterar a listagem."
   },
   "Startup": {
     "title": "Inicie o Lançamento da sua Startup",
@@ -196,6 +198,51 @@
     },
     "submit": {
       "title": "Envie sua ferramenta de IA e obtenha Tráfego | Diretório de IA do GetAITools"
+    },
+    "categories": {
+      "title": "Navegue por categorias de ferramentas de IA | GetAITools Directory",
+      "description": "Explore todas as categorias de ferramentas de IA e veja quantas há em cada uma."
     }
+  },
+  "Catalog": {
+    "sortBy": "Ordenar ferramentas",
+    "sortLatest": "Recentes",
+    "sortTopRated": "Melhor avaliadas",
+    "viewMode": "Visualização",
+    "viewGrid": "Grade",
+    "viewList": "Lista",
+    "filterByTag": "Filtrar por tag",
+    "allTags": "Todas",
+    "topRated": "Melhor avaliadas",
+    "topRatedSub": "As maiores avaliações do catálogo em todo o diretório.",
+    "categories": "Categorias",
+    "viewAllCategories": "Todas as categorias",
+    "browseCategories": "Navegue pelas categorias de ferramentas de IA",
+    "browseCategoriesSub": "Explore todas as categorias do diretório e veja quantas ferramentas cada uma contém.",
+    "categoryTools": "{count, plural, one {# ferramenta} other {# ferramentas}}",
+    "latestTools": "Ferramentas de IA mais recentes",
+    "latestToolsSub": "As adições mais recentes ao catálogo, atualizadas diariamente.",
+    "topRatedIn": "Melhor avaliadas em {category}",
+    "relatedCategories": "Categorias relacionadas",
+    "submitTitle": "Tem uma ferramenta de IA para compartilhar?",
+    "submitBody": "Envie-a para o diretório e ajude mais pessoas a descobri-la.",
+    "submitAction": "Enviar uma ferramenta",
+    "whatIs": "O que é {title}?",
+    "clearFilter": "Limpar filtro",
+    "filteredBy": "Filtrado por",
+    "tags": "Tags",
+    "noTools": "Nenhuma ferramenta corresponde a este filtro.",
+    "sections": "Seções",
+    "updateTool": "Atualizar esta ferramenta",
+    "overview": "Visão geral",
+    "features": "Principais recursos",
+    "useCases": "Casos de uso",
+    "howTo": "Como usar",
+    "pricing": "Preços",
+    "faq": "Perguntas frequentes",
+    "moreDetails": "Mais detalhes",
+    "alternatives": "Alternativas",
+    "ratingValue": "{rating} / 5",
+    "rank": "Posição {rank}"
   }
 }

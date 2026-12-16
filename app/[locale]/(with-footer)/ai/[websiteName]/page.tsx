@@ -3,10 +3,11 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Script from 'next/script';
 import { getCategory, getToolByName, listTools } from '@/db/queries';
-import { ArrowUpRight, Star } from 'lucide-react';
+import { ArrowUpRight, Pencil, Star } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
 import detailCopy from '@/lib/detail-copy';
+import { DetailSectionKey, parseDetailSections, SECTION_ANCHORS } from '@/lib/detail-sections';
 import { CONTACT_US_EMAIL } from '@/lib/env';
 import { getIntentLocale } from '@/lib/intent-pages';
 import { languageAlternates, localizedUrl, safeJsonLd } from '@/lib/seo';
@@ -54,6 +55,7 @@ export default async function Page({
   params: { locale: string; websiteName: string };
 }) {
   const t = await getTranslations({ locale, namespace: 'Startup.detail' });
+  const catalogT = await getTranslations({ locale, namespace: 'Catalog' });
   const data = await getToolByName(websiteName);
   if (!data) notFound();
 
@@ -110,6 +112,24 @@ export default async function Page({
   const reportHref = CONTACT_US_EMAIL
     ? `mailto:${CONTACT_US_EMAIL}?subject=${encodeURIComponent(`Outdated tool: ${data.title}`)}&body=${encodeURIComponent(detailUrl)}`
     : null;
+  const detailSections = parseDetailSections(data.detail);
+  const sectionTitles: Record<DetailSectionKey, string> = {
+    overview: catalogT('overview'),
+    features: catalogT('features'),
+    useCases: catalogT('useCases'),
+    howTo: catalogT('howTo'),
+    pricing: catalogT('pricing'),
+    faq: catalogT('faq'),
+    other: catalogT('moreDetails'),
+  };
+  const anchorItems = [
+    ...detailSections.map((section) => ({
+      id: SECTION_ANCHORS[section.key],
+      label: sectionTitles[section.key],
+    })),
+    ...(similarTools?.length ? [{ id: 'alternatives', label: catalogT('alternatives') }] : []),
+  ];
+  const updateHref = `/submit?website=${encodeURIComponent(data.title)}&url=${encodeURIComponent(data.url)}&mode=update`;
 
   return (
     <div className='w-full pb-6'>
@@ -165,8 +185,15 @@ export default async function Page({
                   className='inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7C5CFF] to-[#5B8CFF] px-6 text-sm font-semibold text-white shadow-glow transition-all hover:brightness-110'
                 >
                   {t('visitWebsite')}
-                  <ArrowUpRight className='size-4' />
+                  <ArrowUpRight className='size-4' aria-hidden='true' />
                 </a>
+                <Link
+                  href={updateHref}
+                  className='inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-5 text-sm font-medium text-white/80 transition-colors hover:border-brand/40 hover:bg-brand/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60'
+                >
+                  <Pencil className='size-4' aria-hidden='true' />
+                  {catalogT('updateTool')}
+                </Link>
                 {catalogDate && (
                   <span className='text-xs text-white/60'>
                     {copy.checked}: {catalogDate}
@@ -184,6 +211,26 @@ export default async function Page({
           </div>
         </div>
       </section>
+
+      {anchorItems.length > 0 && (
+        <nav
+          aria-label={catalogT('sections')}
+          className='sticky top-16 z-30 mx-4 mt-6 border-y border-white/[0.06] bg-[#07070D]/85 backdrop-blur-xl lg:mx-6 lg:rounded-2xl lg:border lg:px-2'
+        >
+          <ul className='no-scrollbar flex items-center gap-1 overflow-x-auto py-2'>
+            {anchorItems.map((item) => (
+              <li key={item.id} className='shrink-0'>
+                <a
+                  href={`#${item.id}`}
+                  className='inline-flex h-8 items-center rounded-full px-3.5 text-xs font-medium text-white/65 transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60'
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       <section
         className='card-surface mx-4 my-6 rounded-2xl p-5 lg:mx-6 lg:my-8 lg:p-6'
@@ -237,12 +284,28 @@ export default async function Page({
         </dl>
       </section>
 
-      <div className='px-4 lg:px-6'>
-        <h2 className='text-2xl font-bold tracking-tight text-white lg:text-3xl'>{t('introduction')}</h2>
-        <div className='mt-5'>
-          <MarkdownProse markdown={data.detail || ''} />
+      {detailSections.length > 0 && (
+        <div className='flex flex-col gap-10 px-4 lg:gap-12 lg:px-6'>
+          {detailSections.map((section) => {
+            const headingId = `${SECTION_ANCHORS[section.key]}-heading`;
+            return (
+              <section
+                key={section.key}
+                id={SECTION_ANCHORS[section.key]}
+                aria-labelledby={headingId}
+                className='scroll-mt-32'
+              >
+                <h2 id={headingId} className='text-2xl font-bold tracking-tight text-white lg:text-3xl'>
+                  {sectionTitles[section.key]}
+                </h2>
+                <div className='mt-5'>
+                  <MarkdownProse markdown={section.markdown} />
+                </div>
+              </section>
+            );
+          })}
         </div>
-      </div>
+      )}
 
       <section
         className='card-surface mx-4 my-10 rounded-2xl p-5 lg:mx-6 lg:p-6'
@@ -277,9 +340,9 @@ export default async function Page({
       </section>
 
       {!!similarTools?.length && (
-        <section className='px-4 lg:px-6' aria-labelledby='similar-tools'>
-          <h2 id='similar-tools' className='text-2xl font-bold tracking-tight text-white'>
-            {copy.similar}
+        <section id='alternatives' className='scroll-mt-32 px-4 lg:px-6' aria-labelledby='alternatives-heading'>
+          <h2 id='alternatives-heading' className='text-2xl font-bold tracking-tight text-white lg:text-3xl'>
+            {catalogT('alternatives')}
           </h2>
           <div className='mt-6'>
             <WebNavCardList dataList={similarTools} categoryTitles={categoryTitles} />

@@ -10,7 +10,8 @@
     "submit": "Soumettre",
     "newtools": "Nouveaux outils",
     "startup": "Startups",
-    "menu": "Menu"
+    "menu": "Menu",
+    "categories": "Catégories"
   },
   "Footer": {
     "title": "Répertoire des outils AI de GetAITools",
@@ -156,7 +157,8 @@
     "text": "à la page d'accueil de votre site, et vous pouvez soumettre votre site gratuitement avec succès !",
     "networkError": "Erreur réseau",
     "success": "succès",
-    "email": "E-mail"
+    "email": "E-mail",
+    "updateHint": "Vous proposez une mise à jour d’un outil existant. Nous vérifierons les informations avant de modifier la fiche."
   },
   "Startup": {
     "title": "Lancez votre startup",
@@ -196,6 +198,51 @@
     },
     "submit": {
       "title": "Soumettez votre outil AI et obtenez du trafic | Répertoire des outils AI de GetAITools"
+    },
+    "categories": {
+      "title": "Parcourir les catégories d’outils IA | GetAITools Directory",
+      "description": "Parcourez toutes les catégories d’outils IA et découvrez combien d’outils chacune contient."
     }
+  },
+  "Catalog": {
+    "sortBy": "Trier les outils",
+    "sortLatest": "Récents",
+    "sortTopRated": "Mieux notés",
+    "viewMode": "Affichage",
+    "viewGrid": "Grille",
+    "viewList": "Liste",
+    "filterByTag": "Filtrer par tag",
+    "allTags": "Tous",
+    "topRated": "Mieux notés",
+    "topRatedSub": "Les meilleures notes du catalogue, tous outils confondus.",
+    "categories": "Catégories",
+    "viewAllCategories": "Toutes les catégories",
+    "browseCategories": "Parcourir les catégories d’outils IA",
+    "browseCategoriesSub": "Explorez toutes les catégories du répertoire et découvrez le nombre d’outils qu’elles contiennent.",
+    "categoryTools": "{count, plural, one {# outil} other {# outils}}",
+    "latestTools": "Derniers outils IA",
+    "latestToolsSub": "Les ajouts les plus récents au catalogue, mis à jour chaque jour.",
+    "topRatedIn": "Mieux notés dans {category}",
+    "relatedCategories": "Catégories associées",
+    "submitTitle": "Vous avez un outil IA à partager ?",
+    "submitBody": "Soumettez-le au répertoire pour aider plus de personnes à le découvrir.",
+    "submitAction": "Soumettre un outil",
+    "whatIs": "Qu’est-ce que {title} ?",
+    "clearFilter": "Effacer le filtre",
+    "filteredBy": "Filtré par",
+    "tags": "Tags",
+    "noTools": "Aucun outil ne correspond à ce filtre.",
+    "sections": "Sections",
+    "updateTool": "Mettre à jour cet outil",
+    "overview": "Présentation",
+    "features": "Fonctionnalités clés",
+    "useCases": "Cas d’usage",
+    "howTo": "Comment l’utiliser",
+    "pricing": "Tarifs",
+    "faq": "FAQ",
+    "moreDetails": "Plus de détails",
+    "alternatives": "Alternatives",
+    "ratingValue": "{rating} / 5",
+    "rank": "Rang {rank}"
   }
 }

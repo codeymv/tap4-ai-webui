@@ -8,12 +8,13 @@ import BaseImage from './BaseImage';
 
 type CoverImageProps = {
   className?: string;
+  compact?: boolean;
   imageClassName?: string;
   src?: string | null;
   title: string;
 };
 
-export default function CoverImage({ className, imageClassName, src, title }: CoverImageProps) {
+export default function CoverImage({ className, compact = false, imageClassName, src, title }: CoverImageProps) {
   const [failed, setFailed] = useState(false);
 
   useEffect(() => setFailed(false), [src]);
@@ -30,10 +31,17 @@ export default function CoverImage({ className, imageClassName, src, title }: Co
       <div className='bg-grid absolute inset-0 opacity-40' />
       <div className='absolute -right-10 -top-10 size-40 rounded-full bg-brand/20 blur-3xl' />
       <div className='absolute inset-0 flex flex-col items-center justify-center gap-2 text-white/80'>
-        <span className='flex size-12 items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br from-brand/40 to-brand/10 text-xl font-semibold text-white shadow-inner shadow-white/10 backdrop-blur-sm lg:size-14 lg:text-2xl'>
+        <span
+          className={cn(
+            'flex items-center justify-center border border-white/10 bg-gradient-to-br from-brand/40 to-brand/10 font-semibold text-white shadow-inner shadow-white/10 backdrop-blur-sm',
+            compact ? 'size-7 rounded-lg text-sm' : 'size-12 rounded-2xl text-xl lg:size-14 lg:text-2xl',
+          )}
+        >
           {initial}
         </span>
-        <span className='max-w-[80%] truncate text-xs font-medium tracking-wide text-white/60'>{title}</span>
+        {!compact && (
+          <span className='max-w-[80%] truncate text-xs font-medium tracking-wide text-white/60'>{title}</span>
+        )}
       </div>
       {src && !failed && (
         <BaseImage

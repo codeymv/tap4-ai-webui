@@ -30,6 +30,12 @@ const nextConfig = {
     ],
   },
   productionBrowserSourceMaps: false,
+  eslint: {
+    ignoreDuringBuilds: process.env.NEXT_SKIP_LINT === '1',
+  },
+  typescript: {
+    ignoreBuildErrors: process.env.NEXT_SKIP_TYPECHECK === '1',
+  },
 };
 
 export default withNextIntl(nextConfig);

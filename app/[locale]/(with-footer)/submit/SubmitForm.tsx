@@ -20,7 +20,17 @@ const FormSchema = z.object({
   email: z.string().email(),
 });
 
-export default function SubmitForm({ className }: { className?: string }) {
+export default function SubmitForm({
+  className,
+  initialWebsite = '',
+  initialUrl = '',
+  updateMode = false,
+}: {
+  className?: string;
+  initialWebsite?: string;
+  initialUrl?: string;
+  updateMode?: boolean;
+}) {
   const t = useTranslations('Submit');
 
   const [loading, setLoading] = useState(false);
@@ -28,8 +38,8 @@ export default function SubmitForm({ className }: { className?: string }) {
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
-      website: '',
-      url: '',
+      website: initialWebsite,
+      url: initialUrl,
       email: '',
     },
   });
@@ -65,6 +75,11 @@ export default function SubmitForm({ className }: { className?: string }) {
           className,
         )}
       >
+        {updateMode && (
+          <p className='rounded-xl border border-brand/25 bg-brand/10 px-3.5 py-2.5 text-xs leading-5 text-white/75'>
+            {t('updateHint')}
+          </p>
+        )}
         <div className='space-y-4'>
           <FormField
             control={form.control}

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
+import { parseSort, parseView } from '@/lib/catalog';
 import { RevalidateOneHour } from '@/lib/constants';
 import { languageAlternates } from '@/lib/seo';
 
@@ -20,8 +21,16 @@ export async function generateMetadata({ params }: { params: { locale: string; p
   };
 }
 
-export default function Page({ params: { pageNum } }: { params: { pageNum: string } }) {
+export default function Page({
+  params: { pageNum },
+  searchParams,
+}: {
+  params: { pageNum: string };
+  searchParams?: { sort?: string; view?: string };
+}) {
   const page = Number(pageNum);
   if (!Number.isInteger(page) || page < 2) notFound();
-  return <ExploreList pageNum={pageNum} />;
+  return (
+    <ExploreList pageNum={pageNum} sort={parseSort(searchParams?.sort)} view={parseView(searchParams?.view, 'grid')} />
+  );
 }

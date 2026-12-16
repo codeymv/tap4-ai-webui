@@ -10,7 +10,8 @@
     "submit": "提出する",
     "newtools": "新しいツール",
     "startup": "スタートアップ",
-    "menu": "メニュー"
+    "menu": "メニュー",
+    "categories": "カテゴリー"
   },
   "Footer": {
     "title": "GetAITools ツールディレクトリ",
@@ -148,7 +149,8 @@
     "text": "ホームページに追加し、無料でサイトを正常に提出できます！",
     "networkError": "ネットワークエラー",
     "success": "成功",
-    "email": "メール"
+    "email": "メール",
+    "updateHint": "既存ツールの更新を提案しています。掲載内容を変更する前に詳細を確認します。"
   },
   "Startup": {
     "title": "スタートアップを始めよう",
@@ -188,6 +190,51 @@
     },
     "submit": {
       "title": "AIツールを提出してトラフィックを取得する | GetAIToolsツールディレクトリ"
+    },
+    "categories": {
+      "title": "AIツールのカテゴリー一覧 | GetAITools Directory",
+      "description": "すべてのAIツールカテゴリーと収録ツール数を確認できます。"
     }
+  },
+  "Catalog": {
+    "sortBy": "ツールの並び替え",
+    "sortLatest": "新着",
+    "sortTopRated": "高評価",
+    "viewMode": "表示形式",
+    "viewGrid": "グリッド",
+    "viewList": "リスト",
+    "filterByTag": "タグで絞り込み",
+    "allTags": "すべて",
+    "topRated": "高評価",
+    "topRatedSub": "ディレクトリ全体でカタログ評価の高いツール。",
+    "categories": "カテゴリー",
+    "viewAllCategories": "すべてのカテゴリー",
+    "browseCategories": "AIツールのカテゴリー一覧",
+    "browseCategoriesSub": "ディレクトリ内のすべてのカテゴリーと収録ツール数を確認できます。",
+    "categoryTools": "{count, plural, other {# 件のツール}}",
+    "latestTools": "新着AIツール",
+    "latestToolsSub": "毎日更新される最新の収録ツール。",
+    "topRatedIn": "{category} の高評価ツール",
+    "relatedCategories": "関連カテゴリー",
+    "submitTitle": "共有したいAIツールはありますか？",
+    "submitBody": "ディレクトリに登録して、より多くの人に見つけてもらいましょう。",
+    "submitAction": "ツールを投稿",
+    "whatIs": "{title}とは？",
+    "clearFilter": "フィルターを解除",
+    "filteredBy": "絞り込み",
+    "tags": "タグ",
+    "noTools": "この条件に一致するツールはありません。",
+    "sections": "セクション",
+    "updateTool": "このツールを更新",
+    "overview": "概要",
+    "features": "主な機能",
+    "useCases": "活用例",
+    "howTo": "使い方",
+    "pricing": "料金",
+    "faq": "よくある質問",
+    "moreDetails": "詳細情報",
+    "alternatives": "代替ツール",
+    "ratingValue": "{rating} / 5",
+    "rank": "第{rank}位"
   }
 }

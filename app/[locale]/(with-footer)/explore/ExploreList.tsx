@@ -1,25 +1,38 @@
 import { countTools, listCategories, listTools } from '@/db/queries';
 
+import { parseSort, parseView, sortToOrder } from '@/lib/catalog';
 import SearchForm from '@/components/home/SearchForm';
 import BasePagination from '@/components/page/BasePagination';
+import ToolToolbar from '@/components/webNav/ToolToolbar';
 import WebNavCardList from '@/components/webNav/WebNavCardList';
 
 import { TagList } from '../(home)/Tag';
 
 const WEB_PAGE_SIZE = 12;
 
-export default async function ExploreList({ pageNum }: { pageNum?: string }) {
+export default async function ExploreList({
+  pageNum,
+  sort: rawSort,
+  view: rawView,
+}: {
+  pageNum?: string;
+  sort?: string;
+  view?: string;
+}) {
   const currentPage = pageNum ? Number(pageNum) : 1;
+  const sort = parseSort(rawSort);
+  const view = parseView(rawView, 'grid');
 
   // start and end
   const start = (currentPage - 1) * WEB_PAGE_SIZE;
 
   const [categoryList, navigationList, count] = await Promise.all([
     listCategories(),
-    listTools({ limit: WEB_PAGE_SIZE, offset: start, order: 'collection_time_desc' }),
+    listTools({ limit: WEB_PAGE_SIZE, offset: start, order: sortToOrder(sort) }),
     countTools(),
   ]);
   const categoryTitles = Object.fromEntries((categoryList || []).map((item) => [item.name, item.title]));
+  const currentPath = currentPage > 1 ? `/explore/page/${currentPage}` : '/explore';
 
   return (
     <>
@@ -36,13 +49,15 @@ export default async function ExploreList({ pageNum }: { pageNum?: string }) {
         />
       </div>
       <div className='w-full'>
-        <WebNavCardList dataList={navigationList!} categoryTitles={categoryTitles} />
+        <ToolToolbar sort={sort} view={view} currentPath={currentPath} firstPagePath='/explore' className='mb-6' />
+        <WebNavCardList dataList={navigationList!} categoryTitles={categoryTitles} view={view} />
         <BasePagination
           currentPage={currentPage}
           pageSize={WEB_PAGE_SIZE}
           total={count!}
           route='/explore'
           subRoute='/page'
+          searchParamsKeys={['sort', 'view']}
           className='my-8 lg:my-12'
         />
       </div>

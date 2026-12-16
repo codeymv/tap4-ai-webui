@@ -10,7 +10,8 @@
     "submit": "Submit",
     "newtools": "New Tools",
     "startup": "Startup",
-    "menu": "menu"
+    "menu": "menu",
+    "categories": "Categories"
   },
   "Footer": {
     "title": "Best GetAITools Tools Directory",
@@ -156,7 +157,8 @@
     "text": "to your website homepage, And then you can submit your website successfully for free！",
     "networkError": "Network Error",
     "success": "success",
-    "email": "Email"
+    "email": "Email",
+    "updateHint": "You are suggesting an update to an existing tool. We will review the details before changing the listing."
   },
   "Startup": {
     "title": "Kickstart Your Startup Launch",
@@ -196,6 +198,51 @@
     },
     "submit": {
       "title": "Submit your AI tool and get Get Traffic | GetAITools Directory"
+    },
+    "categories": {
+      "title": "Browse AI Tool Categories | GetAITools Directory",
+      "description": "Browse every AI tool category and see how many tools are listed in each."
     }
+  },
+  "Catalog": {
+    "sortBy": "Sort tools",
+    "sortLatest": "Latest",
+    "sortTopRated": "Top Rated",
+    "viewMode": "Layout",
+    "viewGrid": "Grid",
+    "viewList": "List",
+    "filterByTag": "Filter by tag",
+    "allTags": "All",
+    "topRated": "Top Rated",
+    "topRatedSub": "Highest catalog ratings across the directory.",
+    "categories": "Categories",
+    "viewAllCategories": "All categories",
+    "browseCategories": "Browse AI Tool Categories",
+    "browseCategoriesSub": "Explore every category in the directory and see how many tools each one contains.",
+    "categoryTools": "{count, plural, one {# tool} other {# tools}}",
+    "latestTools": "Latest AI Tools",
+    "latestToolsSub": "Newest additions to the catalog, updated daily.",
+    "topRatedIn": "Top rated in {category}",
+    "relatedCategories": "Related categories",
+    "submitTitle": "Have an AI tool to share?",
+    "submitBody": "Submit it to the directory and help more people discover it.",
+    "submitAction": "Submit a tool",
+    "whatIs": "What is {title}?",
+    "clearFilter": "Clear filter",
+    "filteredBy": "Filtered by",
+    "tags": "Tags",
+    "noTools": "No tools match this filter.",
+    "sections": "Sections",
+    "updateTool": "Update this tool",
+    "overview": "Overview",
+    "features": "Key Features",
+    "useCases": "Use Cases",
+    "howTo": "How to Use",
+    "pricing": "Pricing",
+    "faq": "FAQ",
+    "moreDetails": "More Details",
+    "alternatives": "Alternatives",
+    "ratingValue": "{rating} / 5",
+    "rank": "Rank {rank}"
   }
 }

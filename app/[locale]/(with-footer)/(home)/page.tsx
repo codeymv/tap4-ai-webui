@@ -1,15 +1,19 @@
 import { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { countTools, listCategories, listTools } from '@/db/queries';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { countTools, listCategoriesWithCounts, listTools } from '@/db/queries';
+import { ArrowRight, Plus, Sparkles, Star } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
+import { parseSort, parseView, sortToOrder } from '@/lib/catalog';
 import { RevalidateOneHour } from '@/lib/constants';
 import { BASE_URL } from '@/lib/env';
+import { formatCategoryLabel } from '@/lib/utils';
 import CategoryIcon from '@/components/CategoryIcon';
 import Faq from '@/components/Faq';
 import SearchForm from '@/components/home/SearchForm';
+import CoverImage from '@/components/image/CoverImage';
+import ToolToolbar from '@/components/webNav/ToolToolbar';
 import WebNavCardList from '@/components/webNav/WebNavCardList';
 
 import { TagList } from './Tag';
@@ -35,12 +39,17 @@ export async function generateMetadata({ params: { locale } }: { params: { local
 
 export const revalidate = RevalidateOneHour;
 
-export default async function Page() {
+export default async function Page({ searchParams }: { searchParams?: { sort?: string; view?: string } }) {
   const t = await getTranslations('Home');
-  const [categoryList, navigationList, totalTools] = await Promise.all([
-    listCategories(),
-    listTools({ limit: 100, order: 'id_desc' }),
+  const catalogT = await getTranslations('Catalog');
+  const sort = parseSort(searchParams?.sort);
+  const view = parseView(searchParams?.view, 'grid');
+
+  const [categoryList, navigationList, totalTools, topRatedTools] = await Promise.all([
+    listCategoriesWithCounts(),
+    listTools({ limit: 12, order: sortToOrder(sort) }),
     countTools(),
+    listTools({ limit: 5, order: 'rating_desc' }),
   ]);
 
   const categories = categoryList || [];
@@ -65,7 +74,7 @@ export default async function Page() {
           <SearchForm size='lg' className='mt-8 max-w-2xl' />
           <div className='mt-6 w-full max-w-4xl'>
             <TagList
-              data={categories.map((item) => ({
+              data={categories.slice(0, 8).map((item) => ({
                 id: String(item.id),
                 name: item.title,
                 href: `/category/${item.name}`,
@@ -111,6 +120,13 @@ export default async function Page() {
                 </h2>
                 <p className='mt-2 text-sm text-white/60'>{t('browseCategoriesSub')}</p>
               </div>
+              <Link
+                href='/category'
+                className='inline-flex w-fit items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-medium text-white/70 transition-colors hover:border-brand/40 hover:bg-brand/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60'
+              >
+                {catalogT('viewAllCategories')}
+                <ArrowRight className='size-4' aria-hidden='true' />
+              </Link>
             </div>
             <div className='mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4'>
               {categories.slice(0, 8).map((item) => (
@@ -118,11 +134,16 @@ export default async function Page() {
                   key={item.id}
                   href={`/category/${item.name}`}
                   title={item.title}
-                  className='card-surface group flex items-center gap-3 rounded-2xl p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-glow motion-reduce:hover:translate-y-0 lg:p-4'
+                  className='card-surface group flex items-center gap-3 rounded-2xl p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 motion-reduce:hover:translate-y-0 lg:p-4'
                 >
                   <CategoryIcon label={`${item.name} ${item.title}`} className='size-9 sm:size-10' />
-                  <span className='min-w-0 flex-1 text-xs font-medium leading-snug text-white/85 transition-colors group-hover:text-white sm:text-sm'>
-                    {item.title}
+                  <span className='min-w-0 flex-1'>
+                    <span className='block truncate text-xs font-medium leading-snug text-white/85 transition-colors group-hover:text-white sm:text-sm'>
+                      {item.title}
+                    </span>
+                    <span className='mt-0.5 block text-[11px] text-white/55'>
+                      {catalogT('categoryTools', { count: item.tool_count })}
+                    </span>
                   </span>
                   <ArrowRight className='hidden size-4 shrink-0 text-white/25 transition-all group-hover:translate-x-0.5 group-hover:text-brand-light sm:block' />
                 </Link>
@@ -131,35 +152,117 @@ export default async function Page() {
           </section>
         )}
 
-        <section className='pb-4 pt-14 lg:pt-20' aria-labelledby='ai-tools-list'>
-          <div className='flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between'>
+        <div className='grid grid-cols-1 gap-8 pb-4 pt-14 lg:grid-cols-[minmax(0,1fr)_320px] lg:pt-20'>
+          <section className='min-w-0' aria-labelledby='ai-tools-list'>
             <div>
               <h2 id='ai-tools-list' className='text-2xl font-bold tracking-tight text-white lg:text-3xl'>
-                {t('featured')}
+                {catalogT('latestTools')}
               </h2>
-              <p className='mt-2 text-sm text-white/60'>{t('featuredSub')}</p>
+              <p className='mt-2 text-sm text-white/60'>{catalogT('latestToolsSub')}</p>
             </div>
-            <Link
-              href='/explore'
-              className='inline-flex w-fit items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-medium text-white/70 transition-colors hover:border-brand/40 hover:bg-brand/15 hover:text-white'
-            >
-              {t('viewAll')}
-              <ArrowRight className='size-4' />
-            </Link>
-          </div>
-          <div className='mt-7'>
-            <WebNavCardList dataList={tools} categoryTitles={categoryTitles} />
-          </div>
-          <div className='mt-10 flex justify-center'>
-            <Link
-              href='/explore'
-              className='inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7C5CFF] to-[#5B8CFF] px-6 py-3 text-sm font-semibold text-white shadow-glow transition-all hover:brightness-110'
-            >
-              {t('exploreMore')}
-              <ArrowRight className='size-4' />
-            </Link>
-          </div>
-        </section>
+            <ToolToolbar sort={sort} view={view} currentPath='/' firstPagePath='/' className='mt-5' />
+            <div className='mt-6'>
+              <WebNavCardList dataList={tools} categoryTitles={categoryTitles} view={view} />
+            </div>
+            <div className='mt-10 flex justify-center'>
+              <Link
+                href='/explore'
+                className='inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7C5CFF] to-[#5B8CFF] px-6 py-3 text-sm font-semibold text-white shadow-glow transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#07070D]'
+              >
+                {t('exploreMore')}
+                <ArrowRight className='size-4' aria-hidden='true' />
+              </Link>
+            </div>
+          </section>
+
+          <aside className='flex min-w-0 flex-col gap-5' aria-label={catalogT('categories')}>
+            {topRatedTools.length > 0 && (
+              <section className='card-surface rounded-2xl p-5'>
+                <div className='flex items-center gap-2'>
+                  <Star className='size-4 fill-amber-400 text-amber-400' aria-hidden='true' />
+                  <h2 className='text-base font-semibold text-white'>{catalogT('topRated')}</h2>
+                </div>
+                <p className='mt-1.5 text-xs leading-5 text-white/55'>{catalogT('topRatedSub')}</p>
+                <ol className='mt-4 flex flex-col gap-3'>
+                  {topRatedTools.map((tool, index) => (
+                    <li key={tool.id} className='group relative flex items-center gap-3'>
+                      <span className='flex size-6 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[11px] font-semibold text-white/60'>
+                        {index + 1}
+                      </span>
+                      <CoverImage
+                        compact
+                        src={tool.thumbnail_url || ''}
+                        title={tool.title}
+                        className='size-10 shrink-0 rounded-lg border border-white/10'
+                      />
+                      <span className='min-w-0 flex-1'>
+                        <Link
+                          href={`/ai/${tool.name}`}
+                          title={tool.title}
+                          className='block truncate text-sm font-medium text-white/85 transition-colors after:absolute after:inset-0 hover:text-brand-light focus-visible:outline-none'
+                        >
+                          {tool.title}
+                        </Link>
+                        <span className='mt-0.5 flex items-center gap-2 text-[11px] text-white/55'>
+                          <span className='truncate'>
+                            {categoryTitles[tool.category_name] || formatCategoryLabel(tool.category_name)}
+                          </span>
+                          {tool.star_rating > 0 && (
+                            <span className='inline-flex shrink-0 items-center gap-0.5 text-amber-300'>
+                              <Star className='size-2.5 fill-current' aria-hidden='true' />
+                              {tool.star_rating}
+                            </span>
+                          )}
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
+
+            {categories.length > 0 && (
+              <section className='card-surface rounded-2xl p-5'>
+                <h2 className='text-base font-semibold text-white'>{catalogT('categories')}</h2>
+                <ul className='mt-4 flex flex-col gap-1.5'>
+                  {categories.slice(0, 8).map((item) => (
+                    <li key={item.id}>
+                      <Link
+                        href={`/category/${item.name}`}
+                        className='flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm text-white/70 transition-colors hover:bg-white/[0.05] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60'
+                      >
+                        <span className='truncate'>{item.title}</span>
+                        <span className='shrink-0 text-xs text-white/45'>{item.tool_count}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href='/category'
+                  className='mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-brand-light transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60'
+                >
+                  {catalogT('viewAllCategories')}
+                  <ArrowRight className='size-3.5' aria-hidden='true' />
+                </Link>
+              </section>
+            )}
+
+            <section className='glass-panel relative overflow-hidden rounded-2xl p-5'>
+              <div className='pointer-events-none absolute -right-10 -top-12 size-32 rounded-full bg-brand/25 blur-3xl' />
+              <div className='relative'>
+                <h2 className='text-base font-semibold text-white'>{catalogT('submitTitle')}</h2>
+                <p className='mt-1.5 text-xs leading-5 text-white/60'>{catalogT('submitBody')}</p>
+                <Link
+                  href='/submit'
+                  className='mt-4 inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#7C5CFF] to-[#5B8CFF] px-4 text-xs font-semibold text-white shadow-glow transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#07070D]'
+                >
+                  <Plus className='size-3.5' aria-hidden='true' />
+                  {catalogT('submitAction')}
+                </Link>
+              </div>
+            </section>
+          </aside>
+        </div>
       </div>
 
       <Faq />

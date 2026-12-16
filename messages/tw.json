@@ -10,7 +10,8 @@
     "submit": "提交",
     "newtools": "新工具",
     "startup": "創業公司",
-    "menu": "菜單"
+    "menu": "菜單",
+    "categories": "分類"
   },
   "Footer": {
     "title": "GetAITools工具目錄",
@@ -156,7 +157,8 @@
     "text": "到您的網站首頁，然後您可以免費成功提交您的網站！",
     "networkError": "網路錯誤",
     "success": "成功",
-    "email": "電子郵件"
+    "email": "電子郵件",
+    "updateHint": "您正在提交對現有工具的更新，我們會在修改收錄資訊前審核相關內容。"
   },
   "Startup": {
     "title": "啟動您的創業公司",
@@ -196,6 +198,51 @@
     },
     "submit": {
       "title": "提交您的AI工具並獲取流量 | GetAITools目錄"
+    },
+    "categories": {
+      "title": "瀏覽 AI 工具分類 | GetAITools Directory",
+      "description": "瀏覽所有 AI 工具分類，查看每個分類收錄的工具數量。"
     }
+  },
+  "Catalog": {
+    "sortBy": "排序方式",
+    "sortLatest": "最新",
+    "sortTopRated": "評分最高",
+    "viewMode": "檢視",
+    "viewGrid": "網格",
+    "viewList": "列表",
+    "filterByTag": "依標籤篩選",
+    "allTags": "全部",
+    "topRated": "評分最高",
+    "topRatedSub": "目錄中目錄評分最高的工具。",
+    "categories": "分類",
+    "viewAllCategories": "全部分類",
+    "browseCategories": "瀏覽 AI 工具分類",
+    "browseCategoriesSub": "查看目錄中的所有分類及其收錄的工具數量。",
+    "categoryTools": "{count, plural, other {# 個工具}}",
+    "latestTools": "最新 AI 工具",
+    "latestToolsSub": "每日更新的最新收錄工具。",
+    "topRatedIn": "{category} 評分最高",
+    "relatedCategories": "相關分類",
+    "submitTitle": "有值得分享的 AI 工具？",
+    "submitBody": "提交到目錄，讓更多人發現它。",
+    "submitAction": "提交工具",
+    "whatIs": "什麼是 {title}？",
+    "clearFilter": "清除篩選",
+    "filteredBy": "目前篩選",
+    "tags": "標籤",
+    "noTools": "沒有符合目前篩選條件的工具。",
+    "sections": "內容導覽",
+    "updateTool": "更新此工具",
+    "overview": "概覽",
+    "features": "核心功能",
+    "useCases": "使用情境",
+    "howTo": "如何使用",
+    "pricing": "價格",
+    "faq": "常見問題",
+    "moreDetails": "更多詳情",
+    "alternatives": "替代工具",
+    "ratingValue": "{rating} / 5",
+    "rank": "第 {rank} 名"
   }
 }

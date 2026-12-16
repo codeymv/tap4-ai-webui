@@ -19,8 +19,11 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   };
 }
 
-export default function Page() {
+export default function Page({ searchParams }: { searchParams?: { website?: string; url?: string; mode?: string } }) {
   const t = useTranslations('Submit');
+  const initialWebsite = typeof searchParams?.website === 'string' ? searchParams.website.slice(0, 120) : '';
+  const initialUrl = typeof searchParams?.url === 'string' ? searchParams.url.slice(0, 2048) : '';
+  const updateMode = searchParams?.mode === 'update';
 
   return (
     <div className='mx-auto w-full max-w-pc'>
@@ -35,7 +38,7 @@ export default function Page() {
         <h2 className='mt-4 max-w-2xl text-balance text-center text-sm leading-7 text-white/55 lg:text-base'>
           {t('subTitle')}
         </h2>
-        <SubmitForm />
+        <SubmitForm initialWebsite={initialWebsite} initialUrl={initialUrl} updateMode={updateMode} />
       </div>
       <Faq />
     </div>

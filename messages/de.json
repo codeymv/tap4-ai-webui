@@ -10,7 +10,8 @@
     "submit": "Einreichen",
     "newtools": "Neue Tools",
     "startup": "Startup",
-    "menu": "Menü"
+    "menu": "Menü",
+    "categories": "Kategorien"
   },
   "Footer": {
     "title": "GetAITools Tools Verzeichnis",
@@ -156,7 +157,8 @@
     "text": "zu Ihrer Website-Startseite, und dann können Sie Ihre Website erfolgreich kostenlos einreichen!",
     "networkError": "Netzwerkfehler",
     "success": "Erfolg",
-    "email": "E-Mail"
+    "email": "E-Mail",
+    "updateHint": "Du schlägst eine Aktualisierung eines bestehenden Tools vor. Wir prüfen die Angaben, bevor wir den Eintrag ändern."
   },
   "Startup": {
     "title": "Starten Sie Ihren Startup-Launch",
@@ -196,6 +198,51 @@
     },
     "submit": {
       "title": "Reichen Sie Ihr KI-Tool ein und erhalten Sie Traffic | GetAITools Verzeichnis"
+    },
+    "categories": {
+      "title": "KI-Tool-Kategorien durchsuchen | GetAITools Directory",
+      "description": "Durchsuche alle KI-Tool-Kategorien und sieh, wie viele Tools jeweils gelistet sind."
     }
+  },
+  "Catalog": {
+    "sortBy": "Tools sortieren",
+    "sortLatest": "Neueste",
+    "sortTopRated": "Bestbewertet",
+    "viewMode": "Ansicht",
+    "viewGrid": "Raster",
+    "viewList": "Liste",
+    "filterByTag": "Nach Tag filtern",
+    "allTags": "Alle",
+    "topRated": "Bestbewertet",
+    "topRatedSub": "Die höchsten Katalogbewertungen im Verzeichnis.",
+    "categories": "Kategorien",
+    "viewAllCategories": "Alle Kategorien",
+    "browseCategories": "KI-Tool-Kategorien durchsuchen",
+    "browseCategoriesSub": "Entdecke alle Kategorien des Verzeichnisses und sieh, wie viele Tools sie enthalten.",
+    "categoryTools": "{count, plural, one {# Tool} other {# Tools}}",
+    "latestTools": "Neueste KI-Tools",
+    "latestToolsSub": "Die neuesten Einträge im Katalog, täglich aktualisiert.",
+    "topRatedIn": "Bestbewertet in {category}",
+    "relatedCategories": "Verwandte Kategorien",
+    "submitTitle": "Hast du ein KI-Tool, das du teilen möchtest?",
+    "submitBody": "Reiche es im Verzeichnis ein und hilf anderen, es zu entdecken.",
+    "submitAction": "Tool einreichen",
+    "whatIs": "Was ist {title}?",
+    "clearFilter": "Filter entfernen",
+    "filteredBy": "Gefiltert nach",
+    "tags": "Tags",
+    "noTools": "Keine Tools entsprechen diesem Filter.",
+    "sections": "Abschnitte",
+    "updateTool": "Dieses Tool aktualisieren",
+    "overview": "Überblick",
+    "features": "Hauptfunktionen",
+    "useCases": "Anwendungsfälle",
+    "howTo": "Verwendung",
+    "pricing": "Preise",
+    "faq": "FAQ",
+    "moreDetails": "Weitere Details",
+    "alternatives": "Alternativen",
+    "ratingValue": "{rating} / 5",
+    "rank": "Platz {rank}"
   }
 }
