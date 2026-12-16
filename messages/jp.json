@@ -194,6 +194,20 @@
     "categories": {
       "title": "AIツールのカテゴリー一覧 | GetAITools Directory",
       "description": "すべてのAIツールカテゴリーと収録ツール数を確認できます。"
+    },
+    "category": {
+      "title": "{category}のAIツールおすすめ（2026年）",
+      "pageTitle": "{category}のAIツールおすすめ（2026年）– {page}ページ",
+      "description": "GetAIToolsディレクトリで{category}のAIツール{count}件を比較。カタログ説明、タグ、登録日を確認し、最新の機能と料金は各提供元で確認してください。",
+      "intro": "{category}に登録されているAIツール{count}件を掲載しています。用途別の比較、タグ、登録日を確認でき、登録日またはカタログ評価順で並べています。詳細は各提供元サイトでご確認ください。"
+    },
+    "privacy": {
+      "title": "プライバシーポリシー",
+      "description": "GetAITools が AI ツールディレクトリ利用時に情報をどのように収集・利用・保護するかを説明します。"
+    },
+    "terms": {
+      "title": "利用規約",
+      "description": "GetAITools の AI ツールディレクトリ、投稿、外部リンクの利用に関する規約です。"
     }
   },
   "Catalog": {

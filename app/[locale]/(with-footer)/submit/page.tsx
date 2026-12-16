@@ -1,9 +1,9 @@
-import React from 'react';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import { Send } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 
+import { languageAlternates, socialMetadata } from '@/lib/seo';
 import Faq from '@/components/Faq';
 
 import SubmitForm from './SubmitForm';
@@ -13,9 +13,16 @@ export async function generateMetadata({ params: { locale } }: { params: { local
     locale,
     namespace: 'Metadata.submit',
   });
+  const submitT = await getTranslations({ locale, namespace: 'Submit' });
+  const title = t('title');
+  const description = submitT('subTitle');
+  const path = '/submit';
 
   return {
-    title: t('title'),
+    title: { absolute: title },
+    description,
+    alternates: languageAlternates(locale, path),
+    ...socialMetadata({ locale, path, title, description }),
   };
 }
 

@@ -202,6 +202,20 @@
     "categories": {
       "title": "浏览 AI 工具分类 | GetAITools Directory",
       "description": "浏览所有 AI 工具分类，查看每个分类收录的工具数量。"
+    },
+    "category": {
+      "title": "2026 年最佳 {category} AI 工具",
+      "pageTitle": "2026 年最佳 {category} AI 工具 – 第 {page} 页",
+      "description": "在 GetAITools 目录中浏览 {count} 款 {category} AI 工具，比较目录描述、标签和收录时间，并前往服务商网站确认功能与价格。",
+      "intro": "本页收录了 {category} 分类下的 {count} 款 AI 工具，可按使用场景、标签和收录时间进行比较，并支持按收录时间或目录评分排序。详情请以各服务商网站为准。"
+    },
+    "privacy": {
+      "title": "隐私政策",
+      "description": "了解 GetAITools 在您使用 AI 工具目录时如何收集、使用和保护信息。"
+    },
+    "terms": {
+      "title": "服务条款",
+      "description": "使用 GetAITools AI 工具目录、提交工具及访问外部服务商链接的相关条款。"
     }
   },
   "Catalog": {

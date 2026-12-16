@@ -1,19 +1,25 @@
 /* eslint-disable react/jsx-props-no-spreading */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import Script from 'next/script';
 import { getCategory, listTools } from '@/db/queries';
 
-import { getIntentLocale, getIntentPage, intentCopy, intentPages, interpolate } from '@/lib/intent-pages';
-import { languageAlternates, localizedUrl, safeJsonLd } from '@/lib/seo';
-import { formatCategoryLabel } from '@/lib/utils';
+import { getCategoryLabel } from '@/lib/category-labels';
+import detailCopy from '@/lib/detail-copy';
+import { getIntentLocale, getIntentPage, intentCopy, interpolate } from '@/lib/intent-pages';
+import {
+  breadcrumbJsonLd,
+  faqJsonLd,
+  getHtmlLang,
+  itemListJsonLd,
+  jsonLdGraph,
+  languageAlternates,
+  localizedUrl,
+  safeJsonLd,
+  socialMetadata,
+} from '@/lib/seo';
 import WebNavCardList from '@/components/webNav/WebNavCardList';
 
-export const revalidate = 21600;
-
-export function generateStaticParams() {
-  return intentPages.map(({ slug }) => ({ intent: slug }));
-}
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: { params: { locale: string; intent: string } }): Promise<Metadata> {
   const page = getIntentPage(params.intent);
@@ -29,8 +35,7 @@ export async function generateMetadata({ params }: { params: { locale: string; i
     title,
     description,
     alternates: languageAlternates(params.locale, path),
-    openGraph: { title, description, url: localizedUrl(params.locale, path), type: 'website' },
-    twitter: { card: 'summary', title, description },
+    ...socialMetadata({ locale: params.locale, path, title, description }),
   };
 }
 
@@ -40,41 +45,39 @@ export default async function IntentPage({ params }: { params: { locale: string;
 
   const locale = getIntentLocale(params.locale);
   const copy = intentCopy[locale];
+  const homeLabel = detailCopy[locale].breadcrumbHome;
   const name = page.labels[locale];
   const title = interpolate(copy.title, name);
+  const description = interpolate(copy.description, name);
   const [tools, category] = await Promise.all([
     listTools({ category: page.category, limit: 12, order: 'collection_time_desc' }),
     getCategory(page.category),
   ]);
+  const categoryTitle = getCategoryLabel(page.category, category?.title, params.locale);
   const categoryTitles = {
-    [page.category]: category?.title || formatCategoryLabel(page.category),
+    [page.category]: categoryTitle,
   };
   const path = `/best/${page.slug}`;
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: title,
-    description: interpolate(copy.description, name),
-    url: localizedUrl(params.locale, path),
-    mainEntity: {
-      '@type': 'ItemList',
-      numberOfItems: tools?.length || 0,
-      itemListElement: (tools || []).map((tool, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        name: tool.title,
-        url: localizedUrl(params.locale, `/ai/${tool.name}`),
-      })),
+  const jsonLd = jsonLdGraph([
+    {
+      '@type': 'CollectionPage',
+      name: title,
+      description,
+      url: localizedUrl(params.locale, path),
+      inLanguage: getHtmlLang(params.locale),
+      mainEntity: itemListJsonLd(tools || [], params.locale),
     },
-  };
+    breadcrumbJsonLd([
+      { name: homeLabel, url: localizedUrl(params.locale) },
+      { name: categoryTitle, url: localizedUrl(params.locale, `/category/${page.category}`) },
+      { name: title, url: localizedUrl(params.locale, path) },
+    ]),
+    faqJsonLd(copy.faq.map(([question, answer]) => ({ question, answers: [answer] }))),
+  ]);
 
   return (
     <main className='mx-auto w-full max-w-pc px-4 py-10 lg:px-6 lg:py-16'>
-      <Script
-        id={`intent-${page.slug}`}
-        type='application/ld+json'
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
-      />
+      <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
       <header className='mx-auto flex max-w-3xl flex-col items-center gap-4 text-center'>
         <h1 className='text-gradient text-balance text-3xl font-bold tracking-tight lg:text-5xl'>{title}</h1>
         <p className='text-sm leading-7 text-white/60 lg:text-base'>{copy.intro}</p>

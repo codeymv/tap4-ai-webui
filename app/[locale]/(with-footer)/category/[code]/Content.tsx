@@ -6,8 +6,9 @@ import { ArrowRight, Plus, Star } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
 import { buildCatalogHref, ToolSort, ToolView } from '@/lib/catalog';
+import { getCategoryLabel } from '@/lib/category-labels';
 import { getIntentLocale, intentPages } from '@/lib/intent-pages';
-import { cn, formatCategoryLabel } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 import CategoryIcon from '@/components/CategoryIcon';
 import Empty from '@/components/Empty';
 import ExploreBreadcrumb from '@/components/explore/ExploreBreadcrumb';
@@ -18,6 +19,7 @@ import WebNavCardList from '@/components/webNav/WebNavCardList';
 
 export default function Content({
   headerTitle,
+  intro,
   navigationList,
   currentPage,
   total,
@@ -32,6 +34,7 @@ export default function Content({
   sidebarTools = [],
 }: {
   headerTitle: string;
+  intro?: string;
   navigationList: WebNavigation[];
   currentPage: number;
   total: number;
@@ -85,6 +88,7 @@ export default function Content({
             </div>
           </div>
         </div>
+        {intro && <p className='max-w-3xl text-sm leading-7 text-white/60'>{intro}</p>}
         {relatedIntents.length > 0 && (
           <nav className='flex flex-wrap items-center gap-2' aria-label={t('relatedGuides')}>
             <span className='mr-1 text-xs font-medium uppercase tracking-wider text-white/60'>
@@ -237,7 +241,7 @@ export default function Content({
                       href={`/category/${item.name}`}
                       className='flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm text-white/70 transition-colors hover:bg-white/[0.05] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60'
                     >
-                      <span className='truncate'>{item.title || formatCategoryLabel(item.name)}</span>
+                      <span className='truncate'>{getCategoryLabel(item.name, item.title, locale)}</span>
                       <span className='shrink-0 text-xs text-white/45'>{item.tool_count}</span>
                     </Link>
                   </li>

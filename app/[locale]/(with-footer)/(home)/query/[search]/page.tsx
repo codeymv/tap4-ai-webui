@@ -5,6 +5,7 @@ import { listCategories, listTools } from '@/db/queries';
 import { getTranslations } from 'next-intl/server';
 
 import { RevalidateOneHour } from '@/lib/constants';
+import { localizedUrl } from '@/lib/seo';
 import Empty from '@/components/Empty';
 import Faq from '@/components/Faq';
 import WebNavCardList from '@/components/webNav/WebNavCardList';
@@ -24,6 +25,8 @@ export async function generateMetadata({ params: { locale } }: { params: { local
     title: t('title'),
     description: t('description'),
     keywords: t('keywords'),
+    robots: { index: false, follow: true },
+    alternates: { canonical: localizedUrl(locale, '') },
   };
 }
 

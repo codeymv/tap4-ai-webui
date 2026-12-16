@@ -1,5 +1,5 @@
 import { type MetadataRoute } from 'next';
-import { countTools, listCategories, listSitemapTools } from '@/db/queries';
+import { countTools, getLatestCollectionTimes, listCategories, listSitemapTools } from '@/db/queries';
 import { locales } from '@/i18n';
 
 import { InfoPageSize } from '@/lib/constants';
@@ -14,6 +14,16 @@ const DATABASE_PAGE_SIZE = 1000;
 type Route = Omit<MetadataRoute.Sitemap[number], 'url'> & { path: string };
 type SitemapTool = { name: string; collection_time: string };
 
+function toDate(value?: string | null): Date | undefined {
+  if (!value) return undefined;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? undefined : date;
+}
+
+function withDate<T extends Route>(route: T, date?: Date): T {
+  return date ? { ...route, lastModified: date } : route;
+}
+
 async function fetchAllTools(offset = 0): Promise<SitemapTool[]> {
   const data = await listSitemapTools(offset, DATABASE_PAGE_SIZE);
   if (!data.length) return [];
@@ -22,58 +32,80 @@ async function fetchAllTools(offset = 0): Promise<SitemapTool[]> {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
-  const routes: Route[] = [
-    { path: '', lastModified: now, changeFrequency: 'daily', priority: 1 },
-    { path: '/explore', lastModified: now, changeFrequency: 'daily', priority: 0.9 },
-    { path: '/submit', lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { path: '/startup', lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
-    { path: '/editorial-methodology', lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
-    ...intentPages.map(({ slug }) => ({
-      path: `/best/${slug}`,
-      lastModified: now,
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    })),
-  ];
+  const [{ overall, byCategory }, categories, toolCount] = await Promise.all([
+    getLatestCollectionTimes(),
+    listCategories(),
+    countTools(),
+  ]);
+  const latestOverall = toDate(overall);
 
-  const [categories, toolCount] = await Promise.all([listCategories(), countTools()]);
+  const routes: Route[] = [
+    withDate({ path: '', changeFrequency: 'daily' as const, priority: 1 }, latestOverall),
+    withDate({ path: '/category', changeFrequency: 'daily' as const, priority: 0.85 }, latestOverall),
+    withDate({ path: '/explore', changeFrequency: 'daily' as const, priority: 0.9 }, latestOverall),
+    { path: '/submit', changeFrequency: 'monthly', priority: 0.7 },
+    { path: '/startup', changeFrequency: 'weekly', priority: 0.7 },
+    { path: '/editorial-methodology', changeFrequency: 'monthly', priority: 0.5 },
+    ...intentPages.map(({ slug, category }) =>
+      withDate(
+        {
+          path: `/best/${slug}`,
+          changeFrequency: 'weekly' as const,
+          priority: 0.8,
+        },
+        toDate(byCategory[category]) || latestOverall,
+      ),
+    ),
+  ];
 
   const explorePages = Math.ceil((toolCount || 0) / EXPLORE_PAGE_SIZE);
   for (let page = 2; page <= explorePages; page += 1) {
-    routes.push({ path: `/explore/page/${page}`, lastModified: now, changeFrequency: 'daily', priority: 0.7 });
+    routes.push(
+      withDate({ path: `/explore/page/${page}`, changeFrequency: 'daily' as const, priority: 0.7 }, latestOverall),
+    );
   }
 
   await Promise.all(
     (categories || []).map(async (category) => {
-      routes.push({ path: `/category/${category.name}`, lastModified: now, changeFrequency: 'daily', priority: 0.8 });
+      const latest = toDate(byCategory[category.name]) || latestOverall;
+      routes.push(
+        withDate({ path: `/category/${category.name}`, changeFrequency: 'daily' as const, priority: 0.8 }, latest),
+      );
       const count = await countTools(category.name);
       const pageCount = Math.ceil(count / InfoPageSize);
       for (let page = 2; page <= pageCount; page += 1) {
-        routes.push({
-          path: `/category/${category.name}/page/${page}`,
-          lastModified: now,
-          changeFrequency: 'daily',
-          priority: 0.6,
-        });
+        routes.push(
+          withDate(
+            {
+              path: `/category/${category.name}/page/${page}`,
+              changeFrequency: 'daily' as const,
+              priority: 0.6,
+            },
+            latest,
+          ),
+        );
       }
     }),
   );
 
   const tools = await fetchAllTools();
   tools.forEach((tool) =>
-    routes.push({
-      path: `/ai/${encodeURIComponent(tool.name)}`,
-      lastModified: tool.collection_time ? new Date(tool.collection_time) : now,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    }),
+    routes.push(
+      withDate(
+        {
+          path: `/ai/${encodeURIComponent(tool.name)}`,
+          changeFrequency: 'weekly' as const,
+          priority: 0.8,
+        },
+        toDate(tool.collection_time),
+      ),
+    ),
   );
 
   return routes.flatMap((route) =>
     locales.map((locale) => ({
       url: localizedUrl(locale, route.path),
-      lastModified: route.lastModified,
+      ...(route.lastModified ? { lastModified: route.lastModified } : {}),
       changeFrequency: route.changeFrequency,
       priority: route.priority,
     })),

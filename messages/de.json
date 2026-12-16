@@ -202,6 +202,20 @@
     "categories": {
       "title": "KI-Tool-Kategorien durchsuchen | GetAITools Directory",
       "description": "Durchsuche alle KI-Tool-Kategorien und sieh, wie viele Tools jeweils gelistet sind."
+    },
+    "category": {
+      "title": "Beste {category} KI-Tools (2026)",
+      "pageTitle": "Beste {category} KI-Tools (2026) – Seite {page}",
+      "description": "Durchsuchen Sie {count} {category} KI-Tools im GetAITools-Verzeichnis. Vergleichen Sie Katalogbeschreibungen, Tags und Katalogdaten und prüfen Sie Funktionen und Preise beim Anbieter.",
+      "intro": "Entdecken Sie {count} KI-Tools in der Kategorie {category}. Vergleichen Sie Optionen für typische Anwendungsfälle, Tags und Katalogdaten; die Einträge sind nach Katalogdatum oder Katalogbewertung sortiert. Details bitte auf der Anbieterseite prüfen."
+    },
+    "privacy": {
+      "title": "Datenschutzerklärung",
+      "description": "Wie GetAITools Informationen bei der Nutzung des KI-Tool-Verzeichnisses erhebt, verwendet und schützt."
+    },
+    "terms": {
+      "title": "Nutzungsbedingungen",
+      "description": "Bedingungen für die Nutzung des GetAITools KI-Tool-Verzeichnisses, Einreichungen und externe Anbieterlinks."
     }
   },
   "Catalog": {

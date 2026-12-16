@@ -1,4 +1,21 @@
+import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
+
+import { languageAlternates, socialMetadata } from '@/lib/seo';
+
+export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
+  const t = await getTranslations({ locale, namespace: 'Metadata.privacy' });
+  const title = t('title');
+  const description = t('description');
+  const path = '/privacy-policy';
+  return {
+    title,
+    description,
+    alternates: languageAlternates(locale, path),
+    ...socialMetadata({ locale, path, title, description }),
+  };
+}
 
 export default function Page() {
   const t = useTranslations('FooterNavigation.privacyPolicy');

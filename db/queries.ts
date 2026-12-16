@@ -148,6 +148,30 @@ export async function getToolByName(name: string): Promise<WebNavigation | null>
   return getDatabase().prepare('SELECT * FROM web_navigation WHERE name = ? LIMIT 1').bind(name).first<WebNavigation>();
 }
 
+export async function getLatestCollectionTimes(): Promise<{
+  overall: string | null;
+  byCategory: Record<string, string>;
+}> {
+  const { results } = await getDatabase()
+    .prepare(
+      `SELECT category_name, MAX(collection_time) AS latest
+       FROM web_navigation
+       WHERE collection_time IS NOT NULL AND collection_time != ''
+       GROUP BY category_name`,
+    )
+    .all<{ category_name: string; latest: string }>();
+  const byCategory: Record<string, string> = {};
+  let overall: string | null = null;
+  results.forEach((row) => {
+    if (!row.latest) return;
+    byCategory[row.category_name] = row.latest;
+    if (!overall || new Date(row.latest).getTime() > new Date(overall).getTime()) {
+      overall = row.latest;
+    }
+  });
+  return { overall, byCategory };
+}
+
 export async function listSitemapTools(offset: number, limit: number) {
   const { results } = await getDatabase()
     .prepare('SELECT name, collection_time FROM web_navigation ORDER BY id ASC LIMIT ? OFFSET ?')

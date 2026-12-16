@@ -1,17 +1,24 @@
 /* eslint-disable react/jsx-props-no-spreading */
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import Script from 'next/script';
 import { getCategory, getToolByName, listTools } from '@/db/queries';
 import { ArrowUpRight, Pencil, Star } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
+import { getCategoryLabel } from '@/lib/category-labels';
 import detailCopy from '@/lib/detail-copy';
 import { DetailSectionKey, parseDetailSections, SECTION_ANCHORS } from '@/lib/detail-sections';
 import { CONTACT_US_EMAIL } from '@/lib/env';
 import { getIntentLocale } from '@/lib/intent-pages';
-import { languageAlternates, localizedUrl, safeJsonLd } from '@/lib/seo';
-import { formatCategoryLabel } from '@/lib/utils';
+import {
+  breadcrumbJsonLd,
+  jsonLdGraph,
+  languageAlternates,
+  localizedUrl,
+  organizationJsonLd,
+  safeJsonLd,
+  socialMetadata,
+} from '@/lib/seo';
 import CoverImage from '@/components/image/CoverImage';
 import MarkdownProse from '@/components/MarkdownProse';
 import WebNavCardList from '@/components/webNav/WebNavCardList';
@@ -30,22 +37,16 @@ export async function generateMetadata({
   const title = `${data.title} | ${t('titleSubfix')}`;
   const path = `/ai/${data.name}`;
   return {
-    title,
+    title: { absolute: title },
     description: data.content,
     alternates: languageAlternates(locale, path),
-    openGraph: {
-      title,
-      description: data.content,
-      url: localizedUrl(locale, path),
-      type: 'website',
-      images: data.thumbnail_url ? [{ url: data.thumbnail_url, alt: data.title }] : undefined,
-    },
-    twitter: {
-      card: data.thumbnail_url ? 'summary_large_image' : 'summary',
+    ...socialMetadata({
+      locale,
+      path,
       title,
       description: data.content,
       images: data.thumbnail_url ? [data.thumbnail_url] : undefined,
-    },
+    }),
   };
 }
 
@@ -68,7 +69,7 @@ export default async function Page({
     }),
     getCategory(data.category_name),
   ]);
-  const categoryTitle = category?.title || formatCategoryLabel(data.category_name);
+  const categoryTitle = getCategoryLabel(data.category_name, category?.title, locale);
   const categoryTitles = { [data.category_name]: categoryTitle };
   const copy = detailCopy[getIntentLocale(locale)];
   const tags =
@@ -82,33 +83,33 @@ export default async function Page({
     ? new Intl.DateTimeFormat(dateLocale, { dateStyle: 'medium' }).format(new Date(data.collection_time))
     : null;
   const detailUrl = localizedUrl(locale, `/ai/${data.name}`);
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'SoftwareApplication',
-        name: data.title,
-        description: data.content,
-        url: detailUrl,
-        applicationCategory: data.category_name,
-        image: data.thumbnail_url || undefined,
-        sameAs: data.url,
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: copy.breadcrumbHome, item: localizedUrl(locale) },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: data.category_name,
-            item: localizedUrl(locale, `/category/${data.category_name}`),
-          },
-          { '@type': 'ListItem', position: 3, name: data.title, item: detailUrl },
-        ],
-      },
-    ],
-  };
+  const dateModified =
+    data.collection_time && !Number.isNaN(new Date(data.collection_time).getTime())
+      ? new Date(data.collection_time).toISOString()
+      : undefined;
+  const organization = organizationJsonLd();
+  const jsonLd = jsonLdGraph([
+    {
+      '@type': 'SoftwareApplication',
+      name: data.title,
+      description: data.content,
+      url: detailUrl,
+      applicationCategory: categoryTitle,
+      operatingSystem: 'Web',
+      image: data.thumbnail_url || undefined,
+      sameAs: data.url,
+      dateModified,
+      featureList: tags.length ? tags : undefined,
+      author: { '@id': organization['@id'] },
+      publisher: { '@id': organization['@id'] },
+    },
+    organization,
+    breadcrumbJsonLd([
+      { name: copy.breadcrumbHome, url: localizedUrl(locale) },
+      { name: categoryTitle, url: localizedUrl(locale, `/category/${data.category_name}`) },
+      { name: data.title, url: detailUrl },
+    ]),
+  ]);
   const reportHref = CONTACT_US_EMAIL
     ? `mailto:${CONTACT_US_EMAIL}?subject=${encodeURIComponent(`Outdated tool: ${data.title}`)}&body=${encodeURIComponent(detailUrl)}`
     : null;
@@ -133,11 +134,7 @@ export default async function Page({
 
   return (
     <div className='w-full pb-6'>
-      <Script
-        id={`tool-${data.id}`}
-        type='application/ld+json'
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
-      />
+      <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
       <nav
         className='flex flex-wrap items-center gap-2 px-4 pt-6 text-sm text-white/60 lg:px-6'
         aria-label='Breadcrumb'
@@ -167,9 +164,12 @@ export default async function Page({
                   {categoryTitle}
                 </Link>
                 {data.star_rating > 0 && (
-                  <span className='inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-white/70'>
-                    <Star className='size-3.5 fill-amber-400 text-amber-400' />
-                    {data.star_rating}
+                  <span
+                    className='inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-white/70'
+                    title={`${copy.rating}: ${data.star_rating} / 5`}
+                  >
+                    <Star className='size-3.5 fill-amber-400 text-amber-400' aria-hidden='true' />
+                    {copy.rating} {data.star_rating}
                   </span>
                 )}
               </div>

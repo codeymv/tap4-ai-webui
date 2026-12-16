@@ -202,6 +202,20 @@
     "categories": {
       "title": "Browse AI Tool Categories | GetAITools Directory",
       "description": "Browse every AI tool category and see how many tools are listed in each."
+    },
+    "category": {
+      "title": "Best {category} AI Tools (2026)",
+      "pageTitle": "Best {category} AI Tools (2026) – Page {page}",
+      "description": "Browse {count} {category} AI tools in the GetAITools directory. Compare catalog descriptions, tags, and catalog dates, then verify features and pricing with each provider.",
+      "intro": "Explore {count} AI tools cataloged under {category}. Compare options for common use cases, tags, and catalog dates; listings are ordered by catalog date or catalog rating, and details should be confirmed on each provider website."
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "How GetAITools collects, uses, and protects information when you use the AI tools directory."
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "description": "Terms and conditions for using the GetAITools AI tools directory, submissions, and external provider links."
     }
   },
   "Catalog": {

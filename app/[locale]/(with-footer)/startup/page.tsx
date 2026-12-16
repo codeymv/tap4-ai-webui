@@ -1,11 +1,26 @@
-import React from 'react';
+import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 
+import { languageAlternates, socialMetadata } from '@/lib/seo';
 import { formatTime } from '@/lib/utils/timeUtils';
 import Faq from '@/components/Faq';
 
 import DesktopTable from './DesktopTable';
 import MobileTable from './MobileTable';
+
+export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
+  const t = await getTranslations({ locale, namespace: 'Startup' });
+  const title = t('title');
+  const description = t('subTitle');
+  const path = '/startup';
+  return {
+    title,
+    description,
+    alternates: languageAlternates(locale, path),
+    ...socialMetadata({ locale, path, title, description }),
+  };
+}
 
 export default function Page() {
   const t = useTranslations('Startup');

@@ -6,8 +6,18 @@ import { ArrowRight, Plus, Sparkles, Star } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
 import { parseSort, parseView, sortToOrder } from '@/lib/catalog';
+import { getCategoryLabel, localizeCategoryTitles } from '@/lib/category-labels';
 import { RevalidateOneHour } from '@/lib/constants';
-import { BASE_URL } from '@/lib/env';
+import { buildFaqEntries } from '@/lib/faq';
+import {
+  faqJsonLd,
+  jsonLdGraph,
+  languageAlternates,
+  organizationJsonLd,
+  safeJsonLd,
+  socialMetadata,
+  websiteJsonLd,
+} from '@/lib/seo';
 import { formatCategoryLabel } from '@/lib/utils';
 import CategoryIcon from '@/components/CategoryIcon';
 import Faq from '@/components/Faq';
@@ -26,22 +36,30 @@ export async function generateMetadata({ params: { locale } }: { params: { local
     namespace: 'Metadata.home',
   });
 
+  const title = t('title');
+  const description = t('description');
+
   return {
-    metadataBase: new URL(BASE_URL),
-    title: t('title'),
-    description: t('description'),
+    title: { absolute: title },
+    description,
     keywords: t('keywords'),
-    alternates: {
-      canonical: './',
-    },
+    alternates: languageAlternates(locale, ''),
+    ...socialMetadata({ locale, path: '', title, description }),
   };
 }
 
 export const revalidate = RevalidateOneHour;
 
-export default async function Page({ searchParams }: { searchParams?: { sort?: string; view?: string } }) {
-  const t = await getTranslations('Home');
-  const catalogT = await getTranslations('Catalog');
+export default async function Page({
+  params: { locale },
+  searchParams,
+}: {
+  params: { locale: string };
+  searchParams?: { sort?: string; view?: string };
+}) {
+  const t = await getTranslations({ locale, namespace: 'Home' });
+  const catalogT = await getTranslations({ locale, namespace: 'Catalog' });
+  const faqT = await getTranslations({ locale, namespace: 'Faq' });
   const sort = parseSort(searchParams?.sort);
   const view = parseView(searchParams?.view, 'grid');
 
@@ -54,10 +72,13 @@ export default async function Page({ searchParams }: { searchParams?: { sort?: s
 
   const categories = categoryList || [];
   const tools = navigationList || [];
-  const categoryTitles = Object.fromEntries(categories.map((item) => [item.name, item.title]));
+  const categoryTitles = localizeCategoryTitles(categories, locale);
+  const faqEntries = buildFaqEntries((key) => faqT(key));
+  const jsonLd = jsonLdGraph([websiteJsonLd(locale, t('subTitle')), organizationJsonLd(), faqJsonLd(faqEntries)]);
 
   return (
     <div className='relative w-full'>
+      <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
       <section className='relative overflow-hidden border-b border-white/[0.05]'>
         <div className='bg-grid mask-fade-b pointer-events-none absolute inset-0 opacity-60' />
         <div className='pointer-events-none absolute -top-48 left-1/2 h-[460px] w-[760px] -translate-x-1/2 rounded-full bg-brand/25 blur-[120px]' />
@@ -76,7 +97,7 @@ export default async function Page({ searchParams }: { searchParams?: { sort?: s
             <TagList
               data={categories.slice(0, 8).map((item) => ({
                 id: String(item.id),
-                name: item.title,
+                name: getCategoryLabel(item.name, item.title, locale),
                 href: `/category/${item.name}`,
               }))}
             />
@@ -133,13 +154,13 @@ export default async function Page({ searchParams }: { searchParams?: { sort?: s
                 <Link
                   key={item.id}
                   href={`/category/${item.name}`}
-                  title={item.title}
+                  title={getCategoryLabel(item.name, item.title, locale)}
                   className='card-surface group flex items-center gap-3 rounded-2xl p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 motion-reduce:hover:translate-y-0 lg:p-4'
                 >
                   <CategoryIcon label={`${item.name} ${item.title}`} className='size-9 sm:size-10' />
                   <span className='min-w-0 flex-1'>
                     <span className='block truncate text-xs font-medium leading-snug text-white/85 transition-colors group-hover:text-white sm:text-sm'>
-                      {item.title}
+                      {getCategoryLabel(item.name, item.title, locale)}
                     </span>
                     <span className='mt-0.5 block text-[11px] text-white/55'>
                       {catalogT('categoryTools', { count: item.tool_count })}
@@ -231,7 +252,7 @@ export default async function Page({ searchParams }: { searchParams?: { sort?: s
                         href={`/category/${item.name}`}
                         className='flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm text-white/70 transition-colors hover:bg-white/[0.05] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60'
                       >
-                        <span className='truncate'>{item.title}</span>
+                        <span className='truncate'>{getCategoryLabel(item.name, item.title, locale)}</span>
                         <span className='shrink-0 text-xs text-white/45'>{item.tool_count}</span>
                       </Link>
                     </li>

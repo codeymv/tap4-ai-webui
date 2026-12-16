@@ -4,7 +4,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { parseSort, parseView } from '@/lib/catalog';
 import { RevalidateOneHour } from '@/lib/constants';
-import { languageAlternates } from '@/lib/seo';
+import { languageAlternates, socialMetadata } from '@/lib/seo';
 
 import ExploreList from '../../ExploreList';
 
@@ -14,10 +14,13 @@ export async function generateMetadata({ params }: { params: { locale: string; p
   const page = Number(params.pageNum);
   if (!Number.isInteger(page) || page < 2) notFound();
   const t = await getTranslations({ locale: params.locale, namespace: 'Metadata.explore' });
+  const title = `${t('title')} · ${page}`;
+  const description = t('description');
   return {
-    title: `${t('title')} · ${page}`,
-    description: t('description'),
+    title: { absolute: title },
+    description,
     alternates: languageAlternates(params.locale, `/explore/page/${page}`),
+    ...socialMetadata({ locale: params.locale, path: `/explore/page/${page}`, title, description }),
   };
 }
 

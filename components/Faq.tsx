@@ -1,25 +1,11 @@
 import { useTranslations } from 'next-intl';
 
-type FaqEntry = {
-  question: string;
-  answers: string[];
-};
+import { buildFaqEntries } from '@/lib/faq';
 
 export default function Faq() {
   const t = useTranslations('Faq');
 
-  const entries: FaqEntry[] = [
-    { question: t('1.question'), answers: [t('1.answer')] },
-    { question: t('2.question'), answers: [t('2.answer-1'), t('2.answer-2'), t('2.answer-3')] },
-    { question: t('3.question'), answers: [t('3.answer-1'), t('3.answer-2')] },
-    { question: t('4.question'), answers: [t('4.answer')] },
-    { question: t('5.question'), answers: [t('5.answer')] },
-    { question: t('6.question'), answers: [t('6.answer')] },
-    { question: t('7.question'), answers: [t('7.answer')] },
-    { question: t('8.question'), answers: [t('8.answer')] },
-    { question: t('9.question'), answers: [t('9.answer')] },
-    { question: t('10.question'), answers: [t('10.answer')] },
-  ];
+  const entries = buildFaqEntries((key) => t(key));
 
   return (
     <section className='mx-auto w-full max-w-pc px-4 py-12 lg:px-6 lg:py-16'>

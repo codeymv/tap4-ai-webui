@@ -202,6 +202,20 @@
     "categories": {
       "title": "Explora categorías de herramientas de IA | GetAITools Directory",
       "description": "Explora todas las categorías de herramientas de IA y cuántas hay en cada una."
+    },
+    "category": {
+      "title": "Mejores herramientas de IA de {category} (2026)",
+      "pageTitle": "Mejores herramientas de IA de {category} (2026) – Página {page}",
+      "description": "Explora {count} herramientas de IA de {category} en el directorio GetAITools. Compara descripciones, etiquetas y fechas del catálogo y verifica funciones y precios con cada proveedor.",
+      "intro": "Descubre {count} herramientas de IA catalogadas en {category}. Compara opciones por casos de uso, etiquetas y fechas del catálogo; la lista se ordena por fecha o valoración del catálogo. Confirma los detalles en la web de cada proveedor."
+    },
+    "privacy": {
+      "title": "Política de privacidad",
+      "description": "Cómo GetAITools recopila, usa y protege la información al utilizar el directorio de herramientas de IA."
+    },
+    "terms": {
+      "title": "Términos del servicio",
+      "description": "Condiciones de uso del directorio de herramientas de IA de GetAITools, envíos y enlaces a proveedores externos."
     }
   },
   "Catalog": {
