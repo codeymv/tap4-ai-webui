@@ -14,7 +14,8 @@ export default function middleware(request: NextRequest) {
   if (prefixed || (pathname !== '/' && pathname.endsWith('/'))) {
     const target = pathname.replace(localePrefix, '').replace(/\/$/, '') || '/';
     if (read && publicPage.test(target)) {
-      const url = request.nextUrl.clone();
+      // NextURL.clone() restores the original trailing slash when serialized.
+      const url = new URL(request.url);
       url.pathname = target;
       return NextResponse.redirect(url, {
         status: 308,
@@ -29,5 +30,5 @@ export default function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!api/|api$|_next/|.*\\..*).*)', '/((?:(?:en|jp|de|es|fr|pt|ru|cn|tw)/)?(?:ai|query)/[^/]+)'],
+  matcher: ['/((?!api/|api$|_next/|.*\\..*).*)', '/((?:(?:en|jp|de|es|fr|pt|ru|cn|tw)/)?(?:ai|query)/[^/]+/?)'],
 };

@@ -5,6 +5,7 @@ import { listCategories, listTools } from '@/db/queries';
 import { getTranslations } from 'next-intl/server';
 
 import { RevalidateOneHour } from '@/lib/constants';
+import decodeRouteParam from '@/lib/route-param';
 import { siteUrlFor } from '@/lib/seo';
 import Empty from '@/components/Empty';
 import Faq from '@/components/Faq';
@@ -36,7 +37,7 @@ export default async function Page({ params }: { params: { search?: string } }) 
   const t = await getTranslations('Home');
   const [categoryList, dataList] = await Promise.all([
     listCategories(),
-    listTools({ searchDetail: params?.search || '', order: 'id_desc' }),
+    listTools({ searchDetail: decodeRouteParam(params?.search), order: 'id_desc' }),
   ]);
   const categoryTitles = Object.fromEntries((categoryList || []).map((item) => [item.name, item.title]));
 

@@ -5,9 +5,11 @@ import { POST } from './route';
 
 const mocks = vi.hoisted(() => ({
   reviewCandidate: vi.fn(),
+  revalidatePath: vi.fn(),
   store: {},
 }));
 
+vi.mock('next/cache', () => ({ revalidatePath: mocks.revalidatePath }));
 vi.mock('@/lib/admin/review-auth', () => ({ verifyReviewAuthorization: () => true }));
 vi.mock('@/lib/crawler/review', () => ({ default: mocks.reviewCandidate }));
 vi.mock('@/lib/crawler/store', () => ({ default: () => mocks.store }));
@@ -34,6 +36,17 @@ describe('crawler review API', () => {
     expect(response.status).toBe(200);
     await expect(response.json()).resolves.toEqual({ status: 'pending' });
     expect(mocks.reviewCandidate).toHaveBeenCalledWith(mocks.store, 1, 'rewrite', undefined);
+  });
+
+  it('revalidates the same encoded tool URL that is linked on publication', async () => {
+    mocks.reviewCandidate.mockResolvedValue({ status: 'published', categoryName: 'image', name: 'space name' });
+    const request = new NextRequest('http://localhost/api/crawl/review/1', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'approve' }),
+    });
+
+    expect((await POST(request, { params: { id: '1' } })).status).toBe(200);
+    expect(mocks.revalidatePath).toHaveBeenCalledWith('/ai/space%20name');
   });
 
   it('rejects an unknown category instead of publishing it', async () => {

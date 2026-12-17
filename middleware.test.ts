@@ -58,3 +58,18 @@ it('matches dotted public paths after Next compiles the matcher and skips non-pa
     expect(matches(path)).toBe(false);
   });
 });
+
+it.each([
+  ['/ai/example.com/', '/ai/example.com'],
+  ['/jp/ai/example.com/', '/ai/example.com'],
+  ['/cn/query/tool.io/', '/query/tool.io'],
+  ['/cn/', '/'],
+])('redirects %s directly to its final URL with the original query', (path, target) => {
+  const matchers = getMiddlewareMatchers(config.matcher, {});
+  expect(matchers.some(({ regexp }) => new RegExp(regexp).test(path))).toBe(true);
+  const search = '?view=list&ref=a%2Fb&ref=c';
+  const response = visit(path + search);
+  expect(response.status).toBe(308);
+  expect(response.headers.get('location')).toBe(`https://getaitools.app${target}${search}`);
+  expect(visit(target + search).headers.has('location')).toBe(false);
+});

@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 
+import decodeRouteParam from '@/lib/route-param';
 import SearchForm from '@/components/home/SearchForm';
 
 export default async function Layout({ children, params }: { children: React.ReactNode; params: { search?: string } }) {
@@ -14,7 +15,7 @@ export default async function Layout({ children, params }: { children: React.Rea
         <h2 className='max-w-2xl text-balance text-sm leading-7 text-white/55 lg:text-base'>{t('subTitle')}</h2>
       </div>
       <div className='flex w-full items-center justify-center'>
-        <SearchForm size='lg' className='max-w-2xl' defaultSearch={decodeURI(params?.search || '')} />
+        <SearchForm size='lg' className='max-w-2xl' defaultSearch={decodeRouteParam(params?.search)} />
       </div>
       {children}
     </div>
