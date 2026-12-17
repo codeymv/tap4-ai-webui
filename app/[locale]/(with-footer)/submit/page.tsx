@@ -3,7 +3,7 @@ import { Send } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 
-import { languageAlternates, socialMetadata } from '@/lib/seo';
+import { siteUrlFor, socialMetadata } from '@/lib/seo';
 import Faq from '@/components/Faq';
 
 import SubmitForm from './SubmitForm';
@@ -21,8 +21,8 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   return {
     title: { absolute: title },
     description,
-    alternates: languageAlternates(locale, path),
-    ...socialMetadata({ locale, path, title, description }),
+    alternates: { canonical: siteUrlFor(path) },
+    ...socialMetadata({ path, title, description }),
   };
 }
 

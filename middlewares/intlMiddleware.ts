@@ -1,13 +1,11 @@
 import createMiddleware from 'next-intl/middleware';
 
-import { localePrefix } from '@/app/navigation';
-
-import { locales } from '../i18n';
-
+// Keep [locale] as an internal route only. Old cookies must not change public URLs.
 const intlMiddleware = createMiddleware({
-  locales,
+  locales: ['en'],
   defaultLocale: 'en',
-  localePrefix,
+  localePrefix: 'as-needed',
+  localeDetection: false,
   alternateLinks: false,
 });
 

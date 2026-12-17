@@ -7,6 +7,8 @@ const withNextIntl = createNextIntlPlugin();
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Strip legacy language prefixes and trailing slashes in a single redirect.
+  skipTrailingSlashRedirect: true,
   env: {
     NEXT_BASE_API: process.env.NEXT_BASE_API,
   },

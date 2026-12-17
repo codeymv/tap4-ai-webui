@@ -9,12 +9,10 @@ import { getIntentLocale, getIntentPage, intentCopy, interpolate } from '@/lib/i
 import {
   breadcrumbJsonLd,
   faqJsonLd,
-  getHtmlLang,
   itemListJsonLd,
   jsonLdGraph,
-  languageAlternates,
-  localizedUrl,
   safeJsonLd,
+  siteUrlFor,
   socialMetadata,
 } from '@/lib/seo';
 import WebNavCardList from '@/components/webNav/WebNavCardList';
@@ -34,8 +32,8 @@ export async function generateMetadata({ params }: { params: { locale: string; i
   return {
     title,
     description,
-    alternates: languageAlternates(params.locale, path),
-    ...socialMetadata({ locale: params.locale, path, title, description }),
+    alternates: { canonical: siteUrlFor(path) },
+    ...socialMetadata({ path, title, description }),
   };
 }
 
@@ -63,14 +61,14 @@ export default async function IntentPage({ params }: { params: { locale: string;
       '@type': 'CollectionPage',
       name: title,
       description,
-      url: localizedUrl(params.locale, path),
-      inLanguage: getHtmlLang(params.locale),
-      mainEntity: itemListJsonLd(tools || [], params.locale),
+      url: siteUrlFor(path),
+      inLanguage: 'en',
+      mainEntity: itemListJsonLd(tools || []),
     },
     breadcrumbJsonLd([
-      { name: homeLabel, url: localizedUrl(params.locale) },
-      { name: categoryTitle, url: localizedUrl(params.locale, `/category/${page.category}`) },
-      { name: title, url: localizedUrl(params.locale, path) },
+      { name: homeLabel, url: siteUrlFor() },
+      { name: categoryTitle, url: siteUrlFor(`/category/${page.category}`) },
+      { name: title, url: siteUrlFor(path) },
     ]),
     faqJsonLd(copy.faq.map(([question, answer]) => ({ question, answers: [answer] }))),
   ]);

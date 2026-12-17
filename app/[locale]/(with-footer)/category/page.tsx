@@ -9,12 +9,10 @@ import { buildFaqEntries } from '@/lib/faq';
 import {
   breadcrumbJsonLd,
   faqJsonLd,
-  getHtmlLang,
   jsonLdGraph,
-  languageAlternates,
-  localizedUrl,
   organizationJsonLd,
   safeJsonLd,
+  siteUrlFor,
   socialMetadata,
   websiteJsonLd,
 } from '@/lib/seo';
@@ -33,8 +31,8 @@ export async function generateMetadata({ params }: { params: { locale: string } 
   return {
     title: { absolute: title },
     description,
-    alternates: languageAlternates(params.locale, path),
-    ...socialMetadata({ locale: params.locale, path, title, description }),
+    alternates: { canonical: siteUrlFor(path) },
+    ...socialMetadata({ path, title, description }),
   };
 }
 
@@ -46,14 +44,14 @@ export default async function CategoriesPage({ params }: { params: { locale: str
   const list = categories || [];
   const categoriesLabel = t('categories');
   const jsonLd = jsonLdGraph([
-    websiteJsonLd(params.locale, t('browseCategoriesSub')),
+    websiteJsonLd(t('browseCategoriesSub')),
     organizationJsonLd(),
     {
       '@type': 'CollectionPage',
       name: t('browseCategories'),
       description: t('browseCategoriesSub'),
-      url: localizedUrl(params.locale, '/category'),
-      inLanguage: getHtmlLang(params.locale),
+      url: siteUrlFor('/category'),
+      inLanguage: 'en',
       mainEntity: {
         '@type': 'ItemList',
         numberOfItems: list.length,
@@ -61,13 +59,13 @@ export default async function CategoriesPage({ params }: { params: { locale: str
           '@type': 'ListItem',
           position: index + 1,
           name: getCategoryLabel(category.name, category.title, params.locale),
-          url: localizedUrl(params.locale, `/category/${category.name}`),
+          url: siteUrlFor(`/category/${category.name}`),
         })),
       },
     },
     breadcrumbJsonLd([
-      { name: categoryT('home'), url: localizedUrl(params.locale) },
-      { name: categoriesLabel, url: localizedUrl(params.locale, '/category') },
+      { name: categoryT('home'), url: siteUrlFor() },
+      { name: categoriesLabel, url: siteUrlFor('/category') },
     ]),
     faqJsonLd(buildFaqEntries((key) => faqT(key))),
   ]);

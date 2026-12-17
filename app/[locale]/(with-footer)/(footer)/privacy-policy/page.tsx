@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 
-import { languageAlternates, socialMetadata } from '@/lib/seo';
+import { siteUrlFor, socialMetadata } from '@/lib/seo';
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'Metadata.privacy' });
@@ -12,8 +12,8 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   return {
     title,
     description,
-    alternates: languageAlternates(locale, path),
-    ...socialMetadata({ locale, path, title, description }),
+    alternates: { canonical: siteUrlFor(path) },
+    ...socialMetadata({ path, title, description }),
   };
 }
 

@@ -10,7 +10,7 @@
     "crawler:worker": "tsx scripts/crawl-worker.ts",
     "start": "next start",
     "test": "vitest run",
-    "lint": "next lint --cache",
+    "lint": "next lint",
     "lint:fix": "eslint --fix .",
     "prettier": "prettier --write .",
     "prepare": "husky",

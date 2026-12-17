@@ -6,6 +6,8 @@ import runBatchWithinBudget from '@/lib/crawler/run-batch';
 import createCrawlerStore from '@/lib/crawler/store';
 import authorizeCron from '@/lib/cron/auth';
 
+import toolPath from '../../../../lib/tool-path';
+
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 export const runtime = 'nodejs';
@@ -35,7 +37,7 @@ async function processQueue(req: NextRequest) {
       revalidatePath('/');
       revalidatePath('/explore');
       revalidatePath(`/category/${result.categoryName}`);
-      revalidatePath(`/ai/${result.name}`);
+      revalidatePath(toolPath(result.name));
     });
     return NextResponse.json({ elapsedMs: Date.now() - startedAt, processed });
   } catch (error) {

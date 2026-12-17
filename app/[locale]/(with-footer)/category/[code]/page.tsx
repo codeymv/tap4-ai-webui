@@ -12,12 +12,10 @@ import { buildFaqEntries } from '@/lib/faq';
 import {
   breadcrumbJsonLd,
   faqJsonLd,
-  getHtmlLang,
   itemListJsonLd,
   jsonLdGraph,
-  languageAlternates,
-  localizedUrl,
   safeJsonLd,
+  siteUrlFor,
   socialMetadata,
 } from '@/lib/seo';
 
@@ -40,9 +38,9 @@ export async function generateMetadata({ params }: { params: { code: string; loc
   return {
     title,
     description,
-    alternates: languageAlternates(params.locale, path),
+    alternates: { canonical: siteUrlFor(path) },
     ...(count === 0 ? { robots: { index: false, follow: true } } : {}),
-    ...socialMetadata({ locale: params.locale, path, title, description }),
+    ...socialMetadata({ path, title, description }),
   };
 }
 
@@ -86,14 +84,14 @@ export default async function Page({
       '@type': 'CollectionPage',
       name: title,
       description,
-      url: localizedUrl(params.locale, path),
-      inLanguage: getHtmlLang(params.locale),
-      mainEntity: itemListJsonLd(navigationList || [], params.locale),
+      url: siteUrlFor(path),
+      inLanguage: 'en',
+      mainEntity: itemListJsonLd(navigationList || []),
     },
     breadcrumbJsonLd([
-      { name: categoryT('home'), url: localizedUrl(params.locale) },
-      { name: catalogT('categories'), url: localizedUrl(params.locale, '/category') },
-      { name: headerTitle, url: localizedUrl(params.locale, path) },
+      { name: categoryT('home'), url: siteUrlFor() },
+      { name: catalogT('categories'), url: siteUrlFor('/category') },
+      { name: headerTitle, url: siteUrlFor(path) },
     ]),
     faqJsonLd(buildFaqEntries((key) => faqT(key))),
   ]);

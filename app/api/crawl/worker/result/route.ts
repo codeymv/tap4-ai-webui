@@ -6,6 +6,8 @@ import verifyWorkerAuthorization from '@/lib/crawler/worker-auth';
 import { workerResultSchema } from '@/lib/crawler/worker-contract';
 import createCrawlerWorkerStore from '@/lib/crawler/worker-store';
 
+import toolPath from '../../../../../lib/tool-path';
+
 export const runtime = 'nodejs';
 
 export async function POST(req: NextRequest) {
@@ -18,7 +20,7 @@ export async function POST(req: NextRequest) {
     revalidatePath('/');
     revalidatePath('/explore');
     revalidatePath(`/category/${result.categoryName}`);
-    revalidatePath(`/ai/${result.name}`);
+    revalidatePath(toolPath(result.name));
     return NextResponse.json(result);
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Worker result failed';

@@ -11,6 +11,7 @@ import {
 } from '@/lib/admin/review-auth';
 import reviewCandidate, { ReviewAction } from '@/lib/crawler/review';
 import createCrawlerStore from '@/lib/crawler/store';
+import toolPath from '@/lib/tool-path';
 
 const ADMIN_PATH = '/admin/crawl';
 
@@ -51,7 +52,7 @@ export async function review(formData: FormData) {
       revalidatePath('/');
       revalidatePath('/explore');
       revalidatePath(`/category/${result.categoryName}`);
-      revalidatePath(`/ai/${result.name}`);
+      if (result.name) revalidatePath(toolPath(result.name));
     }
     revalidatePath(ADMIN_PATH);
   } catch (error) {

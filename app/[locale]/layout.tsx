@@ -8,7 +8,7 @@ import Navigation from '@/components/home/Navigation';
 import './globals.css';
 
 import { BASE_URL } from '@/lib/env';
-import { getAlternateOgLocales, getHtmlLang, getOgLocale, SITE_NAME } from '@/lib/seo';
+import { SITE_NAME } from '@/lib/seo';
 import GoogleAdScript from '@/components/ad/GoogleAdScript';
 import SeoScript from '@/components/seo/SeoScript';
 
@@ -26,8 +26,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
     openGraph: {
       type: 'website',
       siteName: SITE_NAME,
-      locale: getOgLocale(locale),
-      alternateLocale: getAlternateOgLocales(locale),
+      locale: 'en_US',
     },
     twitter: {
       card: 'summary_large_image',
@@ -45,7 +44,7 @@ export default function RootLayout({
   const messages = useMessages();
 
   return (
-    <html lang={getHtmlLang(locale)} suppressHydrationWarning className='dark'>
+    <html lang='en' suppressHydrationWarning className='dark'>
       <body className='relative mx-auto flex min-h-screen w-full flex-col bg-tap4-black font-sans text-white antialiased'>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Toaster
