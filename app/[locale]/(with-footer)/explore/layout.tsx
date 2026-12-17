@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 
-import { languageAlternates, socialMetadata } from '@/lib/seo';
+import { siteUrlFor, socialMetadata } from '@/lib/seo';
 import Faq from '@/components/Faq';
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
@@ -17,8 +17,8 @@ export async function generateMetadata({ params: { locale } }: { params: { local
     title: { absolute: title },
     description,
     keywords: t('keywords'),
-    alternates: languageAlternates(locale, '/explore'),
-    ...socialMetadata({ locale, path: '/explore', title, description }),
+    alternates: { canonical: siteUrlFor('/explore') },
+    ...socialMetadata({ path: '/explore', title, description }),
   };
 }
 

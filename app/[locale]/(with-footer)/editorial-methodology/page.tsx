@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 import { getIntentLocale } from '@/lib/intent-pages';
-import { languageAlternates, socialMetadata } from '@/lib/seo';
+import { siteUrlFor, socialMetadata } from '@/lib/seo';
 
 const copy = {
   en: [
@@ -65,13 +65,8 @@ export async function generateMetadata({ params }: { params: { locale: string } 
   return {
     title: text[0],
     description: text[1],
-    alternates: languageAlternates(params.locale, '/editorial-methodology'),
-    ...socialMetadata({
-      locale: params.locale,
-      path: '/editorial-methodology',
-      title: text[0],
-      description: text[1],
-    }),
+    alternates: { canonical: siteUrlFor('/editorial-methodology') },
+    ...socialMetadata({ path: '/editorial-methodology', title: text[0], description: text[1] }),
   };
 }
 

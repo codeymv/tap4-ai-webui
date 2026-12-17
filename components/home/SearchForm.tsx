@@ -37,7 +37,7 @@ export default function SearchForm({
 
   const onSubmit = (data: z.infer<typeof FormSchema>) => {
     if (!data.search.trim()) return;
-    router.push(`/query/${data.search}`);
+    router.push(`/query/${encodeURIComponent(data.search)}`);
   };
 
   const isLarge = size === 'lg';

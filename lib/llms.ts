@@ -1,3 +1,5 @@
+import toolPath from '@/lib/tool-path';
+
 import 'server-only';
 
 import { countTools, listCategoriesWithCounts, listTools } from '@/db/queries';
@@ -7,7 +9,7 @@ import enMessages from '@/messages/en.json';
 import { getCategoryLabel } from '@/lib/category-labels';
 import { buildFaqEntries } from '@/lib/faq';
 import { intentPages } from '@/lib/intent-pages';
-import { localizedUrl, SITE_NAME } from '@/lib/seo';
+import { SITE_NAME, siteUrlFor } from '@/lib/seo';
 
 const faqMessages = enMessages.Faq as unknown as Record<string, Record<string, string>>;
 
@@ -25,7 +27,7 @@ function singleLine(value: string | null | undefined, maxLength = 240) {
 function formatToolLine(tool: WebNavigation) {
   const rating = tool.star_rating > 0 ? ` — catalog rating ${tool.star_rating}/5 (editorial)` : '';
   const blurb = singleLine(tool.content);
-  return `- [${tool.title}](${localizedUrl('en', `/ai/${encodeURIComponent(tool.name)}`)})${rating}: ${blurb}`;
+  return `- [${tool.title}](${siteUrlFor(toolPath(tool.name))})${rating}: ${blurb}`;
 }
 
 async function buildSharedSections() {
@@ -41,12 +43,12 @@ async function buildSharedSections() {
     .filter((category) => category.tool_count > 0)
     .map(
       (category) =>
-        `- ${getCategoryLabel(category.name, category.title, 'en')} (${category.tool_count} tools): ${localizedUrl('en', `/category/${category.name}`)}`,
+        `- ${getCategoryLabel(category.name, category.title, 'en')} (${category.tool_count} tools): ${siteUrlFor(`/category/${category.name}`)}`,
     )
     .join('\n');
 
   const intentsSection = intentPages
-    .map((intent) => `- ${intent.labels.en}: ${localizedUrl('en', `/best/${intent.slug}`)}`)
+    .map((intent) => `- ${intent.labels.en}: ${siteUrlFor(`/best/${intent.slug}`)}`)
     .join('\n');
 
   const topToolsSection = (topTools || []).map(formatToolLine).join('\n');
@@ -73,14 +75,14 @@ export async function buildLlmsText() {
 
 ## Site structure
 
-- Home: ${localizedUrl('en')}
-- Explore all AI tools: ${localizedUrl('en', '/explore')}
-- All categories: ${localizedUrl('en', '/category')}
-- Submit a tool: ${localizedUrl('en', '/submit')}
-- Startup launch directory: ${localizedUrl('en', '/startup')}
-- Editorial methodology: ${localizedUrl('en', '/editorial-methodology')}
-- Sitemap: ${localizedUrl('en', '/sitemap.xml')}
-- Full directory (llms-full.txt): ${localizedUrl('en', '/llms-full.txt')}
+- Home: ${siteUrlFor()}
+- Explore all AI tools: ${siteUrlFor('/explore')}
+- All categories: ${siteUrlFor('/category')}
+- Submit a tool: ${siteUrlFor('/submit')}
+- Startup launch directory: ${siteUrlFor('/startup')}
+- Editorial methodology: ${siteUrlFor('/editorial-methodology')}
+- Sitemap: ${siteUrlFor('/sitemap.xml')}
+- Full directory (llms-full.txt): ${siteUrlFor('/llms-full.txt')}
 
 ## Categories
 
@@ -105,7 +107,7 @@ ${faqSection}
 - Catalog ratings are editorial ratings assigned by GetAITools; they are not user reviews and are not published as schema.org aggregateRating or Review markup.
 - Catalog entries summarize provider websites and public page content. A catalog date records when an entry was added or refreshed, not independent verification of every claim.
 - Features, pricing, privacy terms, and availability change frequently. Confirm decision-critical details on the provider website.
-- Tool detail pages are available at ${localizedUrl('en', '/ai')}/{tool-slug}; category pages at ${localizedUrl('en', '/category')}/{category-slug}; guides at ${localizedUrl('en', '/best')}/{intent-slug}.
+- Tool detail pages are available at ${siteUrlFor('/ai')}/{tool-slug}; category pages at ${siteUrlFor('/category')}/{category-slug}; guides at ${siteUrlFor('/best')}/{intent-slug}.
 `;
 }
 
@@ -127,7 +129,7 @@ export async function buildLlmsFullText() {
         .map((tool) => {
           const lines = [
             `### ${tool.title}`,
-            `URL: ${localizedUrl('en', `/ai/${encodeURIComponent(tool.name)}`)}`,
+            `URL: ${siteUrlFor(toolPath(tool.name))}`,
             `Provider: ${tool.url}`,
             `Category: ${label}`,
             tool.star_rating > 0 ? `Catalog rating (editorial): ${tool.star_rating}/5` : null,
@@ -148,11 +150,11 @@ export async function buildLlmsFullText() {
 
 ## Site structure
 
-- Home: ${localizedUrl('en')}
-- Explore all AI tools: ${localizedUrl('en', '/explore')}
-- All categories: ${localizedUrl('en', '/category')}
-- Submit a tool: ${localizedUrl('en', '/submit')}
-- Editorial methodology: ${localizedUrl('en', '/editorial-methodology')}
+- Home: ${siteUrlFor()}
+- Explore all AI tools: ${siteUrlFor('/explore')}
+- All categories: ${siteUrlFor('/category')}
+- Submit a tool: ${siteUrlFor('/submit')}
+- Editorial methodology: ${siteUrlFor('/editorial-methodology')}
 
 ## Categories
 

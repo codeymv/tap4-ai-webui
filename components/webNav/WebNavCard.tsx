@@ -4,6 +4,7 @@ import { WebNavigation } from '@/db/types';
 import { ArrowUpRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+import toolPath from '@/lib/tool-path';
 import { formatCategoryLabel } from '@/lib/utils';
 import CoverImage from '@/components/image/CoverImage';
 import { Link } from '@/app/navigation';
@@ -42,7 +43,7 @@ export default function WebNavCard({
       <div className='flex flex-1 flex-col gap-2 p-4'>
         <h3 className='line-clamp-1 text-[15px] font-semibold text-white transition-colors group-hover:text-brand-light'>
           <Link
-            href={`/ai/${name}`}
+            href={toolPath(name)}
             title={title}
             className='after:absolute after:inset-0 after:z-10 after:rounded-2xl focus-visible:outline-none'
           >

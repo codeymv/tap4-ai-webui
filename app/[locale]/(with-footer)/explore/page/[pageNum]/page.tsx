@@ -4,7 +4,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { parseSort, parseView } from '@/lib/catalog';
 import { RevalidateOneHour } from '@/lib/constants';
-import { languageAlternates, socialMetadata } from '@/lib/seo';
+import { siteUrlFor, socialMetadata } from '@/lib/seo';
 
 import ExploreList from '../../ExploreList';
 
@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: { params: { locale: string; p
   return {
     title: { absolute: title },
     description,
-    alternates: languageAlternates(params.locale, `/explore/page/${page}`),
-    ...socialMetadata({ locale: params.locale, path: `/explore/page/${page}`, title, description }),
+    alternates: { canonical: siteUrlFor(`/explore/page/${page}`) },
+    ...socialMetadata({ path: `/explore/page/${page}`, title, description }),
   };
 }
 

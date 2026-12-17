@@ -1,18 +1,23 @@
 import { describe, expect, it } from 'vitest';
 
-import { languageAlternates, localizedUrl, safeJsonLd } from './seo';
+import { itemListJsonLd, safeJsonLd, siteUrlFor, socialMetadata, websiteJsonLd } from './seo';
+import toolPath from './tool-path';
 
-describe('SEO helpers', () => {
-  it('uses unprefixed English URLs and prefixed translated URLs', () => {
-    expect(new URL(localizedUrl('en', '/ai/example')).pathname).toBe('/ai/example');
-    expect(new URL(localizedUrl('cn', '/ai/example')).pathname).toBe('/cn/ai/example');
+describe('English SEO', () => {
+  it('keeps unprefixed paths in social and structured data without alternate locales', () => {
+    const path = '/category/text-writing/page/2';
+    const { openGraph } = socialMetadata({ path, title: 'Writing', description: 'Tools' });
+    expect(new URL(openGraph.url).pathname).toBe(path);
+    expect(openGraph.locale).toBe('en_US');
+    expect(openGraph).not.toHaveProperty('alternateLocale');
+    expect(websiteJsonLd('Tools')).toMatchObject({ inLanguage: 'en', url: siteUrlFor('/') });
   });
 
-  it('makes each localized page self-canonical with complete language alternates', () => {
-    const alternates = languageAlternates('cn', '/best/ai-writing-assistants');
-    expect(new URL(alternates.canonical).pathname).toBe('/cn/best/ai-writing-assistants');
-    expect(new URL(alternates.languages.en).pathname).toBe('/best/ai-writing-assistants');
-    expect(alternates.languages['x-default']).toBe(alternates.languages.en);
+  it('encodes raw tool names once in links and JSON-LD', () => {
+    const name = 'a.b 50%/#?';
+    const path = '/ai/a.b%2050%25%2F%23%3F';
+    expect(toolPath(name)).toBe(path);
+    expect(itemListJsonLd([{ name, title: 'Example' }]).itemListElement[0].url).toBe(siteUrlFor(path));
   });
 
   it('escapes HTML-significant characters in JSON-LD', () => {

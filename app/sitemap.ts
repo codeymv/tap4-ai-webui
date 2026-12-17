@@ -1,10 +1,10 @@
 import { type MetadataRoute } from 'next';
 import { countTools, getLatestCollectionTimes, listCategoriesWithCounts, listSitemapTools } from '@/db/queries';
-import { locales } from '@/i18n';
 
 import { InfoPageSize } from '@/lib/constants';
 import { intentPages } from '@/lib/intent-pages';
-import { localizedUrl } from '@/lib/seo';
+import { siteUrlFor } from '@/lib/seo';
+import toolPath from '@/lib/tool-path';
 
 export const dynamic = 'force-dynamic';
 
@@ -91,7 +91,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     routes.push(
       withDate(
         {
-          path: `/ai/${encodeURIComponent(tool.name)}`,
+          path: toolPath(tool.name),
           changeFrequency: 'weekly' as const,
           priority: 0.8,
         },
@@ -100,12 +100,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ),
   );
 
-  return routes.flatMap((route) =>
-    locales.map((locale) => ({
-      url: localizedUrl(locale, route.path),
-      ...(route.lastModified ? { lastModified: route.lastModified } : {}),
-      changeFrequency: route.changeFrequency,
-      priority: route.priority,
-    })),
-  );
+  return routes.map(({ path, ...metadata }) => ({
+    url: siteUrlFor(path),
+    ...metadata,
+  }));
 }

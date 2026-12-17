@@ -5,6 +5,8 @@ import { verifyReviewAuthorization } from '@/lib/admin/review-auth';
 import reviewCandidate, { ReviewAction } from '@/lib/crawler/review';
 import createCrawlerStore from '@/lib/crawler/store';
 
+import toolPath from '../../../../../lib/tool-path';
+
 export const runtime = 'nodejs';
 
 export async function POST(req: NextRequest, { params: { id } }: { params: { id: string } }) {
@@ -27,7 +29,7 @@ export async function POST(req: NextRequest, { params: { id } }: { params: { id:
       revalidatePath('/');
       revalidatePath('/explore');
       revalidatePath(`/category/${result.categoryName}`);
-      revalidatePath(`/ai/${result.name}`);
+      if (result.name) revalidatePath(toolPath(result.name));
     }
     return NextResponse.json(result);
   } catch (error) {

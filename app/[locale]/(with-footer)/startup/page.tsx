@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 
-import { languageAlternates, socialMetadata } from '@/lib/seo';
+import { siteUrlFor, socialMetadata } from '@/lib/seo';
 import { formatTime } from '@/lib/utils/timeUtils';
 import Faq from '@/components/Faq';
 
@@ -17,8 +17,8 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   return {
     title,
     description,
-    alternates: languageAlternates(locale, path),
-    ...socialMetadata({ locale, path, title, description }),
+    alternates: { canonical: siteUrlFor(path) },
+    ...socialMetadata({ path, title, description }),
   };
 }
 

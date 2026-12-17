@@ -11,12 +11,13 @@ import { buildFaqEntries } from '@/lib/faq';
 import {
   faqJsonLd,
   jsonLdGraph,
-  languageAlternates,
   organizationJsonLd,
   safeJsonLd,
+  siteUrlFor,
   socialMetadata,
   websiteJsonLd,
 } from '@/lib/seo';
+import toolPath from '@/lib/tool-path';
 import { formatCategoryLabel } from '@/lib/utils';
 import CategoryIcon from '@/components/CategoryIcon';
 import Faq from '@/components/Faq';
@@ -43,8 +44,8 @@ export async function generateMetadata({ params: { locale } }: { params: { local
     title: { absolute: title },
     description,
     keywords: t('keywords'),
-    alternates: languageAlternates(locale, ''),
-    ...socialMetadata({ locale, path: '', title, description }),
+    alternates: { canonical: siteUrlFor('') },
+    ...socialMetadata({ path: '', title, description }),
   };
 }
 
@@ -74,7 +75,7 @@ export default async function Page({
   const tools = navigationList || [];
   const categoryTitles = localizeCategoryTitles(categories, locale);
   const faqEntries = buildFaqEntries((key) => faqT(key));
-  const jsonLd = jsonLdGraph([websiteJsonLd(locale, t('subTitle')), organizationJsonLd(), faqJsonLd(faqEntries)]);
+  const jsonLd = jsonLdGraph([websiteJsonLd(t('subTitle')), organizationJsonLd(), faqJsonLd(faqEntries)]);
 
   return (
     <div className='relative w-full'>
@@ -218,7 +219,7 @@ export default async function Page({
                       />
                       <span className='min-w-0 flex-1'>
                         <Link
-                          href={`/ai/${tool.name}`}
+                          href={toolPath(tool.name)}
                           title={tool.title}
                           className='block truncate text-sm font-medium text-white/85 transition-colors after:absolute after:inset-0 hover:text-brand-light focus-visible:outline-none'
                         >

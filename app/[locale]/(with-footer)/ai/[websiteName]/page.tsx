@@ -10,15 +10,9 @@ import detailCopy from '@/lib/detail-copy';
 import { DetailSectionKey, parseDetailSections, SECTION_ANCHORS } from '@/lib/detail-sections';
 import { CONTACT_US_EMAIL } from '@/lib/env';
 import { getIntentLocale } from '@/lib/intent-pages';
-import {
-  breadcrumbJsonLd,
-  jsonLdGraph,
-  languageAlternates,
-  localizedUrl,
-  organizationJsonLd,
-  safeJsonLd,
-  socialMetadata,
-} from '@/lib/seo';
+import decodeRouteParam from '@/lib/route-param';
+import { breadcrumbJsonLd, jsonLdGraph, organizationJsonLd, safeJsonLd, siteUrlFor, socialMetadata } from '@/lib/seo';
+import toolPath from '@/lib/tool-path';
 import CoverImage from '@/components/image/CoverImage';
 import MarkdownProse from '@/components/MarkdownProse';
 import WebNavCardList from '@/components/webNav/WebNavCardList';
@@ -30,18 +24,17 @@ export async function generateMetadata({
   params: { locale: string; websiteName: string };
 }): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'Metadata.ai' });
-  const data = await getToolByName(websiteName);
+  const data = await getToolByName(decodeRouteParam(websiteName));
 
   if (!data) notFound();
 
   const title = `${data.title} | ${t('titleSubfix')}`;
-  const path = `/ai/${data.name}`;
+  const path = toolPath(data.name);
   return {
     title: { absolute: title },
     description: data.content,
-    alternates: languageAlternates(locale, path),
+    alternates: { canonical: siteUrlFor(path) },
     ...socialMetadata({
-      locale,
       path,
       title,
       description: data.content,
@@ -57,7 +50,7 @@ export default async function Page({
 }) {
   const t = await getTranslations({ locale, namespace: 'Startup.detail' });
   const catalogT = await getTranslations({ locale, namespace: 'Catalog' });
-  const data = await getToolByName(websiteName);
+  const data = await getToolByName(decodeRouteParam(websiteName));
   if (!data) notFound();
 
   const [similarTools, category] = await Promise.all([
@@ -82,7 +75,7 @@ export default async function Page({
   const catalogDate = data.collection_time
     ? new Intl.DateTimeFormat(dateLocale, { dateStyle: 'medium' }).format(new Date(data.collection_time))
     : null;
-  const detailUrl = localizedUrl(locale, `/ai/${data.name}`);
+  const detailUrl = siteUrlFor(toolPath(data.name));
   const dateModified =
     data.collection_time && !Number.isNaN(new Date(data.collection_time).getTime())
       ? new Date(data.collection_time).toISOString()
@@ -105,8 +98,8 @@ export default async function Page({
     },
     organization,
     breadcrumbJsonLd([
-      { name: copy.breadcrumbHome, url: localizedUrl(locale) },
-      { name: categoryTitle, url: localizedUrl(locale, `/category/${data.category_name}`) },
+      { name: copy.breadcrumbHome, url: siteUrlFor() },
+      { name: categoryTitle, url: siteUrlFor(`/category/${data.category_name}`) },
       { name: data.title, url: detailUrl },
     ]),
   ]);

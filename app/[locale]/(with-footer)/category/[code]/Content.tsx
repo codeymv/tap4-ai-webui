@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { buildCatalogHref, ToolSort, ToolView } from '@/lib/catalog';
 import { getCategoryLabel } from '@/lib/category-labels';
 import { getIntentLocale, intentPages } from '@/lib/intent-pages';
+import toolPath from '@/lib/tool-path';
 import { cn } from '@/lib/utils';
 import CategoryIcon from '@/components/CategoryIcon';
 import Empty from '@/components/Empty';
@@ -212,7 +213,7 @@ export default function Content({
                     />
                     <span className='min-w-0 flex-1'>
                       <Link
-                        href={`/ai/${tool.name}`}
+                        href={toolPath(tool.name)}
                         title={tool.title}
                         className='block truncate text-sm font-medium text-white/85 transition-colors after:absolute after:inset-0 hover:text-brand-light focus-visible:outline-none'
                       >
