@@ -4,12 +4,14 @@ import { siteUrlFor } from '../lib/seo';
 import sitemap from './sitemap';
 
 vi.mock('@/db/queries', () => ({
-  countTools: async () => 13,
-  getLatestCollectionTimes: async () => ({ overall: null, byCategory: {} }),
-  listCategoriesWithCounts: async () => [
-    { name: 'writing', tool_count: 13 },
-    { name: 'empty', tool_count: 0 },
-  ],
+  getCatalogSummary: async () => ({
+    categories: [
+      { name: 'writing', tool_count: 13 },
+      { name: 'empty', tool_count: 0 },
+    ],
+    totalTools: 13,
+    latest: { overall: null, byCategory: {} },
+  }),
   listSitemapTools: async () => [{ name: 'example.ai #1', collection_time: '2026-01-01' }],
 }));
 vi.mock('@/lib/constants', () => import('../lib/constants'));

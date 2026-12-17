@@ -1,5 +1,7 @@
 import 'server-only';
 
+import { unstable_cache } from 'next/cache';
+
 import getDatabase from './d1';
 import type { NavigationCategory, WebNavigation } from './types';
 
@@ -7,6 +9,15 @@ export type ToolOrder = 'collection_time_desc' | 'rating_desc' | 'id_asc' | 'id_
 
 export type CategoryWithCount = NavigationCategory & {
   tool_count: number;
+};
+
+export type CatalogSummary = {
+  categories: CategoryWithCount[];
+  totalTools: number;
+  latest: {
+    overall: string | null;
+    byCategory: Record<string, string>;
+  };
 };
 
 type ToolListOptions = {
@@ -18,6 +29,11 @@ type ToolListOptions = {
   searchDetail?: string;
   tag?: string;
 };
+
+const CATALOG_SUMMARY_TTL_SECONDS = 3600;
+const CATALOG_LIST_TTL_SECONDS = 600;
+const CATALOG_COUNT_TTL_SECONDS = 300;
+const CATALOG_TAGS_TTL_SECONDS = 600;
 
 function normalizeTagKey(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9\u00c0-\uffff]+/g, '');
@@ -32,38 +48,91 @@ function appendTagCondition(conditions: string[], values: unknown[], tag: string
   values.push(`%,${normalized},%`);
 }
 
-export async function listCategories(): Promise<NavigationCategory[]> {
+async function fetchCategories(): Promise<NavigationCategory[]> {
   const { results } = await getDatabase()
     .prepare('SELECT * FROM navigation_category WHERE del_flag = 0 ORDER BY sort ASC, id ASC')
     .all<NavigationCategory>();
   return results;
 }
 
-export async function listCategoriesWithCounts(): Promise<CategoryWithCount[]> {
-  const { results } = await getDatabase()
-    .prepare(
-      `SELECT c.*, COALESCE(t.tool_count, 0) AS tool_count
-       FROM navigation_category c
-       LEFT JOIN (
-         SELECT category_name, COUNT(*) AS tool_count
-         FROM web_navigation
-         GROUP BY category_name
-       ) t ON t.category_name = c.name
-       WHERE c.del_flag = 0
-       ORDER BY c.sort ASC, c.id ASC`,
-    )
-    .all<CategoryWithCount>();
-  return results.map((row) => ({ ...row, tool_count: Number(row.tool_count || 0) }));
+const cachedListCategories = unstable_cache(fetchCategories, ['catalog:list-categories'], {
+  revalidate: CATALOG_SUMMARY_TTL_SECONDS,
+  tags: ['catalog'],
+});
+
+export async function listCategories(): Promise<NavigationCategory[]> {
+  return cachedListCategories();
 }
 
-export async function getCategory(name: string): Promise<NavigationCategory | null> {
+async function fetchCatalogSummary(): Promise<CatalogSummary> {
+  const database = getDatabase();
+  const [categories, groups] = await Promise.all([
+    fetchCategories(),
+    database
+      .prepare(
+        `SELECT category_name,
+                COUNT(*) AS tool_count,
+                MAX(CASE WHEN collection_time IS NOT NULL AND collection_time != '' THEN collection_time END) AS latest
+         FROM web_navigation
+         GROUP BY category_name`,
+      )
+      .all<{ category_name: string | null; latest: string | null; tool_count: number }>(),
+  ]);
+
+  const counts = new Map<string, { count: number; latest: string | null }>();
+  let totalTools = 0;
+  let overall: string | null = null;
+  groups.results.forEach((row) => {
+    const count = Number(row.tool_count || 0);
+    totalTools += count;
+    if (row.category_name !== null) {
+      counts.set(row.category_name, { count, latest: row.latest });
+    }
+    if (row.latest && (!overall || new Date(row.latest).getTime() > new Date(overall).getTime())) {
+      overall = row.latest;
+    }
+  });
+
+  const byCategory: Record<string, string> = {};
+  const categoriesWithCounts = categories.map((category) => {
+    const entry = counts.get(category.name);
+    if (entry?.latest) byCategory[category.name] = entry.latest;
+    return { ...category, tool_count: entry?.count ?? 0 };
+  });
+
+  return {
+    categories: categoriesWithCounts,
+    totalTools,
+    latest: { overall, byCategory },
+  };
+}
+
+const cachedCatalogSummary = unstable_cache(fetchCatalogSummary, ['catalog:summary'], {
+  revalidate: CATALOG_SUMMARY_TTL_SECONDS,
+  tags: ['catalog'],
+});
+
+export async function getCatalogSummary(): Promise<CatalogSummary> {
+  return cachedCatalogSummary();
+}
+
+async function fetchCategory(name: string): Promise<NavigationCategory | null> {
   return getDatabase()
     .prepare('SELECT * FROM navigation_category WHERE name = ? AND del_flag = 0 LIMIT 1')
     .bind(name)
     .first<NavigationCategory>();
 }
 
-export async function countTools(category?: string, tag?: string): Promise<number> {
+const cachedGetCategory = unstable_cache(fetchCategory, ['catalog:get-category'], {
+  revalidate: CATALOG_SUMMARY_TTL_SECONDS,
+  tags: ['catalog'],
+});
+
+export async function getCategory(name: string): Promise<NavigationCategory | null> {
+  return cachedGetCategory(name);
+}
+
+async function fetchCountTools(category: string | null, tag: string | null): Promise<number> {
   const conditions: string[] = [];
   const values: unknown[] = [];
   if (category) {
@@ -78,7 +147,16 @@ export async function countTools(category?: string, tag?: string): Promise<numbe
   return Number(row?.count || 0);
 }
 
-export async function listTools(options: ToolListOptions = {}): Promise<WebNavigation[]> {
+const cachedCountTools = unstable_cache(fetchCountTools, ['catalog:count-tools'], {
+  revalidate: CATALOG_COUNT_TTL_SECONDS,
+  tags: ['catalog'],
+});
+
+export async function countTools(category?: string, tag?: string): Promise<number> {
+  return cachedCountTools(category ?? null, tag ?? null);
+}
+
+async function fetchListTools(options: ToolListOptions): Promise<WebNavigation[]> {
   const conditions: string[] = [];
   const values: unknown[] = [];
   if (options.category) {
@@ -111,9 +189,18 @@ export async function listTools(options: ToolListOptions = {}): Promise<WebNavig
   return results;
 }
 
-export async function listCategoryTags(
+const cachedListTools = unstable_cache(fetchListTools, ['catalog:list-tools'], {
+  revalidate: CATALOG_LIST_TTL_SECONDS,
+  tags: ['catalog'],
+});
+
+export async function listTools(options: ToolListOptions = {}): Promise<WebNavigation[]> {
+  return cachedListTools(options);
+}
+
+async function fetchCategoryTags(
   category: string,
-  excludeLabels: string[] = [],
+  excludeLabels: string[],
 ): Promise<{ name: string; count: number }[]> {
   const { results } = await getDatabase()
     .prepare("SELECT tag_name FROM web_navigation WHERE category_name = ? AND tag_name IS NOT NULL AND tag_name != ''")
@@ -144,32 +231,20 @@ export async function listCategoryTags(
     .slice(0, 24);
 }
 
-export async function getToolByName(name: string): Promise<WebNavigation | null> {
-  return getDatabase().prepare('SELECT * FROM web_navigation WHERE name = ? LIMIT 1').bind(name).first<WebNavigation>();
+const cachedListCategoryTags = unstable_cache(fetchCategoryTags, ['catalog:category-tags'], {
+  revalidate: CATALOG_TAGS_TTL_SECONDS,
+  tags: ['catalog'],
+});
+
+export async function listCategoryTags(
+  category: string,
+  excludeLabels: string[] = [],
+): Promise<{ name: string; count: number }[]> {
+  return cachedListCategoryTags(category, excludeLabels);
 }
 
-export async function getLatestCollectionTimes(): Promise<{
-  overall: string | null;
-  byCategory: Record<string, string>;
-}> {
-  const { results } = await getDatabase()
-    .prepare(
-      `SELECT category_name, MAX(collection_time) AS latest
-       FROM web_navigation
-       WHERE collection_time IS NOT NULL AND collection_time != ''
-       GROUP BY category_name`,
-    )
-    .all<{ category_name: string; latest: string }>();
-  const byCategory: Record<string, string> = {};
-  let overall: string | null = null;
-  results.forEach((row) => {
-    if (!row.latest) return;
-    byCategory[row.category_name] = row.latest;
-    if (!overall || new Date(row.latest).getTime() > new Date(overall).getTime()) {
-      overall = row.latest;
-    }
-  });
-  return { overall, byCategory };
+export async function getToolByName(name: string): Promise<WebNavigation | null> {
+  return getDatabase().prepare('SELECT * FROM web_navigation WHERE name = ? LIMIT 1').bind(name).first<WebNavigation>();
 }
 
 export async function listSitemapTools(offset: number, limit: number) {

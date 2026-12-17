@@ -1,4 +1,4 @@
-import { countTools, listCategories, listTools } from '@/db/queries';
+import { getCatalogSummary, listTools } from '@/db/queries';
 
 import { parseSort, parseView, sortToOrder } from '@/lib/catalog';
 import SearchForm from '@/components/home/SearchForm';
@@ -26,12 +26,13 @@ export default async function ExploreList({
   // start and end
   const start = (currentPage - 1) * WEB_PAGE_SIZE;
 
-  const [categoryList, navigationList, count] = await Promise.all([
-    listCategories(),
+  const [summary, navigationList] = await Promise.all([
+    getCatalogSummary(),
     listTools({ limit: WEB_PAGE_SIZE, offset: start, order: sortToOrder(sort) }),
-    countTools(),
   ]);
-  const categoryTitles = Object.fromEntries((categoryList || []).map((item) => [item.name, item.title]));
+  const categoryList = summary.categories || [];
+  const count = summary.totalTools;
+  const categoryTitles = Object.fromEntries(categoryList.map((item) => [item.name, item.title]));
   const currentPath = currentPage > 1 ? `/explore/page/${currentPage}` : '/explore';
 
   return (

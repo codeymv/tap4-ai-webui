@@ -1,5 +1,5 @@
 import { type MetadataRoute } from 'next';
-import { countTools, getLatestCollectionTimes, listCategoriesWithCounts, listSitemapTools } from '@/db/queries';
+import { getCatalogSummary, listSitemapTools } from '@/db/queries';
 
 import { InfoPageSize } from '@/lib/constants';
 import { intentPages } from '@/lib/intent-pages';
@@ -32,11 +32,14 @@ async function fetchAllTools(offset = 0): Promise<SitemapTool[]> {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [{ overall, byCategory }, allCategories, toolCount] = await Promise.all([
-    getLatestCollectionTimes(),
-    listCategoriesWithCounts(),
-    countTools(),
-  ]);
+  const [
+    {
+      categories: allCategories,
+      latest: { overall, byCategory },
+      totalTools: toolCount,
+    },
+    tools,
+  ] = await Promise.all([getCatalogSummary(), fetchAllTools()]);
   const categories = (allCategories || []).filter((category) => category.tool_count > 0);
   const latestOverall = toDate(overall);
 
@@ -86,7 +89,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   });
 
-  const tools = await fetchAllTools();
   tools.forEach((tool) =>
     routes.push(
       withDate(

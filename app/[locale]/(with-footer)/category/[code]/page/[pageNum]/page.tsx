@@ -2,7 +2,7 @@
 
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { countTools, getCategory, listCategoriesWithCounts, listCategoryTags, listTools } from '@/db/queries';
+import { countTools, getCatalogSummary, getCategory, listCategoryTags, listTools } from '@/db/queries';
 import { getTranslations } from 'next-intl/server';
 
 import { parseSort, parseTag, parseView, sortToOrder } from '@/lib/catalog';
@@ -63,8 +63,9 @@ export default async function Page({
   const view = parseView(searchParams?.view, 'list');
   const activeTag = parseTag(searchParams?.tag);
 
-  const [category, categoryList] = await Promise.all([getCategory(params.code), listCategoriesWithCounts()]);
+  const [category, summary] = await Promise.all([getCategory(params.code), getCatalogSummary()]);
   if (!category) notFound();
+  const categoryList = summary.categories;
 
   const [navigationList, count, tags, sidebarTools] = await Promise.all([
     listTools({

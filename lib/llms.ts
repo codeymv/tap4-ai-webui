@@ -2,7 +2,8 @@ import toolPath from '@/lib/tool-path';
 
 import 'server-only';
 
-import { countTools, listCategoriesWithCounts, listTools } from '@/db/queries';
+import { unstable_cache } from 'next/cache';
+import { getCatalogSummary, listTools } from '@/db/queries';
 import type { WebNavigation } from '@/db/types';
 import enMessages from '@/messages/en.json';
 
@@ -31,12 +32,9 @@ function formatToolLine(tool: WebNavigation) {
 }
 
 async function buildSharedSections() {
-  const [categories, totalTools, topTools] = await Promise.all([
-    listCategoriesWithCounts(),
-    countTools(),
-    listTools({ limit: 50, order: 'rating_desc' }),
-  ]);
-  const categoryList = categories || [];
+  const [summary, topTools] = await Promise.all([getCatalogSummary(), listTools({ limit: 50, order: 'rating_desc' })]);
+  const categoryList = summary.categories || [];
+  const totalTools = summary.totalTools || 0;
   const faqEntries = buildFaqEntries(faqEn);
 
   const categoriesSection = categoryList
@@ -66,7 +64,7 @@ async function buildSharedSections() {
   };
 }
 
-export async function buildLlmsText() {
+async function buildLlmsTextUncached() {
   const { totalTools, categoriesSection, intentsSection, topToolsSection, faqSection } = await buildSharedSections();
 
   return `# ${SITE_NAME}
@@ -111,7 +109,7 @@ ${faqSection}
 `;
 }
 
-export async function buildLlmsFullText() {
+async function buildLlmsFullTextUncached() {
   const { categoryList, totalTools, categoriesSection, intentsSection, faqSection } = await buildSharedSections();
   const categoryTitles = Object.fromEntries(categoryList.map((category) => [category.name, category.title]));
   const tools = await listTools({ order: 'collection_time_desc' });
@@ -173,3 +171,7 @@ ${faqSection}
 ${directory}
 `;
 }
+
+export const buildLlmsText = unstable_cache(buildLlmsTextUncached, ['llms:text'], { revalidate: 3600 });
+
+export const buildLlmsFullText = unstable_cache(buildLlmsFullTextUncached, ['llms:full'], { revalidate: 3600 });

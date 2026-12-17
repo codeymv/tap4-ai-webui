@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { countTools, listCategoriesWithCounts } from '@/db/queries';
+import { getCatalogSummary } from '@/db/queries';
 import { ArrowRight, LayoutGrid } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
@@ -40,7 +40,7 @@ export default async function CategoriesPage({ params }: { params: { locale: str
   const t = await getTranslations({ locale: params.locale, namespace: 'Catalog' });
   const categoryT = await getTranslations({ locale: params.locale, namespace: 'Category' });
   const faqT = await getTranslations({ locale: params.locale, namespace: 'Faq' });
-  const [categories, totalTools] = await Promise.all([listCategoriesWithCounts(), countTools()]);
+  const { categories, totalTools } = await getCatalogSummary();
   const list = categories || [];
   const categoriesLabel = t('categories');
   const jsonLd = jsonLdGraph([

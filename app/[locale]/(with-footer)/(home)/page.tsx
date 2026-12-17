@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import dynamic from 'next/dynamic';
-import { countTools, listCategoriesWithCounts, listTools } from '@/db/queries';
+import { getCatalogSummary, listTools } from '@/db/queries';
 import { ArrowRight, Plus, Sparkles, Star } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
@@ -64,14 +64,14 @@ export default async function Page({
   const sort = parseSort(searchParams?.sort);
   const view = parseView(searchParams?.view, 'grid');
 
-  const [categoryList, navigationList, totalTools, topRatedTools] = await Promise.all([
-    listCategoriesWithCounts(),
+  const [summary, navigationList, topRatedTools] = await Promise.all([
+    getCatalogSummary(),
     listTools({ limit: 12, order: sortToOrder(sort) }),
-    countTools(),
     listTools({ limit: 5, order: 'rating_desc' }),
   ]);
 
-  const categories = categoryList || [];
+  const categories = summary.categories || [];
+  const { totalTools } = summary;
   const tools = navigationList || [];
   const categoryTitles = localizeCategoryTitles(categories, locale);
   const faqEntries = buildFaqEntries((key) => faqT(key));
