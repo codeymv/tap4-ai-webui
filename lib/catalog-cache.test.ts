@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { revalidateCatalog } from './catalog-cache';
+import { revalidateCatalog, revalidateCatalogBatch } from './catalog-cache';
 
 const mocks = vi.hoisted(() => ({
   revalidatePath: vi.fn(),
@@ -27,6 +27,22 @@ describe('revalidateCatalog', () => {
     expect(mocks.revalidatePath).toHaveBeenCalledWith('/explore');
     expect(mocks.revalidatePath).toHaveBeenCalledWith('/category/image');
     expect(mocks.revalidatePath).toHaveBeenCalledWith('/ai/space%20name');
+  });
+
+  it('deduplicates routes and invalidates the tag once for a batch', () => {
+    revalidateCatalogBatch([
+      { categoryName: 'image', toolName: 'space name' },
+      { categoryName: 'image', toolName: 'other tool' },
+      { categoryName: 'writing', toolName: 'space name' },
+    ]);
+
+    expect(mocks.revalidateTag).toHaveBeenCalledTimes(1);
+    expect(mocks.revalidateTag).toHaveBeenCalledWith('catalog');
+    expect(mocks.revalidatePath.mock.calls.filter(([path]) => path === '/')).toHaveLength(1);
+    expect(mocks.revalidatePath.mock.calls.filter(([path]) => path === '/category/image')).toHaveLength(1);
+    expect(mocks.revalidatePath).toHaveBeenCalledWith('/category/writing');
+    expect(mocks.revalidatePath.mock.calls.filter(([path]) => path === '/ai/space%20name')).toHaveLength(1);
+    expect(mocks.revalidatePath).toHaveBeenCalledWith('/ai/other%20tool');
   });
 
   it('still invalidates the catalog tag when no tool name is available', () => {

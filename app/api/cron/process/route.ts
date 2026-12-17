@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-import { revalidateCatalog } from '@/lib/catalog-cache';
+import { revalidateCatalogBatch } from '@/lib/catalog-cache';
 import processCandidate from '@/lib/crawler/process';
 import runBatchWithinBudget from '@/lib/crawler/run-batch';
 import createCrawlerStore from '@/lib/crawler/store';
@@ -30,10 +30,10 @@ async function processQueue(req: NextRequest) {
       process: (candidate, signal) =>
         processCandidate(store, candidate, categories, { deadline: startedAt + 42000, signal }),
     });
-    processed.forEach((result) => {
-      if (result.status !== 'published') return;
-      revalidateCatalog({ categoryName: result.categoryName, toolName: result.name });
-    });
+    const revalidations = processed.flatMap((result) =>
+      result.status === 'published' ? [{ categoryName: result.categoryName, toolName: result.name }] : [],
+    );
+    if (revalidations.length) revalidateCatalogBatch(revalidations);
     return NextResponse.json({ elapsedMs: Date.now() - startedAt, processed });
   } catch (error) {
     return NextResponse.json(

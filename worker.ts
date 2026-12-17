@@ -5,6 +5,8 @@ import serveSitemap from './lib/sitemap-snapshot';
 const fetchHandler = openNextWorker.fetch!;
 type WorkerRequest = Parameters<typeof fetchHandler>[0];
 
+export { DOQueueHandler, DOShardedTagCache } from './.open-next/worker.js';
+
 export default {
   async fetch(request: WorkerRequest, env: CloudflareEnv, ctx: ExecutionContext) {
     const bucket = env.NEXT_INC_CACHE_R2_BUCKET;
