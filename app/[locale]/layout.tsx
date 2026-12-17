@@ -45,6 +45,9 @@ export default function RootLayout({
 
   return (
     <html lang='en' suppressHydrationWarning className='dark'>
+      <head>
+        <GoogleAdScript />
+      </head>
       <body className='relative mx-auto flex min-h-screen w-full flex-col bg-tap4-black font-sans text-white antialiased'>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Toaster
@@ -62,7 +65,6 @@ export default function RootLayout({
           {children}
         </NextIntlClientProvider>
         <SeoScript />
-        <GoogleAdScript />
       </body>
     </html>
   );

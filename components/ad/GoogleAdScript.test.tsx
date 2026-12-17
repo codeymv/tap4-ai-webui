@@ -6,10 +6,6 @@ import { describe, expect, it, vi } from 'vitest';
 import GoogleAdScript from './GoogleAdScript';
 
 vi.mock('@/lib/env', () => ({ GOOGLE_ADSENSE_URL: '' }));
-vi.mock('next/script', () => ({
-  default: (props: React.ScriptHTMLAttributes<HTMLScriptElement>) => React.createElement('script', props),
-}));
-
 describe('GoogleAdScript', () => {
   it('uses the publisher authorized in ads.txt when no override is configured', () => {
     const publisher = readFileSync('public/ads.txt', 'utf8').match(/google\.com,\s*(pub-\d+),\s*DIRECT/i)?.[1];

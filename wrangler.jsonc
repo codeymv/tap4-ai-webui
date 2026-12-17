@@ -6,6 +6,7 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "vars": {
     "NEXT_PUBLIC_SITE_URL": "https://getaitools.app",
+    "GOOGLE_TRACKING_ID": "G-C3S4BHQ40C",
   },
   "observability": {
     "enabled": true,
