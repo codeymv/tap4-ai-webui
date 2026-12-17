@@ -1,12 +1,10 @@
-import { revalidatePath } from 'next/cache';
 import { NextRequest, NextResponse } from 'next/server';
 import { ZodError } from 'zod';
 
+import { revalidateCatalog } from '@/lib/catalog-cache';
 import verifyWorkerAuthorization from '@/lib/crawler/worker-auth';
 import { workerResultSchema } from '@/lib/crawler/worker-contract';
 import createCrawlerWorkerStore from '@/lib/crawler/worker-store';
-
-import toolPath from '../../../../../lib/tool-path';
 
 export const runtime = 'nodejs';
 
@@ -17,10 +15,7 @@ export async function POST(req: NextRequest) {
   try {
     const input = workerResultSchema.parse(await req.json());
     const result = await createCrawlerWorkerStore().complete(input);
-    revalidatePath('/');
-    revalidatePath('/explore');
-    revalidatePath(`/category/${result.categoryName}`);
-    revalidatePath(toolPath(result.name));
+    revalidateCatalog({ categoryName: result.categoryName, toolName: result.name });
     return NextResponse.json(result);
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Worker result failed';

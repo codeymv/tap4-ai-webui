@@ -4,12 +4,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { POST } from './route';
 
 const mocks = vi.hoisted(() => ({
+  revalidateCatalog: vi.fn(),
   reviewCandidate: vi.fn(),
-  revalidatePath: vi.fn(),
   store: {},
 }));
 
-vi.mock('next/cache', () => ({ revalidatePath: mocks.revalidatePath }));
+vi.mock('@/lib/catalog-cache', () => ({ revalidateCatalog: mocks.revalidateCatalog }));
 vi.mock('@/lib/admin/review-auth', () => ({ verifyReviewAuthorization: () => true }));
 vi.mock('@/lib/crawler/review', () => ({ default: mocks.reviewCandidate }));
 vi.mock('@/lib/crawler/store', () => ({ default: () => mocks.store }));
@@ -18,6 +18,7 @@ describe('crawler review API', () => {
   beforeEach(() => {
     mocks.reviewCandidate.mockReset();
     mocks.reviewCandidate.mockRejectedValue(new Error('invalid_category'));
+    mocks.revalidateCatalog.mockReset();
   });
 
   it('allows an authenticated review candidate to be requeued for rewriting', async () => {
@@ -46,7 +47,7 @@ describe('crawler review API', () => {
     });
 
     expect((await POST(request, { params: { id: '1' } })).status).toBe(200);
-    expect(mocks.revalidatePath).toHaveBeenCalledWith('/ai/space%20name');
+    expect(mocks.revalidateCatalog).toHaveBeenCalledWith({ categoryName: 'image', toolName: 'space name' });
   });
 
   it('rejects an unknown category instead of publishing it', async () => {

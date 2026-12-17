@@ -1,12 +1,10 @@
-import { revalidatePath } from 'next/cache';
 import { NextRequest, NextResponse } from 'next/server';
 
+import { revalidateCatalog } from '@/lib/catalog-cache';
 import processCandidate from '@/lib/crawler/process';
 import runBatchWithinBudget from '@/lib/crawler/run-batch';
 import createCrawlerStore from '@/lib/crawler/store';
 import authorizeCron from '@/lib/cron/auth';
-
-import toolPath from '../../../../lib/tool-path';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -34,10 +32,7 @@ async function processQueue(req: NextRequest) {
     });
     processed.forEach((result) => {
       if (result.status !== 'published') return;
-      revalidatePath('/');
-      revalidatePath('/explore');
-      revalidatePath(`/category/${result.categoryName}`);
-      revalidatePath(toolPath(result.name));
+      revalidateCatalog({ categoryName: result.categoryName, toolName: result.name });
     });
     return NextResponse.json({ elapsedMs: Date.now() - startedAt, processed });
   } catch (error) {

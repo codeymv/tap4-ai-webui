@@ -7,6 +7,7 @@ import { getCatalogSummary, listTools } from '@/db/queries';
 import type { WebNavigation } from '@/db/types';
 import enMessages from '@/messages/en.json';
 
+import { CATALOG_CACHE_TAG } from '@/lib/catalog-cache';
 import { getCategoryLabel } from '@/lib/category-labels';
 import { buildFaqEntries } from '@/lib/faq';
 import { intentPages } from '@/lib/intent-pages';
@@ -172,6 +173,12 @@ ${directory}
 `;
 }
 
-export const buildLlmsText = unstable_cache(buildLlmsTextUncached, ['llms:text'], { revalidate: 3600 });
+export const buildLlmsText = unstable_cache(buildLlmsTextUncached, ['llms:text'], {
+  revalidate: 3600,
+  tags: [CATALOG_CACHE_TAG],
+});
 
-export const buildLlmsFullText = unstable_cache(buildLlmsFullTextUncached, ['llms:full'], { revalidate: 3600 });
+export const buildLlmsFullText = unstable_cache(buildLlmsFullTextUncached, ['llms:full'], {
+  revalidate: 3600,
+  tags: [CATALOG_CACHE_TAG],
+});

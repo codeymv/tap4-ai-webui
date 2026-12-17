@@ -9,9 +9,9 @@ import {
   isReviewAdminAuthenticated,
   verifyReviewKey,
 } from '@/lib/admin/review-auth';
+import { revalidateCatalog } from '@/lib/catalog-cache';
 import reviewCandidate, { ReviewAction } from '@/lib/crawler/review';
 import createCrawlerStore from '@/lib/crawler/store';
-import toolPath from '@/lib/tool-path';
 
 const ADMIN_PATH = '/admin/crawl';
 
@@ -49,10 +49,7 @@ export async function review(formData: FormData) {
   try {
     const result = await reviewCandidate(store, id, action, categoryName);
     if (result.status === 'published') {
-      revalidatePath('/');
-      revalidatePath('/explore');
-      revalidatePath(`/category/${result.categoryName}`);
-      if (result.name) revalidatePath(toolPath(result.name));
+      revalidateCatalog({ categoryName: result.categoryName, toolName: result.name });
     }
     revalidatePath(ADMIN_PATH);
   } catch (error) {

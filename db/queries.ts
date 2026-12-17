@@ -2,6 +2,7 @@ import 'server-only';
 
 import { unstable_cache } from 'next/cache';
 
+import { CATALOG_CACHE_TAG } from '../lib/catalog-cache';
 import getDatabase from './d1';
 import type { NavigationCategory, WebNavigation } from './types';
 
@@ -57,7 +58,7 @@ async function fetchCategories(): Promise<NavigationCategory[]> {
 
 const cachedListCategories = unstable_cache(fetchCategories, ['catalog:list-categories'], {
   revalidate: CATALOG_SUMMARY_TTL_SECONDS,
-  tags: ['catalog'],
+  tags: [CATALOG_CACHE_TAG],
 });
 
 export async function listCategories(): Promise<NavigationCategory[]> {
@@ -109,7 +110,7 @@ async function fetchCatalogSummary(): Promise<CatalogSummary> {
 
 const cachedCatalogSummary = unstable_cache(fetchCatalogSummary, ['catalog:summary'], {
   revalidate: CATALOG_SUMMARY_TTL_SECONDS,
-  tags: ['catalog'],
+  tags: [CATALOG_CACHE_TAG],
 });
 
 export async function getCatalogSummary(): Promise<CatalogSummary> {
@@ -125,7 +126,7 @@ async function fetchCategory(name: string): Promise<NavigationCategory | null> {
 
 const cachedGetCategory = unstable_cache(fetchCategory, ['catalog:get-category'], {
   revalidate: CATALOG_SUMMARY_TTL_SECONDS,
-  tags: ['catalog'],
+  tags: [CATALOG_CACHE_TAG],
 });
 
 export async function getCategory(name: string): Promise<NavigationCategory | null> {
@@ -149,7 +150,7 @@ async function fetchCountTools(category: string | null, tag: string | null): Pro
 
 const cachedCountTools = unstable_cache(fetchCountTools, ['catalog:count-tools'], {
   revalidate: CATALOG_COUNT_TTL_SECONDS,
-  tags: ['catalog'],
+  tags: [CATALOG_CACHE_TAG],
 });
 
 export async function countTools(category?: string, tag?: string): Promise<number> {
@@ -191,7 +192,7 @@ async function fetchListTools(options: ToolListOptions): Promise<WebNavigation[]
 
 const cachedListTools = unstable_cache(fetchListTools, ['catalog:list-tools'], {
   revalidate: CATALOG_LIST_TTL_SECONDS,
-  tags: ['catalog'],
+  tags: [CATALOG_CACHE_TAG],
 });
 
 export async function listTools(options: ToolListOptions = {}): Promise<WebNavigation[]> {
@@ -233,7 +234,7 @@ async function fetchCategoryTags(
 
 const cachedListCategoryTags = unstable_cache(fetchCategoryTags, ['catalog:category-tags'], {
   revalidate: CATALOG_TAGS_TTL_SECONDS,
-  tags: ['catalog'],
+  tags: [CATALOG_CACHE_TAG],
 });
 
 export async function listCategoryTags(

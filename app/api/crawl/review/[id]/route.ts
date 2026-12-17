@@ -1,11 +1,9 @@
-import { revalidatePath } from 'next/cache';
 import { NextRequest, NextResponse } from 'next/server';
 
 import { verifyReviewAuthorization } from '@/lib/admin/review-auth';
+import { revalidateCatalog } from '@/lib/catalog-cache';
 import reviewCandidate, { ReviewAction } from '@/lib/crawler/review';
 import createCrawlerStore from '@/lib/crawler/store';
-
-import toolPath from '../../../../../lib/tool-path';
 
 export const runtime = 'nodejs';
 
@@ -26,10 +24,7 @@ export async function POST(req: NextRequest, { params: { id } }: { params: { id:
 
     const result = await reviewCandidate(createCrawlerStore(), candidateId, body.action, body.categoryName);
     if (result.status === 'published') {
-      revalidatePath('/');
-      revalidatePath('/explore');
-      revalidatePath(`/category/${result.categoryName}`);
-      if (result.name) revalidatePath(toolPath(result.name));
+      revalidateCatalog({ categoryName: result.categoryName, toolName: result.name });
     }
     return NextResponse.json(result);
   } catch (error) {
