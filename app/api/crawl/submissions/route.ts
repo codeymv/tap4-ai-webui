@@ -4,6 +4,7 @@ import { z, ZodError } from 'zod';
 
 import { revalidateCatalog } from '@/lib/catalog-cache';
 import verifyWorkerAuthorization from '@/lib/crawler/worker-auth';
+
 import { normalizeUrl } from '../../../../lib/crawler/normalize';
 import { haveSameHttpHost, publicationContentSchema } from '../../../../lib/crawler/worker-contract';
 
@@ -20,6 +21,7 @@ export async function GET(req: NextRequest) {
   try {
     const [submissions, categories] = await db.batch([
       db.prepare(`SELECT id, name, url FROM submit WHERE status = 0
+        AND NOT EXISTS (SELECT 1 FROM submission_review_failure f WHERE f.submission_id = submit.id)
         ORDER BY is_feature DESC, created_at ASC, id ASC LIMIT 10`),
       db.prepare('SELECT name, title FROM navigation_category WHERE del_flag = 0 ORDER BY sort, name'),
     ]);

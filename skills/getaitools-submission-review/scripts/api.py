@@ -22,14 +22,20 @@ def main():
         raise ValueError('Set GETAITOOLS_SITE_URL to HTTPS and provide GETAITOOLS_CRAWLER_WORKER_KEY')
     if parsed.username or parsed.password or parsed.query or parsed.fragment or parsed.path not in ('', '/'):
         raise ValueError('GETAITOOLS_SITE_URL must be a site origin')
+    endpoint = '/api/crawl/submissions'
     if len(sys.argv) == 2 and sys.argv[1] == 'list':
         body = None
     elif len(sys.argv) == 3 and sys.argv[1] == 'publish':
         with open(sys.argv[2], encoding='utf-8') as source:
             body = json.dumps(json.load(source)).encode('utf-8')
+    elif len(sys.argv) == 4 and sys.argv[1] == 'fail':
+        if sys.argv[3] not in ('invalid_url', 'inaccessible', 'insufficient_content', 'unsafe_url'):
+            raise ValueError('Invalid failure reason')
+        body = json.dumps({'submissionId': int(sys.argv[2]), 'reason': sys.argv[3]}).encode('utf-8')
+        endpoint += '/fail'
     else:
-        raise ValueError('Usage: api.py list | publish <result.json>')
-    request = Request(origin + '/api/crawl/submissions', data=body,
+        raise ValueError('Usage: api.py list | publish <result.json> | fail <id> <reason>')
+    request = Request(origin + endpoint, data=body,
                       headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'},
                       method='GET' if body is None else 'POST')
     try:

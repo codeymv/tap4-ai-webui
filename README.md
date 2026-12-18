@@ -157,10 +157,13 @@ sent back to the browser.
 
 For submitted sites, `skills/getaitools-submission-review` describes a separate Browse MCP agent workflow. The
 authenticated `GET /api/crawl/submissions` returns up to ten pending submissions and active categories;
-`POST /api/crawl/submissions` validates and publishes one result, updating an existing matching URL. Both use
+`POST /api/crawl/submissions` validates and publishes one result. Its current duplicate check only matches the stored
+URL exactly after normalizing the new URL; legacy URL variants still need a fix before deployment. Both endpoints use
 `CRAWLER_WORKER_KEY`; the agent helper reads the same value from `GETAITOOLS_CRAWLER_WORKER_KEY` and the site origin
-from `GETAITOOLS_SITE_URL`. Failed items stay pending and may require manual attention. Deploy the application before
-enabling a scheduled agent run; the skill itself does not install a schedule.
+from `GETAITOOLS_SITE_URL`. The failure endpoint records entries requiring manual attention in
+`submission_review_failure` and excludes them from subsequent batches; after manual correction, deleting the matching
+failure record allows retry. Apply D1 migrations before enabling the workflow. Browse MCP must use a dedicated browser
+and verified network isolation; the scheduled agent remains paused until those controls are available and verified.
 
 For long-running processing outside Vercel, rerun `db/postgres/create_crawler.sql`, configure a separate
 `CRAWLER_WORKER_KEY` in Vercel, and deploy. Configure the Multica Runtime with only `GETAITOOLS_SITE_URL` and
