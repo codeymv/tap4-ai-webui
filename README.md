@@ -155,6 +155,13 @@ sent back to the browser.
 
 ### External Multica crawler worker
 
+For submitted sites, `skills/getaitools-submission-review` describes a separate Browse MCP agent workflow. The
+authenticated `GET /api/crawl/submissions` returns up to ten pending submissions and active categories;
+`POST /api/crawl/submissions` validates and publishes one result, updating an existing matching URL. Both use
+`CRAWLER_WORKER_KEY`; the agent helper reads the same value from `GETAITOOLS_CRAWLER_WORKER_KEY` and the site origin
+from `GETAITOOLS_SITE_URL`. Failed items stay pending and may require manual attention. Deploy the application before
+enabling a scheduled agent run; the skill itself does not install a schedule.
+
 For long-running processing outside Vercel, rerun `db/postgres/create_crawler.sql`, configure a separate
 `CRAWLER_WORKER_KEY` in Vercel, and deploy. Configure the Multica Runtime with only `GETAITOOLS_SITE_URL` and
 `GETAITOOLS_CRAWLER_WORKER_KEY` (the same secret); the scheduled Agent uses its own configured model, so it does not

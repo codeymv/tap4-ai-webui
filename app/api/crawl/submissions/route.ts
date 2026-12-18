@@ -1,0 +1,104 @@
+import { NextRequest, NextResponse } from 'next/server';
+import getDatabase from '@/db/d1';
+import { z, ZodError } from 'zod';
+
+import { revalidateCatalog } from '@/lib/catalog-cache';
+import verifyWorkerAuthorization from '@/lib/crawler/worker-auth';
+import { normalizeUrl } from '../../../../lib/crawler/normalize';
+import { haveSameHttpHost, publicationContentSchema } from '../../../../lib/crawler/worker-contract';
+
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
+
+const resultSchema = publicationContentSchema.extend({ submissionId: z.number().int().positive().safe() }).strict();
+
+export async function GET(req: NextRequest) {
+  if (!verifyWorkerAuthorization(req.headers.get('authorization'))) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+  const db = getDatabase();
+  try {
+    const [submissions, categories] = await db.batch([
+      db.prepare(`SELECT id, name, url FROM submit WHERE status = 0
+        ORDER BY is_feature DESC, created_at ASC, id ASC LIMIT 10`),
+      db.prepare('SELECT name, title FROM navigation_category WHERE del_flag = 0 ORDER BY sort, name'),
+    ]);
+    return NextResponse.json({ submissions: submissions.results, categories: categories.results });
+  } catch {
+    return NextResponse.json({ error: 'Could not load submissions' }, { status: 500 });
+  }
+}
+
+export async function POST(req: NextRequest) {
+  if (!verifyWorkerAuthorization(req.headers.get('authorization'))) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+  try {
+    const input = resultSchema.parse(await req.json());
+    const db = getDatabase();
+    const submission = await db
+      .prepare('SELECT url FROM submit WHERE id = ? AND status = 0')
+      .bind(input.submissionId)
+      .first<{ url: string | null }>();
+    if (!submission?.url) return NextResponse.json({ error: 'Submission is not pending' }, { status: 409 });
+    const canonicalUrl = normalizeUrl(input.canonicalUrl);
+    if (
+      !haveSameHttpHost(submission.url, canonicalUrl) ||
+      (input.imageUrl && !haveSameHttpHost(canonicalUrl, input.imageUrl))
+    ) {
+      return NextResponse.json({ error: 'Invalid source or image host' }, { status: 400 });
+    }
+    const categoryName = input.categoryName || 'other';
+    const category = await db
+      .prepare('SELECT name FROM navigation_category WHERE name = ? AND del_flag = 0')
+      .bind(categoryName)
+      .first<{ name: string }>();
+    if (!category) return NextResponse.json({ error: 'Invalid category' }, { status: 400 });
+
+    // D1 batch executes these statements transactionally. The conditional insert makes
+    // a stale or concurrent submission unable to modify a published listing.
+    const name = `submission-${input.submissionId}`;
+    const [insert, update] = await db.batch([
+      db
+        .prepare(
+          `INSERT INTO web_navigation
+        (name, title, content, detail, url, image_url, thumbnail_url, collection_time, tag_name, category_name)
+        SELECT ?, ?, ?, ?, ?, ?, ?, strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), ?, ?
+        WHERE EXISTS (SELECT 1 FROM submit WHERE id = ? AND status = 0 AND url = ?)
+        ON CONFLICT(url) WHERE url IS NOT NULL DO UPDATE SET
+          title = excluded.title, content = excluded.content, detail = excluded.detail,
+          image_url = excluded.image_url, thumbnail_url = excluded.thumbnail_url,
+          collection_time = excluded.collection_time, tag_name = excluded.tag_name,
+          category_name = excluded.category_name`,
+        )
+        .bind(
+          name,
+          input.title,
+          input.description,
+          input.detail,
+          canonicalUrl,
+          input.imageUrl,
+          input.imageUrl,
+          categoryName,
+          categoryName,
+          input.submissionId,
+          submission.url,
+        ),
+      db.prepare('UPDATE submit SET status = 1 WHERE id = ? AND status = 0 AND changes() = 1').bind(input.submissionId),
+    ]);
+    if (Number(insert.meta.changes) !== 1 || Number(update.meta.changes) !== 1) {
+      return NextResponse.json({ error: 'Submission is no longer pending' }, { status: 409 });
+    }
+    const published = await db
+      .prepare('SELECT name FROM web_navigation WHERE url = ?')
+      .bind(canonicalUrl)
+      .first<{ name: string }>();
+    revalidateCatalog({ categoryName, toolName: published?.name });
+    return NextResponse.json({ status: 'published', submissionId: input.submissionId });
+  } catch (error) {
+    if (error instanceof ZodError || error instanceof SyntaxError || error instanceof TypeError) {
+      return NextResponse.json({ error: 'Invalid publication data' }, { status: 400 });
+    }
+    return NextResponse.json({ error: 'Could not publish submission' }, { status: 500 });
+  }
+}
