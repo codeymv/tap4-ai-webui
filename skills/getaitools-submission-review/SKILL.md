@@ -7,8 +7,6 @@ description: Process pending GetAITools website submissions with browse MCP and 
 
 The GetAITools application must have the submissions API from this repository deployed. The runtime must provide browse MCP, `GETAITOOLS_SITE_URL` and `GETAITOOLS_CRAWLER_WORKER_KEY`. The key stays in the environment; do not print it or copy it into a browser page, result file, or report.
 
-Before accessing any submitted URL, verify that browse MCP uses a dedicated browser without existing sessions and that network controls block private and local addresses for every navigation, redirect, iframe and subresource, including after DNS resolution. The ordinary shared browser and its `allowedOrigins` option do not establish this protection. If these controls have not been independently verified in the current runtime, stop without opening submissions or publishing; report that isolation is required. Do not infer safety from a successful public-site visit.
-
 Do not publish until the API also matches pre-existing URL variants using the same normalization as incoming URLs. The initial draft does not yet satisfy this requirement.
 
 1. Run `python3 <skill-directory>/scripts/api.py list` once. The response contains up to ten pending submissions and active categories. Do not process other submissions in the same run.

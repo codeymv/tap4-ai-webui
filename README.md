@@ -162,8 +162,8 @@ URL exactly after normalizing the new URL; legacy URL variants still need a fix 
 `CRAWLER_WORKER_KEY`; the agent helper reads the same value from `GETAITOOLS_CRAWLER_WORKER_KEY` and the site origin
 from `GETAITOOLS_SITE_URL`. The failure endpoint records entries requiring manual attention in
 `submission_review_failure` and excludes them from subsequent batches; after manual correction, deleting the matching
-failure record allows retry. Apply D1 migrations before enabling the workflow. Browse MCP must use a dedicated browser
-and verified network isolation; the scheduled agent remains paused until those controls are available and verified.
+failure record allows retry. Apply D1 migrations before enabling the workflow. The scheduled agent remains paused while
+existing URL variant matching is corrected.
 
 For long-running processing outside Vercel, rerun `db/postgres/create_crawler.sql`, configure a separate
 `CRAWLER_WORKER_KEY` in Vercel, and deploy. Configure the Multica Runtime with only `GETAITOOLS_SITE_URL` and

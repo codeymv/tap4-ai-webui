@@ -36,7 +36,8 @@ def main():
     else:
         raise ValueError('Usage: api.py list | publish <result.json> | fail <id> <reason>')
     request = Request(origin + endpoint, data=body,
-                      headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'},
+                      headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json',
+                               'User-Agent': 'Mozilla/5.0'},
                       method='GET' if body is None else 'POST')
     try:
         with build_opener(NoRedirect).open(request, timeout=30) as response:
