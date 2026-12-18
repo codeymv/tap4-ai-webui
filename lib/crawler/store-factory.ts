@@ -1,4 +1,5 @@
 import type { D1DatabaseClient } from '../../db/d1';
+import SUBMISSION_ELIGIBLE from './submission-eligibility';
 
 export type CrawlCandidate = {
   attempt_count: number;
@@ -104,7 +105,8 @@ async function publish(
         `INSERT INTO web_navigation (
         name, title, content, detail, url, image_url, thumbnail_url,
         collection_time, tag_name, category_name
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ${NOW}, ?, ?)
+      ) SELECT ?, ?, ?, ?, ?, ?, ?, ${NOW}, ?, ?
+      WHERE EXISTS (SELECT 1 FROM crawler_candidate WHERE id = ? AND status = ? AND ${SUBMISSION_ELIGIBLE})
       ON CONFLICT(url) WHERE url IS NOT NULL DO UPDATE SET
         title = excluded.title, content = excluded.content, detail = excluded.detail,
         image_url = excluded.image_url, thumbnail_url = excluded.thumbnail_url,
@@ -121,6 +123,8 @@ async function publish(
         review.imageUrl,
         categoryName,
         categoryName,
+        candidate.id,
+        requiredStatus,
       ),
     database
       .prepare(
@@ -128,7 +132,7 @@ async function publish(
         SET canonical_url = ?, category_name = ?, description = ?, detail = ?, error_message = NULL,
             image_url = ?, locked_at = NULL, next_retry_at = NULL, worker_lease_hash = NULL,
             worker_lease_expires_at = NULL, status = 'published', title = ?, updated_at = ${NOW}
-        WHERE id = ? AND status = ?`,
+        WHERE id = ? AND status = ? AND changes() = 1`,
       )
       .bind(
         review.canonicalUrl,
@@ -142,7 +146,11 @@ async function publish(
       ),
   ];
   if (candidate.source === 'submission' && candidate.source_item_id) {
-    statements.push(database.prepare('UPDATE submit SET status = 1 WHERE id = ?').bind(candidate.source_item_id));
+    statements.push(
+      database
+        .prepare('UPDATE submit SET status = 1 WHERE id = ? AND status = 0 AND changes() = 1')
+        .bind(candidate.source_item_id),
+    );
   }
   const results = await database.batch(statements);
   if (!results[1].success || Number(results[1].meta.changes || 0) !== 1) throw new Error('candidate_not_publishable');
@@ -154,7 +162,9 @@ export default function createCrawlerStore(database: D1DatabaseClient): CrawlerS
     async claimCandidates(limit) {
       const safeLimit = Math.max(1, Math.min(limit, 20));
       const { results: rows } = await database
-        .prepare(`SELECT id FROM crawler_candidate WHERE ${CLAIMABLE} ORDER BY discovered_at ASC LIMIT ?`)
+        .prepare(
+          `SELECT id FROM crawler_candidate WHERE ${CLAIMABLE} AND ${SUBMISSION_ELIGIBLE} ORDER BY discovered_at ASC LIMIT ?`,
+        )
         .bind(safeLimit)
         .all<{ id: number }>();
       const candidates = await Promise.all(
@@ -165,7 +175,7 @@ export default function createCrawlerStore(database: D1DatabaseClient): CrawlerS
               SET status = 'processing', locked_at = ${NOW}, attempt_count = attempt_count + 1,
                   worker_lease_hash = NULL, worker_lease_expires_at = NULL,
                   updated_at = ${NOW}, error_message = NULL
-              WHERE id = ? AND ${CLAIMABLE} RETURNING *`,
+              WHERE id = ? AND ${CLAIMABLE} AND ${SUBMISSION_ELIGIBLE} RETURNING *`,
             )
             .bind(row.id)
             .first<CrawlCandidate>(),
@@ -192,6 +202,7 @@ export default function createCrawlerStore(database: D1DatabaseClient): CrawlerS
       const { results } = await database
         .prepare(
           `SELECT id, url FROM submit WHERE status = 0
+          AND NOT EXISTS (SELECT 1 FROM submission_review_failure f WHERE f.submission_id = submit.id)
           ORDER BY is_feature DESC, created_at ASC LIMIT 50`,
         )
         .all<{ id: number; url: string | null }>();
@@ -246,19 +257,20 @@ export default function createCrawlerStore(database: D1DatabaseClient): CrawlerS
 
     async reviewCandidate(id, action, categoryOverride) {
       const candidate = await database
-        .prepare("SELECT * FROM crawler_candidate WHERE id = ? AND status = 'review'")
+        .prepare(`SELECT * FROM crawler_candidate WHERE id = ? AND status = 'review' AND ${SUBMISSION_ELIGIBLE}`)
         .bind(id)
         .first<CrawlCandidate>();
       if (!candidate) throw new Error('candidate_not_reviewable');
       if (action === 'rewrite') {
-        await database
+        const result = await database
           .prepare(
             `UPDATE crawler_candidate SET status = 'pending', attempt_count = 0, error_message = NULL,
             locked_at = NULL, next_retry_at = NULL, worker_lease_hash = NULL,
-            worker_lease_expires_at = NULL, updated_at = ${NOW} WHERE id = ? AND status = 'review'`,
+            worker_lease_expires_at = NULL, updated_at = ${NOW} WHERE id = ? AND status = 'review' AND ${SUBMISSION_ELIGIBLE}`,
           )
           .bind(id)
           .run();
+        if (Number(result.meta.changes || 0) !== 1) throw new Error('candidate_not_reviewable');
         return { status: 'pending' as const };
       }
       if (action === 'reject') {
@@ -266,14 +278,19 @@ export default function createCrawlerStore(database: D1DatabaseClient): CrawlerS
           database
             .prepare(
               `UPDATE crawler_candidate SET status = 'rejected', worker_lease_hash = NULL,
-              worker_lease_expires_at = NULL, updated_at = ${NOW} WHERE id = ? AND status = 'review'`,
+              worker_lease_expires_at = NULL, updated_at = ${NOW} WHERE id = ? AND status = 'review' AND ${SUBMISSION_ELIGIBLE}`,
             )
             .bind(id),
         ];
         if (candidate.source === 'submission' && candidate.source_item_id) {
-          statements.push(database.prepare('UPDATE submit SET status = 2 WHERE id = ?').bind(candidate.source_item_id));
+          statements.push(
+            database
+              .prepare('UPDATE submit SET status = 2 WHERE id = ? AND status = 0 AND changes() = 1')
+              .bind(candidate.source_item_id),
+          );
         }
-        await database.batch(statements);
+        const results = await database.batch(statements);
+        if (Number(results[0].meta.changes || 0) !== 1) throw new Error('candidate_not_reviewable');
         return { status: 'rejected' as const };
       }
       if (!candidate.title || !candidate.description || !candidate.detail) {

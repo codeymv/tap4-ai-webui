@@ -10,6 +10,7 @@ insert = re.search(r'`(INSERT INTO web_navigation\s+\(name, title, content, deta
 update = re.search(r"'?(UPDATE submit SET status = 1 WHERE id = \? AND status = 0 AND changes\(\) = 1)'?", source).group(1)
 db = sqlite3.connect(':memory:')
 db.executescript((root / 'migrations/0001_initial.sql').read_text())
+db.executescript((root / 'migrations/0003_submission_review_failure.sql').read_text())
 db.execute("INSERT INTO submit(id,url) VALUES (1,'https://example.com/'), (2,'https://example.com/')")
 db.execute("INSERT INTO web_navigation(name,title,url) VALUES ('existing','old','https://example.com/')")
 db.commit()

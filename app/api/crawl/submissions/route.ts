@@ -39,7 +39,10 @@ export async function POST(req: NextRequest) {
     const input = resultSchema.parse(await req.json());
     const db = getDatabase();
     const submission = await db
-      .prepare('SELECT url FROM submit WHERE id = ? AND status = 0')
+      .prepare(
+        `SELECT url FROM submit WHERE id = ? AND status = 0
+        AND NOT EXISTS (SELECT 1 FROM submission_review_failure f WHERE f.submission_id = submit.id)`,
+      )
       .bind(input.submissionId)
       .first<{ url: string | null }>();
     if (!submission?.url) return NextResponse.json({ error: 'Submission is not pending' }, { status: 409 });
@@ -66,7 +69,8 @@ export async function POST(req: NextRequest) {
           `INSERT INTO web_navigation
         (name, title, content, detail, url, image_url, thumbnail_url, collection_time, tag_name, category_name)
         SELECT ?, ?, ?, ?, ?, ?, ?, strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), ?, ?
-        WHERE EXISTS (SELECT 1 FROM submit WHERE id = ? AND status = 0 AND url = ?)
+        WHERE EXISTS (SELECT 1 FROM submit WHERE id = ? AND status = 0 AND url = ?
+          AND NOT EXISTS (SELECT 1 FROM submission_review_failure f WHERE f.submission_id = submit.id))
         ON CONFLICT(url) WHERE url IS NOT NULL DO UPDATE SET
           title = excluded.title, content = excluded.content, detail = excluded.detail,
           image_url = excluded.image_url, thumbnail_url = excluded.thumbnail_url,

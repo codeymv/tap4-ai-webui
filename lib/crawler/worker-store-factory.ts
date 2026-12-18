@@ -3,6 +3,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import type { D1DatabaseClient } from '../../db/d1';
 import { normalizeUrl } from './normalize';
 import { CrawlCandidate } from './store-factory';
+import SUBMISSION_ELIGIBLE from './submission-eligibility';
 import { haveSameHttpHost, WorkerResultInput } from './worker-contract';
 
 const LEASE_MINUTES = 20;
@@ -40,7 +41,9 @@ export default function createCrawlerWorkerStore(database: D1DatabaseClient): Cr
   return {
     async claim(limit) {
       const { results: rows } = await database
-        .prepare(`SELECT id FROM crawler_candidate WHERE ${CLAIMABLE} ORDER BY discovered_at ASC LIMIT ?`)
+        .prepare(
+          `SELECT id FROM crawler_candidate WHERE ${CLAIMABLE} AND ${SUBMISSION_ELIGIBLE} ORDER BY discovered_at ASC LIMIT ?`,
+        )
         .bind(Math.max(1, Math.min(limit, 5)))
         .all<{ id: number }>();
       const candidates = await Promise.all(
@@ -52,7 +55,7 @@ export default function createCrawlerWorkerStore(database: D1DatabaseClient): Cr
               SET status = 'processing', locked_at = ${NOW}, attempt_count = attempt_count + 1,
                   worker_lease_hash = ?, worker_lease_expires_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '+${LEASE_MINUTES} minutes'),
                   error_message = NULL, updated_at = ${NOW}
-              WHERE id = ? AND ${CLAIMABLE} RETURNING *`,
+              WHERE id = ? AND ${CLAIMABLE} AND ${SUBMISSION_ELIGIBLE} RETURNING *`,
             )
             .bind(hashToken(leaseToken), row.id)
             .first<CrawlCandidate>();
@@ -105,7 +108,9 @@ export default function createCrawlerWorkerStore(database: D1DatabaseClient): Cr
             `INSERT INTO web_navigation (
               name, title, content, detail, url, image_url, thumbnail_url,
               collection_time, tag_name, category_name
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ${NOW}, ?, ?)
+            ) SELECT ?, ?, ?, ?, ?, ?, ?, ${NOW}, ?, ?
+            WHERE EXISTS (SELECT 1 FROM crawler_candidate WHERE id = ? AND status = 'processing'
+              AND worker_lease_hash = ? AND worker_lease_expires_at > ${NOW} AND ${SUBMISSION_ELIGIBLE})
             ON CONFLICT(url) WHERE url IS NOT NULL DO UPDATE SET
               title = excluded.title, content = excluded.content, detail = excluded.detail,
               image_url = excluded.image_url, thumbnail_url = excluded.thumbnail_url,
@@ -122,6 +127,8 @@ export default function createCrawlerWorkerStore(database: D1DatabaseClient): Cr
             input.imageUrl,
             categoryName,
             categoryName,
+            input.candidateId,
+            leaseHash,
           ),
         database
           .prepare(
@@ -130,7 +137,7 @@ export default function createCrawlerWorkerStore(database: D1DatabaseClient): Cr
                 image_url = ?, locked_at = NULL, next_retry_at = NULL, status = 'published',
                 title = ?, updated_at = ${NOW}
             WHERE id = ? AND status = 'processing' AND worker_lease_hash = ?
-              AND worker_lease_expires_at > ${NOW}`,
+              AND worker_lease_expires_at > ${NOW} AND changes() = 1`,
           )
           .bind(
             canonicalUrl,
@@ -144,7 +151,11 @@ export default function createCrawlerWorkerStore(database: D1DatabaseClient): Cr
           ),
       ];
       if (candidate.source === 'submission' && candidate.source_item_id) {
-        statements.push(database.prepare('UPDATE submit SET status = 1 WHERE id = ?').bind(candidate.source_item_id));
+        statements.push(
+          database
+            .prepare('UPDATE submit SET status = 1 WHERE id = ? AND status = 0 AND changes() = 1')
+            .bind(candidate.source_item_id),
+        );
       }
       const results = await database.batch(statements);
       if (!results[1].success || Number(results[1].meta.changes || 0) !== 1) {
