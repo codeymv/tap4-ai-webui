@@ -157,8 +157,8 @@ sent back to the browser.
 
 For submitted sites, `skills/getaitools-submission-review` describes a separate Browse MCP agent workflow. The
 authenticated `GET /api/crawl/submissions` returns up to ten pending submissions and active categories;
-`POST /api/crawl/submissions` validates and publishes one result. Its current duplicate check only matches the stored
-URL exactly after normalizing the new URL; legacy URL variants still need a fix before deployment. Both endpoints use
+`POST /api/crawl/submissions` validates and publishes one result. It matches existing URL variants using the same
+normalization as the incoming URL, preserving the existing name; ambiguous matches return 409. Both endpoints use
 `CRAWLER_WORKER_KEY`; the agent helper reads the same value from `GETAITOOLS_CRAWLER_WORKER_KEY` and the site origin
 from `GETAITOOLS_SITE_URL`. The failure endpoint records entries requiring manual attention in
 `submission_review_failure` and excludes them from subsequent batches; after manual correction, deleting the matching

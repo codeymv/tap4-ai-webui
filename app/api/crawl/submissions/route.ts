@@ -5,6 +5,7 @@ import { z, ZodError } from 'zod';
 import { revalidateCatalog } from '@/lib/catalog-cache';
 import verifyWorkerAuthorization from '@/lib/crawler/worker-auth';
 
+import findNavigationMatch from '../../../../lib/crawler/navigation-match';
 import { normalizeUrl } from '../../../../lib/crawler/normalize';
 import { haveSameHttpHost, publicationContentSchema } from '../../../../lib/crawler/worker-contract';
 
@@ -62,20 +63,37 @@ export async function POST(req: NextRequest) {
 
     // D1 batch executes these statements transactionally. The conditional insert makes
     // a stale or concurrent submission unable to modify a published listing.
-    const name = `submission-${input.submissionId}`;
-    const [insert, update] = await db.batch([
-      db
+    const match = await findNavigationMatch(db, canonicalUrl);
+    const name = match.name || `submission-${input.submissionId}`;
+    const pending = `EXISTS (SELECT 1 FROM submit WHERE id = ? AND status = 0 AND url = ?
+      AND NOT EXISTS (SELECT 1 FROM submission_review_failure f WHERE f.submission_id = submit.id))
+      AND EXISTS (SELECT 1 FROM navigation_revision WHERE id = 1 AND revision = ?)`;
+    const publication = match.name
+      ? db
+        .prepare(
+          `UPDATE web_navigation SET title = ?, content = ?, detail = ?, image_url = ?, thumbnail_url = ?,
+          collection_time = strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), tag_name = ?, category_name = ?
+          WHERE name = ? AND ${pending}`,
+        )
+        .bind(
+          input.title,
+          input.description,
+          input.detail,
+          input.imageUrl,
+          input.imageUrl,
+          categoryName,
+          categoryName,
+          name,
+          input.submissionId,
+          submission.url,
+          match.revision,
+        )
+      : db
         .prepare(
           `INSERT INTO web_navigation
-        (name, title, content, detail, url, image_url, thumbnail_url, collection_time, tag_name, category_name)
-        SELECT ?, ?, ?, ?, ?, ?, ?, strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), ?, ?
-        WHERE EXISTS (SELECT 1 FROM submit WHERE id = ? AND status = 0 AND url = ?
-          AND NOT EXISTS (SELECT 1 FROM submission_review_failure f WHERE f.submission_id = submit.id))
-        ON CONFLICT(url) WHERE url IS NOT NULL DO UPDATE SET
-          title = excluded.title, content = excluded.content, detail = excluded.detail,
-          image_url = excluded.image_url, thumbnail_url = excluded.thumbnail_url,
-          collection_time = excluded.collection_time, tag_name = excluded.tag_name,
-          category_name = excluded.category_name`,
+          (name, title, content, detail, url, image_url, thumbnail_url, collection_time, tag_name, category_name)
+          SELECT ?, ?, ?, ?, ?, ?, ?, strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), ?, ? WHERE ${pending}
+          ON CONFLICT(url) WHERE url IS NOT NULL DO NOTHING`,
         )
         .bind(
           name,
@@ -89,19 +107,23 @@ export async function POST(req: NextRequest) {
           categoryName,
           input.submissionId,
           submission.url,
-        ),
+          match.revision,
+        );
+    const [insert, update] = await db.batch([
+      publication,
       db.prepare('UPDATE submit SET status = 1 WHERE id = ? AND status = 0 AND changes() = 1').bind(input.submissionId),
     ]);
-    if (Number(insert.meta.changes) !== 1 || Number(update.meta.changes) !== 1) {
-      return NextResponse.json({ error: 'Submission is no longer pending' }, { status: 409 });
+    // D1 counts trigger writes in insert.meta.changes; the guarded submit update
+    // is the authoritative indication that exactly one publication occurred.
+    if (!insert.success || Number(update.meta.changes) !== 1) {
+      return NextResponse.json({ error: 'Submission or catalog changed; retry' }, { status: 409 });
     }
-    const published = await db
-      .prepare('SELECT name FROM web_navigation WHERE url = ?')
-      .bind(canonicalUrl)
-      .first<{ name: string }>();
-    revalidateCatalog({ categoryName, toolName: published?.name });
+    revalidateCatalog({ categoryName, toolName: name });
     return NextResponse.json({ status: 'published', submissionId: input.submissionId });
   } catch (error) {
+    if (error instanceof Error && error.message === 'ambiguous_navigation_url') {
+      return NextResponse.json({ error: 'Multiple existing URLs match; manual review required' }, { status: 409 });
+    }
     if (error instanceof ZodError || error instanceof SyntaxError || error instanceof TypeError) {
       return NextResponse.json({ error: 'Invalid publication data' }, { status: 400 });
     }

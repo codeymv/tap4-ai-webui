@@ -11,7 +11,8 @@ fail_source = read('app/api/crawl/submissions/fail/route.ts')
 eligibility = re.search(r'`(\(source != .*?)`', read('lib/crawler/submission-eligibility.ts'), re.S).group(1)
 now = "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')"
 fail = re.search(r'`(INSERT INTO submission_review_failure .*?)`', fail_source, re.S).group(1)
-new_insert = re.search(r'`(INSERT INTO web_navigation\s+\(name, title, content, detail, url, image_url, thumbnail_url, collection_time, tag_name, category_name\).*?)`', new, re.S).group(1)
+pending = re.search(r'const pending = `(.*?)`', new, re.S).group(1)
+new_insert = re.search(r'`(INSERT INTO web_navigation\s+\(name, title, content, detail, url, image_url, thumbnail_url, collection_time, tag_name, category_name\).*?)`', new, re.S).group(1).replace('${pending}', pending)
 new_update = re.search(r"(UPDATE submit SET status = 1 WHERE id = \? AND status = 0 AND changes\(\) = 1)", new).group(1)
 
 
@@ -19,6 +20,7 @@ def setup():
     db = sqlite3.connect(':memory:')
     db.executescript(read('migrations/0001_initial.sql'))
     db.executescript(read('migrations/0003_submission_review_failure.sql'))
+    db.executescript(read('migrations/0004_navigation_revision.sql'))
     db.execute("INSERT INTO submit(id,url) VALUES (1,'https://example.com/')")
     db.execute("INSERT INTO crawler_candidate(id,url,canonical_url,domain,source,source_item_id,status,worker_lease_hash,worker_lease_expires_at) VALUES (1,'https://example.com/','https://example.com/','example.com','submission','1','processing','lease','2999-01-01T00:00:00Z')")
     db.commit()
@@ -32,7 +34,8 @@ def report(db):
 
 def publish_new(db):
     with db:
-        db.execute(new_insert, ('submission-1', 'title', 'description', 'detail', 'https://example.com/', None, None, 'other', 'other', 1, 'https://example.com/'))
+        revision = db.execute('SELECT revision FROM navigation_revision').fetchone()[0]
+        db.execute(new_insert, ('submission-1', 'title', 'description', 'detail', 'https://example.com/', None, None, 'other', 'other', 1, 'https://example.com/', revision))
         return db.execute(new_update, (1,)).rowcount
 
 

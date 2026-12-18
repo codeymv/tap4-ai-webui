@@ -2,7 +2,6 @@ import { NextRequest } from 'next/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import createTestDatabase from '../../../../lib/crawler/test-d1';
-
 import { GET, POST } from './route';
 
 const mocks = vi.hoisted(() => ({ database: vi.fn(), verify: vi.fn(), revalidate: vi.fn() }));
@@ -79,13 +78,16 @@ describe('submission worker API', () => {
     const { database, queries } = createTestDatabase((query) => {
       if (query.startsWith('SELECT url FROM submit')) return [{ url: 'https://example.com/' }];
       if (query.startsWith('SELECT name FROM navigation_category')) return [{ name: 'writing' }];
-      if (query.startsWith('SELECT name FROM web_navigation')) return [{ name: 'existing' }];
+      if (query.startsWith('SELECT revision')) return [{ revision: 1 }];
+      if (query.startsWith('SELECT id, name, url FROM web_navigation')) {
+        return [{ id: 1, name: 'existing', url: 'https://example.com?utm_source=test' }];
+      }
       return [];
     });
     mocks.database.mockReturnValue(database);
     const response = await POST(post(content));
     expect(response.status).toBe(200);
-    expect(queries.some(({ query }) => query.includes('ON CONFLICT(url)'))).toBe(true);
+    expect(queries.some(({ query }) => query.includes('UPDATE web_navigation SET title'))).toBe(true);
     expect(mocks.revalidate).toHaveBeenCalledWith({ categoryName: 'writing', toolName: 'existing' });
   });
 
