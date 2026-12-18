@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { POST } from './route';
+import { POST as fail } from './fail/route';
+import { GET, POST } from './route';
 
 const mocks = vi.hoisted(() => ({ db: null as any }));
 vi.mock('@/db/d1', () => ({ default: () => mocks.db }));
@@ -44,11 +45,13 @@ beforeAll(async () => {
     .map((s) => s.trim())
     .filter(Boolean);
   await mocks.db.batch(sql.map((s) => mocks.db.prepare(s)));
-  await mocks.db
-    .prepare('CREATE TABLE submission_review_failure (submission_id INTEGER PRIMARY KEY, reason TEXT NOT NULL)')
-    .run();
+  await mocks.db.prepare(readFileSync('migrations/0003_submission_review_failure.sql', 'utf8')).run();
   const revisionSql = readFileSync('migrations/0004_navigation_revision.sql', 'utf8');
-  const prefix = revisionSql.split('CREATE TRIGGER')[0].split(';').map((s) => s.trim()).filter(Boolean);
+  const prefix = revisionSql
+    .split('CREATE TRIGGER')[0]
+    .split(';')
+    .map((s) => s.trim())
+    .filter(Boolean);
   const triggers = revisionSql.match(/CREATE TRIGGER[\s\S]*?END;/g) || [];
   await mocks.db.batch([...prefix, ...triggers].map((s) => mocks.db.prepare(s)));
   await mocks.db.prepare("INSERT INTO navigation_category(name,del_flag) VALUES ('other',0)").run();
@@ -89,9 +92,11 @@ describe('submission publishing on D1', () => {
     expect(responses.every((r) => [200, 409].includes(r.status))).toBe(true);
     expect(responses.some((r) => r.status === 200)).toBe(true);
     expect((await mocks.db.prepare('SELECT count(*) AS n FROM web_navigation').first()).n).toBe(1);
-    await Promise.all(responses.map(async (response, index) => {
-      if (response.status === 409) expect((await POST(request(index + 1, 'https://example.com/'))).status).toBe(200);
-    }));
+    await Promise.all(
+      responses.map(async (response, index) => {
+        if (response.status === 409) expect((await POST(request(index + 1, 'https://example.com/'))).status).toBe(200);
+      }),
+    );
     expect((await mocks.db.prepare('SELECT count(*) AS n FROM web_navigation').first()).n).toBe(1);
   });
   it('rejects ambiguous existing variants without publishing', async () => {
@@ -100,16 +105,26 @@ describe('submission publishing on D1', () => {
       mocks.db.prepare("INSERT INTO web_navigation(name,url) VALUES ('two','https://example.com/?utm_source=x')"),
       mocks.db.prepare("INSERT INTO submit(id,url) VALUES (1,'https://example.com/')"),
     ]);
-    expect((await POST(request(1, 'https://example.com/'))).status).toBe(409);
+    const conflict = await POST(request(1, 'https://example.com/'));
+    expect(conflict.status).toBe(409);
+    expect(await conflict.json()).toMatchObject({ code: 'ambiguous_navigation_url' });
     expect((await mocks.db.prepare('SELECT status FROM submit WHERE id=1').first()).status).toBe(0);
   });
   it('finds an existing variant beyond the first result page', async () => {
-    await mocks.db.prepare(`WITH RECURSIVE seq(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM seq WHERE n < 500)
-      INSERT INTO web_navigation(name,url) SELECT 'tool-' || n, 'https://tool-' || n || '.example/' FROM seq`).run();
-    await mocks.db.prepare("INSERT INTO web_navigation(name,url) VALUES ('late','https://example.com?utm_source=x')").run();
+    await mocks.db
+      .prepare(
+        `WITH RECURSIVE seq(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM seq WHERE n < 500)
+      INSERT INTO web_navigation(name,url) SELECT 'tool-' || n, 'https://tool-' || n || '.example/' FROM seq`,
+      )
+      .run();
+    await mocks.db
+      .prepare("INSERT INTO web_navigation(name,url) VALUES ('late','https://example.com?utm_source=x')")
+      .run();
     await mocks.db.prepare("INSERT INTO submit(id,url) VALUES (1,'https://example.com/')").run();
     expect((await POST(request(1, 'https://example.com/'))).status).toBe(200);
-    expect((await mocks.db.prepare("SELECT title FROM web_navigation WHERE name='late'").first()).title).toBe('New title');
+    expect((await mocks.db.prepare("SELECT title FROM web_navigation WHERE name='late'").first()).title).toBe(
+      'New title',
+    );
     expect((await mocks.db.prepare('SELECT count(*) AS n FROM web_navigation').first()).n).toBe(501);
   });
   it('rejects a stale scan when another writer changes the catalog before publication', async () => {
@@ -118,16 +133,59 @@ describe('submission publishing on D1', () => {
     mocks.db = {
       prepare: realDb.prepare.bind(realDb),
       batch: async (statements: unknown[]) => {
-        await realDb.prepare("INSERT INTO web_navigation(name,url) VALUES ('other','https://example.com?utm_source=x')").run();
+        await realDb
+          .prepare("INSERT INTO web_navigation(name,url) VALUES ('other','https://example.com?utm_source=x')")
+          .run();
         return realDb.batch(statements);
       },
     };
     try {
-      expect((await POST(request(1, 'https://example.com/'))).status).toBe(409);
+      const conflict = await POST(request(1, 'https://example.com/'));
+      expect(conflict.status).toBe(409);
+      expect(await conflict.json()).toMatchObject({ code: 'catalog_changed' });
       expect((await realDb.prepare('SELECT status FROM submit WHERE id=1').first()).status).toBe(0);
       expect((await realDb.prepare('SELECT count(*) AS n FROM web_navigation').first()).n).toBe(1);
     } finally {
       mocks.db = realDb;
     }
+  });
+
+  it('advances beyond ten conflicted submissions and preserves manual decisions', async () => {
+    const { db } = mocks;
+    const list = async () => {
+      const response = await GET(new NextRequest('https://site.test/'));
+      expect(response.status).toBe(200);
+      const data = (await response.json()) as { submissions: { id: number }[] };
+      return data.submissions;
+    };
+    const report = (submissionId: number, reason: string) =>
+      fail(
+        new NextRequest('https://site.test/api/crawl/submissions/fail', {
+          method: 'POST',
+          body: JSON.stringify({ submissionId, reason }),
+        }),
+      );
+    await db
+      .prepare(
+        `WITH RECURSIVE seq(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM seq WHERE n < 12)
+      INSERT INTO submit(id,url) SELECT n, 'https://tool-' || n || '.example/' FROM seq`,
+      )
+      .run();
+    const first = await list();
+    expect(first).toHaveLength(10);
+    await Promise.all(
+      first.map(async ({ id }) => {
+        const reason = id % 2 ? 'catalog_changed' : 'ambiguous_navigation_url';
+        expect((await report(id, reason)).status).toBe(200);
+      }),
+    );
+    expect((await report(1, 'ambiguous_navigation_url')).status).toBe(409);
+    expect(await db.prepare('SELECT reason FROM submission_review_failure WHERE submission_id=1').first()).toEqual({
+      reason: 'catalog_changed',
+    });
+    expect(await (await POST(request(1, 'https://tool-1.example/'))).json()).toMatchObject({ code: 'not_pending' });
+    expect((await list()).map(({ id }) => id)).toEqual([11, 12]);
+    expect((await POST(request(11, 'https://tool-11.example/'))).status).toBe(200);
+    expect((await report(11, 'catalog_changed')).status).toBe(409);
   });
 });

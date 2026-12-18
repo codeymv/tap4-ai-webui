@@ -20,13 +20,15 @@ export async function GET(req: NextRequest) {
   }
   const db = getDatabase();
   try {
-    const [submissions, categories] = await db.batch([
+    const [submissions, categories, revision] = await db.batch([
       db.prepare(`SELECT id, name, url FROM submit WHERE status = 0
         AND NOT EXISTS (SELECT 1 FROM submission_review_failure f WHERE f.submission_id = submit.id)
         ORDER BY is_feature DESC, created_at ASC, id ASC LIMIT 10`),
       db.prepare('SELECT name, title FROM navigation_category WHERE del_flag = 0 ORDER BY sort, name'),
+      db.prepare('SELECT revision FROM navigation_revision WHERE id = 1'),
     ]);
-    return NextResponse.json({ submissions: submissions.results, categories: categories.results });
+    if (!revision.results.length) return NextResponse.json({ error: 'Missing catalog revision' }, { status: 503 });
+    return NextResponse.json({ reviewApiVersion: 2, submissions: submissions.results, categories: categories.results });
   } catch {
     return NextResponse.json({ error: 'Could not load submissions' }, { status: 500 });
   }
@@ -46,7 +48,9 @@ export async function POST(req: NextRequest) {
       )
       .bind(input.submissionId)
       .first<{ url: string | null }>();
-    if (!submission?.url) return NextResponse.json({ error: 'Submission is not pending' }, { status: 409 });
+    if (!submission?.url) {
+      return NextResponse.json({ code: 'not_pending', error: 'Submission is not pending' }, { status: 409 });
+    }
     const canonicalUrl = normalizeUrl(input.canonicalUrl);
     if (
       !haveSameHttpHost(submission.url, canonicalUrl) ||
@@ -68,6 +72,7 @@ export async function POST(req: NextRequest) {
     const pending = `EXISTS (SELECT 1 FROM submit WHERE id = ? AND status = 0 AND url = ?
       AND NOT EXISTS (SELECT 1 FROM submission_review_failure f WHERE f.submission_id = submit.id))
       AND EXISTS (SELECT 1 FROM navigation_revision WHERE id = 1 AND revision = ?)`;
+    // prettier-ignore
     const publication = match.name
       ? db
         .prepare(
@@ -116,13 +121,19 @@ export async function POST(req: NextRequest) {
     // D1 counts trigger writes in insert.meta.changes; the guarded submit update
     // is the authoritative indication that exactly one publication occurred.
     if (!insert.success || Number(update.meta.changes) !== 1) {
-      return NextResponse.json({ error: 'Submission or catalog changed; retry' }, { status: 409 });
+      return NextResponse.json(
+        { code: 'catalog_changed', error: 'Submission or catalog changed; retry' },
+        { status: 409 },
+      );
     }
     revalidateCatalog({ categoryName, toolName: name });
     return NextResponse.json({ status: 'published', submissionId: input.submissionId });
   } catch (error) {
     if (error instanceof Error && error.message === 'ambiguous_navigation_url') {
-      return NextResponse.json({ error: 'Multiple existing URLs match; manual review required' }, { status: 409 });
+      return NextResponse.json(
+        { code: 'ambiguous_navigation_url', error: 'Multiple existing URLs match; manual review required' },
+        { status: 409 },
+      );
     }
     if (error instanceof ZodError || error instanceof SyntaxError || error instanceof TypeError) {
       return NextResponse.json({ error: 'Invalid publication data' }, { status: 400 });

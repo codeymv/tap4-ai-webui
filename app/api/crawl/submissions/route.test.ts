@@ -61,6 +61,7 @@ describe('submission worker API', () => {
 
   it('lists only the first ten pending submissions in priority order', async () => {
     const { database, queries } = createTestDatabase((query) => {
+      if (query.startsWith('SELECT revision')) return [{ revision: 0 }];
       if (query.includes('FROM submit')) return [{ id: 1, name: 'Example', url: 'https://example.com/' }];
       if (query.includes('FROM navigation_category')) return [{ name: 'writing', title: 'Writing' }];
       return [];
@@ -68,6 +69,7 @@ describe('submission worker API', () => {
     mocks.database.mockReturnValue(database);
     const response = await GET(new NextRequest('https://getaitools.test/api/crawl/submissions'));
     expect(await response.json()).toEqual({
+      reviewApiVersion: 2,
       submissions: [{ id: 1, name: 'Example', url: 'https://example.com/' }],
       categories: [{ name: 'writing', title: 'Writing' }],
     });
