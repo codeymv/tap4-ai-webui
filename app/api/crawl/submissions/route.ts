@@ -76,7 +76,8 @@ export async function POST(req: NextRequest) {
     const publication = match.name
       ? db
         .prepare(
-          `UPDATE web_navigation SET title = ?, content = ?, detail = ?, image_url = ?, thumbnail_url = ?,
+          `UPDATE web_navigation SET title = ?, content = ?, detail = ?,
+          image_url = COALESCE(?, image_url), thumbnail_url = COALESCE(?, thumbnail_url),
           collection_time = strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), tag_name = ?, category_name = ?
           WHERE name = ? AND ${pending}`,
         )
