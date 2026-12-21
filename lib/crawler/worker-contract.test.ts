@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { haveSameHttpHost, workerClaimSchema, workerFailureSchema, workerResultSchema } from './worker-contract';
+import {
+  haveSameHttpHost,
+  isSubmissionCoverUrl,
+  workerClaimSchema,
+  workerFailureSchema,
+  workerResultSchema,
+} from './worker-contract';
 
 const validResult = {
   candidateId: 1,
@@ -81,5 +87,30 @@ describe('external crawler worker contract', () => {
     expect(() =>
       workerFailureSchema.parse({ candidateId: 1, leaseToken: 'a'.repeat(43), message: 'x'.repeat(1001) }),
     ).toThrow();
+  });
+});
+
+describe('submission cover validation', () => {
+  const allows = (url: string, name = 'existing-tool') => isSubmissionCoverUrl(url, 'https://example.com', name, 246);
+
+  it('accepts the existing source host, stored entry key and submission fallback', () => {
+    expect(allows('https://www.example.com/media/preview.png')).toBe(true);
+    expect(allows('https://cdn.getaitools.app/covers/existing-tool.webp')).toBe(true);
+    expect(allows('https://cdn.getaitools.app/covers/submission-246.webp')).toBe(true);
+  });
+
+  it.each([
+    'http://cdn.getaitools.app/covers/existing-tool.webp',
+    'https://other.example/covers/existing-tool.webp',
+    'https://cdn.getaitools.app/covers/submission-245.webp',
+    'https://cdn.getaitools.app/other/existing-tool.webp',
+    'https://cdn.getaitools.app/covers/existing-tool.png',
+    'https://cdn.getaitools.app/covers/existing-tool.webp?version=2',
+  ])('rejects an unrelated or noncanonical cover %s', (url) => {
+    expect(allows(url)).toBe(false);
+  });
+
+  it('requires a single safe object name for a historical entry', () => {
+    expect(allows('https://cdn.getaitools.app/covers/../other/file.webp', '../other/file')).toBe(false);
   });
 });

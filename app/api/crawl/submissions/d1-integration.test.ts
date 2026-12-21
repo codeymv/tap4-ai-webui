@@ -20,7 +20,7 @@ const mf = new Miniflare({
   compatibilityDate: '2025-04-01',
 });
 const detail = `### Overview\n\n${'A detailed factual description of a product and its intended use. '.repeat(4)}\n\n### Features\n\n${'The service supports a workflow using information supplied by users. '.repeat(4)}\n\n### Usage\n\n${'Users can review the output and adjust it to suit their own requirements. '.repeat(4)}`;
-function request(id: number, url: string) {
+function request(id: number, url: string, imageUrl: string | null = null) {
   return new NextRequest('https://site.test/api/crawl/submissions', {
     method: 'POST',
     body: JSON.stringify({
@@ -30,7 +30,7 @@ function request(id: number, url: string) {
       title: 'New title',
       description: 'A factual description of this product and its supported workflow.',
       detail,
-      imageUrl: null,
+      imageUrl,
     }),
   });
 }
@@ -78,6 +78,25 @@ describe('submission publishing on D1', () => {
       const rows = await mocks.db.prepare('SELECT name,title,url FROM web_navigation').all();
       expect(rows.results).toEqual([{ name: 'existing-name', title: 'New title', url: oldUrl }]);
       expect((await mocks.db.prepare('SELECT status FROM submit WHERE id=1').first()).status).toBe(1);
+    },
+  );
+  it.each([null, 'https://cdn.getaitools.app/covers/existing.webp'])(
+    'persists the correct cover and thumbnail when imageUrl is %s',
+    async (imageUrl) => {
+      const url = 'https://example.com/';
+      const cover = 'https://example.com/cover.png';
+      const thumbnail = 'https://example.com/thumb.png';
+      await mocks.db.batch([
+        mocks.db
+          .prepare('INSERT INTO web_navigation(name,url,image_url,thumbnail_url) VALUES (?,?,?,?)')
+          .bind('existing', url, cover, thumbnail),
+        mocks.db.prepare('INSERT INTO submit(id,url) VALUES (1,?)').bind(url),
+      ]);
+      expect((await POST(request(1, url, imageUrl))).status).toBe(200);
+      const row = await mocks.db
+        .prepare("SELECT image_url, thumbnail_url FROM web_navigation WHERE name='existing'")
+        .first();
+      expect(row).toEqual({ image_url: imageUrl ?? cover, thumbnail_url: imageUrl ?? thumbnail });
     },
   );
   it('prevents duplicates when equivalent submissions publish concurrently', async () => {
