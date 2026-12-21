@@ -7,6 +7,7 @@ import verifyWorkerAuthorization from '@/lib/crawler/worker-auth';
 
 import findNavigationMatch from '../../../../lib/crawler/navigation-match';
 import { normalizeUrl } from '../../../../lib/crawler/normalize';
+import submissionName from '../../../../lib/crawler/submission-name';
 import {
   haveSameHttpHost,
   isSubmissionCoverUrl,
@@ -69,7 +70,7 @@ export async function POST(req: NextRequest) {
     // D1 batch executes these statements transactionally. The conditional insert makes
     // a stale or concurrent submission unable to modify a published listing.
     const match = await findNavigationMatch(db, canonicalUrl);
-    const name = match.name || `submission-${input.submissionId}`;
+    const name = match.name || submissionName(canonicalUrl, input.submissionId);
     if (input.imageUrl && !isSubmissionCoverUrl(input.imageUrl, canonicalUrl, name, input.submissionId)) {
       return NextResponse.json({ error: 'Invalid image host or cover path' }, { status: 400 });
     }

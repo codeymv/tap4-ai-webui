@@ -96,6 +96,21 @@ describe('submission worker API', () => {
     expect(mocks.revalidate).toHaveBeenCalledWith({ categoryName: 'writing', toolName: 'existing' });
   });
 
+  it('creates new entries with a domain-based name prefix', async () => {
+    const { database, queries } = createTestDatabase((query) => {
+      if (query.startsWith('SELECT url FROM submit')) return [{ url: 'https://www.example.com/' }];
+      if (query.startsWith('SELECT name FROM navigation_category')) return [{ name: 'writing' }];
+      if (query.startsWith('SELECT revision')) return [{ revision: 1 }];
+      return [];
+    });
+    mocks.database.mockReturnValue(database);
+    const response = await POST(post({ ...content, canonicalUrl: 'https://www.example.com/' }));
+    expect(response.status).toBe(200);
+    const insert = queries.find(({ query }) => query.includes('INSERT INTO web_navigation'));
+    expect(insert?.values[0]).toBe('example-com-1');
+    expect(mocks.revalidate).toHaveBeenCalledWith({ categoryName: 'writing', toolName: 'example-com-1' });
+  });
+
   it('does not publish a different host or invalid content', async () => {
     const { database, queries } = createTestDatabase((query) => {
       if (query.startsWith('SELECT url FROM submit')) return [{ url: 'https://example.com/' }];
