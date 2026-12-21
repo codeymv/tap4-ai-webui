@@ -7,7 +7,11 @@ import verifyWorkerAuthorization from '@/lib/crawler/worker-auth';
 
 import findNavigationMatch from '../../../../lib/crawler/navigation-match';
 import { normalizeUrl } from '../../../../lib/crawler/normalize';
-import { haveSameHttpHost, publicationContentSchema } from '../../../../lib/crawler/worker-contract';
+import {
+  haveSameHttpHost,
+  isSubmissionCoverUrl,
+  publicationContentSchema,
+} from '../../../../lib/crawler/worker-contract';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -52,11 +56,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ code: 'not_pending', error: 'Submission is not pending' }, { status: 409 });
     }
     const canonicalUrl = normalizeUrl(input.canonicalUrl);
-    if (
-      !haveSameHttpHost(submission.url, canonicalUrl) ||
-      (input.imageUrl && !haveSameHttpHost(canonicalUrl, input.imageUrl))
-    ) {
-      return NextResponse.json({ error: 'Invalid source or image host' }, { status: 400 });
+    if (!haveSameHttpHost(submission.url, canonicalUrl)) {
+      return NextResponse.json({ error: 'Invalid source host' }, { status: 400 });
     }
     const categoryName = input.categoryName || 'other';
     const category = await db
@@ -69,6 +70,9 @@ export async function POST(req: NextRequest) {
     // a stale or concurrent submission unable to modify a published listing.
     const match = await findNavigationMatch(db, canonicalUrl);
     const name = match.name || `submission-${input.submissionId}`;
+    if (input.imageUrl && !isSubmissionCoverUrl(input.imageUrl, canonicalUrl, name, input.submissionId)) {
+      return NextResponse.json({ error: 'Invalid image host or cover path' }, { status: 400 });
+    }
     const pending = `EXISTS (SELECT 1 FROM submit WHERE id = ? AND status = 0 AND url = ?
       AND NOT EXISTS (SELECT 1 FROM submission_review_failure f WHERE f.submission_id = submit.id))
       AND EXISTS (SELECT 1 FROM navigation_revision WHERE id = 1 AND revision = ?)`;

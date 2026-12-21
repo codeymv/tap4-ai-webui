@@ -20,6 +20,15 @@ export function haveSameHttpHost(first: string, second: string) {
   return normalizedHostname(first) === normalizedHostname(second);
 }
 
+// Both URLs have already passed publicationContentSchema.
+export function isSubmissionCoverUrl(imageUrl: string, canonicalUrl: string, name: string, submissionId: number) {
+  if (haveSameHttpHost(canonicalUrl, imageUrl)) return true;
+  const prefix = 'https://cdn.getaitools.app/covers/';
+  // The reviewer can use the submission ID before it knows a matching legacy name.
+  if (imageUrl === `${prefix}submission-${submissionId}.webp`) return true;
+  return /^[a-zA-Z0-9._-]+$/.test(name) && imageUrl === `${prefix}${name}.webp`;
+}
+
 export const workerClaimSchema = z
   .object({
     // eslint-disable-next-line newline-per-chained-call

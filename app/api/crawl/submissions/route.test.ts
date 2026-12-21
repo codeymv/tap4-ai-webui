@@ -76,7 +76,7 @@ describe('submission worker API', () => {
     expect(queries[0].query).toContain('ORDER BY is_feature DESC, created_at ASC, id ASC LIMIT 10');
   });
 
-  it('publishes a pending submission with matching origin', async () => {
+  it('checks a CDN cover against the matched directory entry before publishing', async () => {
     const { database, queries } = createTestDatabase((query) => {
       if (query.startsWith('SELECT url FROM submit')) return [{ url: 'https://example.com/' }];
       if (query.startsWith('SELECT name FROM navigation_category')) return [{ name: 'writing' }];
@@ -87,7 +87,10 @@ describe('submission worker API', () => {
       return [];
     });
     mocks.database.mockReturnValue(database);
-    const response = await POST(post(content));
+    const wrongCover = 'https://cdn.getaitools.app/covers/other.webp';
+    expect((await POST(post({ ...content, imageUrl: wrongCover }))).status).toBe(400);
+    expect(queries.some(({ query }) => query.includes('UPDATE web_navigation SET title'))).toBe(false);
+    const response = await POST(post({ ...content, imageUrl: 'https://cdn.getaitools.app/covers/existing.webp' }));
     expect(response.status).toBe(200);
     expect(queries.some(({ query }) => query.includes('UPDATE web_navigation SET title'))).toBe(true);
     expect(mocks.revalidate).toHaveBeenCalledWith({ categoryName: 'writing', toolName: 'existing' });
