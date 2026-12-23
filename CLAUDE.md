@@ -126,6 +126,8 @@ CRAWLER_WORKER_KEY="crawler-worker-key"
 # Analytics and contact
 GOOGLE_TRACKING_ID="G-XXXXXXX"
 GOOGLE_ADSENSE_URL="https://adsense-url"
+# Optional; defaults to zxidev2upb when unset
+CLARITY_PROJECT_ID="zxidev2upb"
 CONTACT_US_EMAIL="contact@email.com"
 ```
 

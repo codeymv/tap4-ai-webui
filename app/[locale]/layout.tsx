@@ -10,6 +10,7 @@ import './globals.css';
 import { BASE_URL } from '@/lib/env';
 import { SITE_NAME } from '@/lib/seo';
 import GoogleAdScript from '@/components/ad/GoogleAdScript';
+import ClarityScript from '@/components/analytics/ClarityScript';
 import SeoScript from '@/components/seo/SeoScript';
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
@@ -47,6 +48,7 @@ export default function RootLayout({
     <html lang='en' suppressHydrationWarning className='dark'>
       <head>
         <GoogleAdScript />
+        <ClarityScript />
       </head>
       <body className='relative mx-auto flex min-h-screen w-full flex-col bg-tap4-black font-sans text-white antialiased'>
         <NextIntlClientProvider locale={locale} messages={messages}>
