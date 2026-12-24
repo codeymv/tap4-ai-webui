@@ -170,8 +170,6 @@
     "continue": "Continue",
     "mySubmissions": "My submissions",
     "signInRequired": "Sign in with Google to submit a tool.",
-    "submitHint": "Sign in with Google to submit — your draft is saved automatically.",
-    "draftRestored": "Restored your saved draft.",
     "errors": {
       "failed": "Google sign-in failed. Please try again.",
       "rateLimited": "Too many sign-in attempts. Please try again later.",

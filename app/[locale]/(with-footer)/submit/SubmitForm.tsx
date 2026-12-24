@@ -61,10 +61,8 @@ export default function SubmitForm({
   signedIn: boolean;
 }) {
   const t = useTranslations('Submit');
-  const authT = useTranslations('Auth');
 
   const [loading, setLoading] = useState(false);
-  const [draftRestored, setDraftRestored] = useState(false);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const form = useForm<FormValues>({
@@ -77,7 +75,6 @@ export default function SubmitForm({
       const draft = parseSubmitDraft(window.sessionStorage.getItem(SUBMIT_DRAFT_KEY));
       if (draft && (draft.name || draft.url)) {
         form.reset({ website: draft.name, url: draft.url });
-        setDraftRestored(true);
       }
     } catch {
       // Ignore storage errors.
@@ -107,7 +104,6 @@ export default function SubmitForm({
     }
     if (!response.ok) throw new Error('submit_failed');
     removeDraft();
-    setDraftRestored(false);
     toast.success(t('success'));
     form.reset({ website: '', url: '' });
   }, [form, t]);
@@ -196,14 +192,6 @@ export default function SubmitForm({
           className,
         )}
       >
-        {draftRestored && (
-          <p
-            role='status'
-            className='rounded-xl border border-brand/25 bg-brand/10 px-3.5 py-2.5 text-xs text-white/75'
-          >
-            {authT('draftRestored')}
-          </p>
-        )}
         <div className='space-y-4'>
           <FormField
             control={form.control}
@@ -243,7 +231,6 @@ export default function SubmitForm({
           >
             {loading ? <Spinning className='size-5' /> : t('submit')}
           </button>
-          {!signedIn && <p className='text-xs leading-5 text-white/55'>{authT('submitHint')}</p>}
           <p className='text-xs leading-5 text-white/60'>
             {t('add')} <span className='text-white/70'>{WEBSITE_EXAMPLE}</span> {t('text')}
           </p>
