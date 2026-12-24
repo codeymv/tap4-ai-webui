@@ -64,7 +64,7 @@ export class JwksCache {
 
     const work = (async () => {
       if (forceRefresh) this.lastForcedRefreshAt = currentEpoch;
-      const response = await this.fetchImpl(this.jwksUri, { redirect: 'error', signal: AbortSignal.timeout(8000) });
+      const response = await this.fetchImpl(this.jwksUri, { redirect: 'manual', signal: AbortSignal.timeout(8000) });
       if (!response.ok) throw new AuthError('sign_in_failed', 'Unable to load Google signing keys', 502);
       const payload = (await response.json()) as { keys?: OidcJwk[] };
       if (!Array.isArray(payload.keys)) throw new AuthError('sign_in_failed', 'Invalid Google signing keys', 502);
@@ -259,7 +259,7 @@ export async function exchangeOidcCode(
   const fetchImpl = params.fetchImpl ?? fetch;
   const response = await fetchImpl(params.tokenEndpoint, {
     method: 'POST',
-    redirect: 'error',
+    redirect: 'manual',
     signal: AbortSignal.timeout(8000),
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({

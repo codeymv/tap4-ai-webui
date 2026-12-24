@@ -31,8 +31,6 @@ export async function GET(req: NextRequest) {
     return withAuthCookie(authRedirect(target, base, result.sessionCookie), result.clearBindingCookie);
   } catch (error) {
     console.error('Google OAuth callback failed', error);
-    const rawReason = error instanceof Error ? `${error.name}: ${error.message}` : 'unexpected';
-    const reason = rawReason.replace(/[^\w: .-]/gi, '').slice(0, 120);
-    return authRedirect(`/sign-in?error=failed&reason=${encodeURIComponent(reason)}`, base, clearBindingCookie);
+    return authRedirect('/sign-in?error=failed', base, clearBindingCookie);
   }
 }

@@ -104,6 +104,8 @@ describe('OIDC primitives', () => {
     expect(first?.kid).toBe(KID);
     expect(second?.kid).toBe(KID);
     expect(fetchImpl).toHaveBeenCalledTimes(1);
+    // Cloudflare Workers requires the fetch_redirect_error flag to accept redirect: 'error'.
+    expect(fetchImpl.mock.calls[0][1]?.redirect).toBe('manual');
 
     expect(await cache.resolveSigningKey('rotated-key')).toBeUndefined();
     expect(fetchImpl).toHaveBeenCalledTimes(2);
@@ -124,6 +126,7 @@ describe('OIDC primitives', () => {
     });
     expect(tokens.idToken).toBe('signed.jwt.token');
     const [, init] = fetchImpl.mock.calls[0];
+    expect(init?.redirect).toBe('manual');
     const body = new URLSearchParams(String(init?.body));
     expect(body.get('code_verifier')).toBe('v'.repeat(64));
     expect(body.get('grant_type')).toBe('authorization_code');
