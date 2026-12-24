@@ -126,7 +126,7 @@ export default async function Page({
     })),
     ...(similarTools?.length ? [{ id: 'alternatives', label: catalogT('alternatives') }] : []),
   ];
-  const updateHref = `/submit?website=${encodeURIComponent(data.title)}&url=${encodeURIComponent(data.url)}&mode=update`;
+  const updateHref = '/submit';
 
   return (
     <div className='w-full pb-6'>

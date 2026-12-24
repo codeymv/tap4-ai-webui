@@ -29,15 +29,8 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   };
 }
 
-export default async function Page({
-  searchParams,
-}: {
-  searchParams?: { website?: string; url?: string; mode?: string; error?: string };
-}) {
+export default async function Page() {
   const t = await getTranslations('Submit');
-  const initialWebsite = typeof searchParams?.website === 'string' ? searchParams.website.slice(0, 120) : '';
-  const initialUrl = typeof searchParams?.url === 'string' ? searchParams.url.slice(0, 2048) : '';
-  const updateMode = searchParams?.mode === 'update';
   const config = getAuthConfig();
   const user = await getCurrentUser();
 
@@ -54,13 +47,7 @@ export default async function Page({
         <h2 className='mt-4 max-w-2xl text-balance text-center text-sm leading-7 text-white/55 lg:text-base'>
           {t('subTitle')}
         </h2>
-        <SubmitForm
-          clientId={config?.clientId}
-          initialWebsite={initialWebsite}
-          initialUrl={initialUrl}
-          updateMode={updateMode}
-          user={user ? { displayName: user.display_name, email: user.email } : null}
-        />
+        <SubmitForm clientId={config?.clientId} signedIn={Boolean(user)} />
       </div>
       <Faq />
     </div>

@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 
 import { useRouter } from '@/app/navigation';
 
-import { disableGoogleAutoSelect } from './GoogleOneTap';
+import { disableGoogleAutoSelect, notifyAuthChanged } from './one-tap-client';
 
 export default function SignOutButton({ className }: { className?: string }) {
   const t = useTranslations('Auth');
@@ -18,6 +18,7 @@ export default function SignOutButton({ className }: { className?: string }) {
       await fetch('/api/auth/signout', { credentials: 'same-origin', method: 'POST' });
     } finally {
       disableGoogleAutoSelect();
+      notifyAuthChanged();
       setBusy(false);
       router.replace('/sign-in');
       router.refresh();

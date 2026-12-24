@@ -10,10 +10,13 @@ import { NAV_LINKS } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import { Link, usePathname } from '@/app/navigation';
 
+import useAuthStatus from '../auth/useAuthStatus';
+
 export default function NavigationDrawer({ open, setOpen }: { open: boolean; setOpen: (open: boolean) => void }) {
   const t = useTranslations('Navigation');
   const commonT = useTranslations('Common');
   const pathname = usePathname();
+  const { signedIn } = useAuthStatus();
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -119,6 +122,16 @@ export default function NavigationDrawer({ open, setOpen }: { open: boolean; set
             );
           })}
         </ul>
+        <div className='mt-3 border-t border-white/10 pt-3'>
+          <Link
+            href={signedIn ? '/account' : '/sign-in'}
+            onClick={handleClose}
+            className='flex h-11 w-full items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-4 text-sm font-medium text-white/80 transition-colors hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60'
+          >
+            {signedIn ? t('account') : t('signIn')}
+            <ArrowUpRight className='size-4 text-white/60' />
+          </Link>
+        </div>
       </div>
     </>
   );

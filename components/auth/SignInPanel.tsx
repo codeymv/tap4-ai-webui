@@ -15,12 +15,10 @@ const ERROR_KEYS: Record<string, string> = {
 
 export default function SignInPanel({
   clientId,
-  compact = false,
   error,
   returnTo,
 }: {
   clientId?: string;
-  compact?: boolean;
   error?: string;
   returnTo: string;
 }) {
@@ -28,56 +26,14 @@ export default function SignInPanel({
   const router = useRouter();
   const prompted = useRef(false);
   const [busy, setBusy] = useState(false);
-  const [failure, setFailure] = useState<string | undefined>(error ? ERROR_KEYS[error] : undefined);
-
-  const start = async (signal: AbortSignal) => {
-    const response = await fetch('/api/auth/google/one-tap/start', {
-      credentials: 'same-origin',
-      method: 'POST',
-      signal,
-    });
-    if (!response.ok) throw new Error('one_tap_start_failed');
-    const body = (await response.json()) as { nonce?: string };
-    if (!body.nonce) throw new Error('one_tap_nonce_missing');
-    return { nonce: body.nonce };
-  };
-
-  const signIn = async ({ credential, nonce }: { credential: string; nonce: string }) => {
-    setBusy(true);
-    try {
-      const response = await fetch('/api/auth/google/one-tap/finish', {
-        body: JSON.stringify({ credential, nonce }),
-        credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json' },
-        method: 'POST',
-      });
-      if (!response.ok) {
-        setFailure('failed');
-        return false;
-      }
-      router.replace(returnTo);
-      router.refresh();
-      return true;
-    } catch {
-      setFailure('failed');
-      return false;
-    } finally {
-      setBusy(false);
-    }
-  };
+  const failure = error ? ERROR_KEYS[error] : undefined;
 
   return (
-    <div
-      className={
-        compact ? 'flex flex-col gap-3' : 'glass-panel flex w-full max-w-md flex-col gap-5 rounded-3xl p-6 shadow-card'
-      }
-    >
-      {!compact && (
-        <div>
-          <h2 className='text-lg font-semibold text-white'>{t('signInTitle')}</h2>
-          <p className='mt-1 text-sm leading-6 text-white/60'>{t('signInDescription')}</p>
-        </div>
-      )}
+    <div className='glass-panel flex w-full max-w-md flex-col gap-5 rounded-3xl p-6 shadow-card'>
+      <div>
+        <h2 className='text-lg font-semibold text-white'>{t('signInTitle')}</h2>
+        <p className='mt-1 text-sm leading-6 text-white/60'>{t('signInDescription')}</p>
+      </div>
       {failure && (
         <p
           role='alert'
@@ -87,18 +43,19 @@ export default function SignInPanel({
         </p>
       )}
       {clientId && (
-        <div className='flex justify-center'>
-          <GoogleOneTap
-            busy={busy}
-            clientId={clientId}
-            prompted={prompted}
-            retry={t('retryOneTap')}
-            showButton
-            showPrompt
-            signIn={signIn}
-            start={start}
-          />
-        </div>
+        <GoogleOneTap
+          busy={busy}
+          clientId={clientId}
+          onSignedIn={() => {
+            setBusy(true);
+            router.replace(returnTo);
+            router.refresh();
+          }}
+          prompted={prompted}
+          retry={t('retryOneTap')}
+          showButton={false}
+          showPrompt
+        />
       )}
       <a
         className='flex h-11 w-full items-center justify-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.06] px-4 text-sm font-semibold text-white transition hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60'

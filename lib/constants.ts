@@ -15,10 +15,6 @@ export const NAV_LINKS = [
     code: 'startup',
     href: '/startup',
   },
-  {
-    code: 'account',
-    href: '/account',
-  },
 ];
 
 export const RevalidateOneHour = 3600;
