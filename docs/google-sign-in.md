@@ -40,8 +40,9 @@ the client bundle.
   the `__Host-getaitools_signin` HttpOnly/SameSite=Lax cookie. Expired challenges are purged; IP-based rate limiting
   caps starts.
 - **Google One Tap (`/api/auth/google/one-tap/start` → `/finish`)**: GIS returns a credential with the server-issued
-  `nonce`; the challenge is single-use and bound to the `__Host-getaitools_one_tap` HttpOnly/SameSite=Strict cookie. One
-  Tap auto-select is disabled and cleared on sign-out.
+  `nonce`; the challenge is single-use and bound to the `__Host-getaitools_one_tap` HttpOnly/SameSite=Strict cookie.
+  Both OAuth and One Tap starts share the same IP-based rate limiting (30 starts per 15-minute window per flow).
+  One Tap auto-select is disabled and cleared on sign-out.
 - **ID token verification (`lib/auth/oidc.ts`)**: Web Crypto RS256 signature check against Google's JWKS cache
   (Cache-Control TTL plus one forced refresh on `kid` rotation), strict `iss`, `aud`, `azp`, `exp`, `iat`, `nonce`, and
   `email_verified` checks.
@@ -51,6 +52,49 @@ the client bundle.
 - **Submissions**: `/api/submit` requires a valid session and its `Origin` must match the site origin. The verified
   Google email is authoritative and `submit.user_id` links the row to the account. `/account` and `listUserSubmissions`
   filter strictly by the authenticated `user_id`.
+
+## Legacy `review` candidates before cutover
+
+`migrations/0005_auth.sql` intentionally does not modify crawler data. The removed review console was previously the
+only consumer of `crawler_candidate.status = 'review'`, so any existing rows in that state would otherwise stay stuck
+forever, leaving their linked `submit` rows at `status = 0` (Pending) in the new `/account` page. **Resolve legacy
+`review` rows before or immediately after cutover** (back up D1 first, then run against the production DB with
+`pnpm wrangler d1 execute getaitools --remote --file <file.sql>`):
+
+**Option A — requeue eligible rows for the external crawler worker (recommended):**
+
+```sql
+PRAGMA foreign_keys = ON;
+
+-- Rows without a manual-review failure marker are reclaimed by the worker and re-published.
+UPDATE crawler_candidate
+SET status = 'pending', attempt_count = 0, error_message = NULL,
+    locked_at = NULL, next_retry_at = NULL, worker_lease_hash = NULL,
+    worker_lease_expires_at = NULL,
+    updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+WHERE status = 'review'
+  AND NOT EXISTS (
+    SELECT 1 FROM submission_review_failure f
+    WHERE f.submission_id = crawler_candidate.source_item_id
+  );
+
+-- Rows previously flagged for manual review are rejected and their submissions are closed.
+UPDATE crawler_candidate
+SET status = 'rejected', worker_lease_hash = NULL, worker_lease_expires_at = NULL,
+    updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+WHERE status = 'review';
+
+UPDATE submit SET status = 2
+WHERE status = 0 AND id IN (
+  SELECT source_item_id FROM crawler_candidate
+  WHERE status = 'rejected' AND source = 'submission' AND source_item_id IS NOT NULL
+);
+```
+
+**Option B — discard all legacy `review` rows** (skip the first `UPDATE` above and run only the two `rejected` statements).
+
+Verify no rows remain with `SELECT COUNT(*) FROM crawler_candidate WHERE status = 'review'`. Pending `submit` rows that
+never produced a candidate remain claimable by `/api/cron/discover` and are unaffected.
 
 ## Local development
 

@@ -93,6 +93,16 @@ async function persistIdentityAndSession(
   return { sessionToken, user };
 }
 
+async function enforceStartRateLimit(
+  database: D1DatabaseClient,
+  flow: 'oauth' | 'one-tap',
+  ip: string,
+  nowSeconds: number,
+): Promise<void> {
+  const bucket = `${flow}:${Math.floor(nowSeconds / 900)}:${ip.slice(0, 64)}`;
+  await enforceLoginRateLimit(database, { bucket, expires: nowSeconds + 1800, nowSeconds });
+}
+
 export async function beginGoogleOAuth(
   database: D1DatabaseClient,
   config: AuthConfig,
@@ -100,12 +110,7 @@ export async function beginGoogleOAuth(
   deps?: ServiceDeps,
 ): Promise<BeginOAuthResult> {
   const nowSeconds = nowOf(deps);
-  const bucket = `google:${Math.floor(nowSeconds / 900)}:${input.ip.slice(0, 64)}`;
-  await enforceLoginRateLimit(database, {
-    bucket,
-    expires: nowSeconds + 1800,
-    nowSeconds,
-  });
+  await enforceStartRateLimit(database, 'oauth', input.ip, nowSeconds);
   await database.prepare('DELETE FROM auth_oauth_requests WHERE expires <= ?').bind(nowSeconds).run();
 
   const state = randomToken(32);
@@ -196,9 +201,11 @@ export type BeginOneTapResult = {
 export async function beginGoogleOneTap(
   database: D1DatabaseClient,
   config: AuthConfig,
+  input: { ip: string },
   deps?: ServiceDeps,
 ): Promise<BeginOneTapResult> {
   const nowSeconds = nowOf(deps);
+  await enforceStartRateLimit(database, 'one-tap', input.ip, nowSeconds);
   await database.prepare('DELETE FROM auth_oauth_requests WHERE expires <= ?').bind(nowSeconds).run();
   const nonce = randomToken(24);
   const verifier = randomToken(32);

@@ -21,8 +21,15 @@ export function authJson(body: Record<string, unknown>, status: number, cookie?:
   return cookie ? withAuthCookie(response, cookie) : response;
 }
 
-export function authRedirect(url: string | URL, cookie?: CookieSpec): NextResponse {
-  const response = NextResponse.redirect(url, 303);
+/** NextResponse.redirect only accepts absolute URLs; resolve relative targets against the configured site origin. */
+export function authRedirect(target: string | URL, base: string | URL, cookie?: CookieSpec): NextResponse {
+  let absolute: URL;
+  try {
+    absolute = new URL(target, base);
+  } catch {
+    absolute = new URL('/sign-in?error=failed', base);
+  }
+  const response = NextResponse.redirect(absolute, 303);
   response.headers.set('Cache-Control', NO_STORE);
   return cookie ? withAuthCookie(response, cookie) : response;
 }

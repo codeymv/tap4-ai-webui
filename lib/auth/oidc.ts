@@ -192,19 +192,26 @@ export async function verifyOidcIdToken(options: VerifyOidcIdTokenOptions): Prom
   } catch {
     throw verifyFailed();
   }
-  const validSig = await crypto.subtle.verify(
-    algorithm,
-    cryptoKey,
-    decodeBase64Url(sigSeg),
-    new TextEncoder().encode(`${headerSeg}.${bodySeg}`),
-  );
+  let validSig = false;
+  try {
+    validSig = await crypto.subtle.verify(
+      algorithm,
+      cryptoKey,
+      decodeBase64Url(sigSeg),
+      new TextEncoder().encode(`${headerSeg}.${bodySeg}`),
+    );
+  } catch {
+    throw verifyFailed();
+  }
   if (!validSig) throw verifyFailed();
 
   const current = options.nowSeconds ?? Math.floor(Date.now() / 1000);
   const maxAge = options.maxIssuedAgeSeconds ?? 660;
   const { iss, sub, aud, azp, exp, iat, nonce } = claims;
   const emailVerified = claims.email_verified === true;
-  const audMatches = Array.isArray(aud) ? aud.includes(options.clientId) : aud === options.clientId;
+  const audMatches = Array.isArray(aud)
+    ? aud.includes(options.clientId) && (aud.length === 1 || azp === options.clientId)
+    : aud === options.clientId;
 
   if (
     typeof iss !== 'string' ||

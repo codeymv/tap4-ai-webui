@@ -10,14 +10,15 @@ export const runtime = 'nodejs';
 
 export async function GET(req: NextRequest) {
   const config = getAuthConfig();
-  if (!config) return authRedirect('/sign-in?error=unavailable');
+  const base = config?.siteUrl || req.nextUrl.origin;
+  if (!config) return authRedirect('/sign-in?error=unavailable', base);
 
   const clearBindingCookie = createCookieSpec(config, 'oauth', '', 0, 'lax');
   const params = req.nextUrl.searchParams;
   const bindingToken = req.cookies.get(authCookieNames(config).oauth)?.value;
 
   if (params.has('error') || !params.get('code') || !params.get('state') || !bindingToken) {
-    return authRedirect('/sign-in?error=failed', clearBindingCookie);
+    return authRedirect('/sign-in?error=failed', base, clearBindingCookie);
   }
 
   try {
@@ -27,9 +28,9 @@ export async function GET(req: NextRequest) {
       state: params.get('state'),
     });
     const target = new URL(safeReturnTo(result.redirectTo), config.siteUrl);
-    return withAuthCookie(authRedirect(target, result.sessionCookie), result.clearBindingCookie);
+    return withAuthCookie(authRedirect(target, base, result.sessionCookie), result.clearBindingCookie);
   } catch (error) {
     console.error('Google OAuth callback failed', error);
-    return authRedirect('/sign-in?error=failed', clearBindingCookie);
+    return authRedirect('/sign-in?error=failed', base, clearBindingCookie);
   }
 }

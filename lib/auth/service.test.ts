@@ -229,7 +229,7 @@ describe('Google OAuth redirect flow', () => {
 describe('Google One Tap flow', () => {
   it('consumes a single-use nonce and binding cookie to issue a session', async () => {
     const { database, requests } = createAuthTestDatabase();
-    const begin = await beginGoogleOneTap(database, config, deps);
+    const begin = await beginGoogleOneTap(database, config, { ip: '203.0.113.5' }, deps);
     expect(begin.cookie.sameSite).toBe('strict');
     expect(requests.get(await stateHash(config, `one-tap:${begin.nonce}`))?.flow).toBe('one-tap');
 
@@ -256,7 +256,7 @@ describe('Google One Tap flow', () => {
 
   it('rejects a credential whose nonce differs from the server challenge', async () => {
     const { database } = createAuthTestDatabase();
-    const begin = await beginGoogleOneTap(database, config, deps);
+    const begin = await beginGoogleOneTap(database, config, { ip: '203.0.113.5' }, deps);
     const wrongCredential = await signIdToken('sub-onetap', 'not-the-nonce');
     await expect(
       finishGoogleOneTap(
@@ -266,5 +266,17 @@ describe('Google One Tap flow', () => {
         deps,
       ),
     ).rejects.toMatchObject({ code: 'invalid_link' });
+  });
+
+  it('rate limits One Tap challenge starts by IP', async () => {
+    const { database, requests } = createAuthTestDatabase();
+    await Promise.all(
+      Array.from({ length: 30 }, () => beginGoogleOneTap(database, config, { ip: '203.0.113.6' }, deps)),
+    );
+    await expect(beginGoogleOneTap(database, config, { ip: '203.0.113.6' }, deps)).rejects.toMatchObject({
+      code: 'rate_limited',
+      status: 429,
+    });
+    expect(requests.size).toBe(30);
   });
 });

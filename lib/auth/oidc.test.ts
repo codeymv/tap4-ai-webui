@@ -158,6 +158,7 @@ describe('verifyOidcIdToken', () => {
     ['future issued at', { iat: clock + 120 }],
     ['wrong issuer', { iss: 'https://evil.example' }],
     ['wrong audience', { aud: 'another-client' }],
+    ['multiple audiences without azp', { aud: [CLIENT_ID, 'other-client'] }],
     ['missing subject', { sub: '' }],
   ])('rejects %s', async (_label, overrides) => {
     const token = await signJwt({}, await validClaims(overrides));
@@ -180,5 +181,13 @@ describe('verifyOidcIdToken', () => {
     await expect(verifyOidcIdToken({ ...base, idToken: 'not-a-jwt' })).rejects.toMatchObject({ code: 'invalid_link' });
     const azpToken = await signJwt({}, await validClaims({ azp: 'other-client' }));
     await expect(verifyOidcIdToken({ ...base, idToken: azpToken })).rejects.toMatchObject({ code: 'invalid_link' });
+    const malformedSignature = `${(await signJwt({}, await validClaims())).split('.').slice(0, 2).join('.')}.!!!`;
+    await expect(verifyOidcIdToken({ ...base, idToken: malformedSignature })).rejects.toMatchObject({
+      code: 'invalid_link',
+    });
+    const multiAudWithAzp = await signJwt({}, await validClaims({ aud: [CLIENT_ID, 'other-client'], azp: CLIENT_ID }));
+    await expect(verifyOidcIdToken({ ...base, idToken: multiAudWithAzp })).resolves.toMatchObject({
+      sub: 'google-subject-123',
+    });
   });
 });
