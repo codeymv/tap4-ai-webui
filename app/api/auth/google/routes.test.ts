@@ -110,7 +110,7 @@ describe('Google auth route failure handling', () => {
       }),
     );
     expect(verificationFailed.status).toBe(303);
-    expect(verificationFailed.headers.get('location')).toBe('https://getaitools.app/sign-in?error=failed');
+    expect(verificationFailed.headers.get('location')).toContain('https://getaitools.app/sign-in?error=failed');
     expect(verificationFailed.headers.get('set-cookie')).toContain('__Host-getaitools_signin=;');
     expect(verificationFailed.headers.get('set-cookie')).toContain('Max-Age=0');
   });

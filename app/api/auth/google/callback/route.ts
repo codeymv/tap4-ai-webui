@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server';
 import getDatabase from '@/db/d1';
 
 import { authCookieNames, createCookieSpec, getAuthConfig, safeReturnTo } from '@/lib/auth/config';
+import { AuthError } from '@/lib/auth/errors';
 import { authRedirect, withAuthCookie } from '@/lib/auth/response';
 import { finishGoogleOAuth } from '@/lib/auth/service';
 
@@ -31,6 +32,7 @@ export async function GET(req: NextRequest) {
     return withAuthCookie(authRedirect(target, base, result.sessionCookie), result.clearBindingCookie);
   } catch (error) {
     console.error('Google OAuth callback failed', error);
-    return authRedirect('/sign-in?error=failed', base, clearBindingCookie);
+    const reason = error instanceof AuthError ? error.message.replace(/[^a-z ]/gi, '').slice(0, 60) : 'unexpected';
+    return authRedirect(`/sign-in?error=failed&reason=${encodeURIComponent(reason)}`, base, clearBindingCookie);
   }
 }
