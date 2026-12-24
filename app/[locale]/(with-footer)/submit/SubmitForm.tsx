@@ -10,6 +10,7 @@ import { z } from 'zod';
 
 import { FORM_PLACEHOLDER, WEBSITE_EXAMPLE } from '@/lib/constants';
 import { parseSubmitDraft, serializeSubmitDraft, SUBMIT_DRAFT_KEY } from '@/lib/submit-draft';
+import buildSubmissionBody from '@/lib/submit-payload';
 import { cn } from '@/lib/utils';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
@@ -63,6 +64,8 @@ export default function SubmitForm({
   const t = useTranslations('Submit');
 
   const [loading, setLoading] = useState(false);
+  const [locallySignedIn, setLocallySignedIn] = useState(false);
+  const isSignedIn = signedIn || locallySignedIn;
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const form = useForm<FormValues>({
@@ -92,21 +95,24 @@ export default function SubmitForm({
     };
   }, [form]);
 
-  const sendSubmission = useCallback(async () => {
-    const response = await fetch('/api/submit', {
-      body: JSON.stringify(form.getValues()),
-      headers: { 'Content-Type': 'application/json' },
-      method: 'POST',
-    });
-    if (response.status === 401) {
-      window.location.assign('/sign-in?returnTo=/submit');
-      return;
-    }
-    if (!response.ok) throw new Error('submit_failed');
-    removeDraft();
-    toast.success(t('success'));
-    form.reset({ website: '', url: '' });
-  }, [form, t]);
+  const sendSubmission = useCallback(
+    async (values: FormValues) => {
+      const response = await fetch('/api/submit', {
+        body: JSON.stringify(buildSubmissionBody(values)),
+        headers: { 'Content-Type': 'application/json' },
+        method: 'POST',
+      });
+      if (response.status === 401) {
+        window.location.assign('/sign-in?returnTo=/submit');
+        return;
+      }
+      if (!response.ok) throw new Error('submit_failed');
+      removeDraft();
+      toast.success(t('success'));
+      form.reset({ website: '', url: '' });
+    },
+    [form, t],
+  );
 
   const promptOneTap = useCallback(async (): Promise<boolean> => {
     if (!clientId) return false;
@@ -139,12 +145,14 @@ export default function SubmitForm({
       id.initialize({
         auto_select: false,
         callback: ({ credential }) => {
+          if (settled) return;
           if (!credential) {
             finish(false);
             return;
           }
           verifyOneTapCredential({ credential, nonce }).then((ok) => {
             if (ok) {
+              setLocallySignedIn(true);
               notifyAuthChanged();
               disableGoogleAutoSelect();
               finish(true);
@@ -168,11 +176,11 @@ export default function SubmitForm({
     writeDraft(values);
     setLoading(true);
     try {
-      if (!signedIn && !(await promptOneTap())) {
+      if (!isSignedIn && !(await promptOneTap())) {
         window.location.assign('/sign-in?returnTo=/submit');
         return;
       }
-      await sendSubmission();
+      await sendSubmission(values);
     } catch (error) {
       toast.error(t('networkError'));
     } finally {
