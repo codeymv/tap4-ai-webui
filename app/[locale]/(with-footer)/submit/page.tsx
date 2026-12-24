@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
 import { Send } from 'lucide-react';
-import { useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 
+import { getAuthConfig } from '@/lib/auth/config';
+import getCurrentUser from '@/lib/auth/session';
 import { siteUrlFor, socialMetadata } from '@/lib/seo';
 import Faq from '@/components/Faq';
 
 import SubmitForm from './SubmitForm';
+
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
   const t = await getTranslations({
@@ -26,11 +29,17 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   };
 }
 
-export default function Page({ searchParams }: { searchParams?: { website?: string; url?: string; mode?: string } }) {
-  const t = useTranslations('Submit');
+export default async function Page({
+  searchParams,
+}: {
+  searchParams?: { website?: string; url?: string; mode?: string; error?: string };
+}) {
+  const t = await getTranslations('Submit');
   const initialWebsite = typeof searchParams?.website === 'string' ? searchParams.website.slice(0, 120) : '';
   const initialUrl = typeof searchParams?.url === 'string' ? searchParams.url.slice(0, 2048) : '';
   const updateMode = searchParams?.mode === 'update';
+  const config = getAuthConfig();
+  const user = await getCurrentUser();
 
   return (
     <div className='mx-auto w-full max-w-pc'>
@@ -45,7 +54,13 @@ export default function Page({ searchParams }: { searchParams?: { website?: stri
         <h2 className='mt-4 max-w-2xl text-balance text-center text-sm leading-7 text-white/55 lg:text-base'>
           {t('subTitle')}
         </h2>
-        <SubmitForm initialWebsite={initialWebsite} initialUrl={initialUrl} updateMode={updateMode} />
+        <SubmitForm
+          clientId={config?.clientId}
+          initialWebsite={initialWebsite}
+          initialUrl={initialUrl}
+          updateMode={updateMode}
+          user={user ? { displayName: user.display_name, email: user.email } : null}
+        />
       </div>
       <Faq />
     </div>

@@ -11,7 +11,8 @@
     "newtools": "New Tools",
     "startup": "Startup",
     "menu": "menu",
-    "categories": "Categories"
+    "categories": "Categories",
+    "account": "Account"
   },
   "Footer": {
     "title": "Best GetAITools Tools Directory",
@@ -156,6 +157,36 @@
     "success": "success",
     "email": "Email",
     "updateHint": "You are suggesting an update to an existing tool. We will review the details before changing the listing."
+  },
+  "Auth": {
+    "signInTitle": "Sign in with Google",
+    "signInDescription": "Sign in with your Google account to submit AI tools and manage your submissions.",
+    "continueWithGoogle": "Continue with Google",
+    "retryOneTap": "Retry Google sign-in",
+    "signOut": "Sign out",
+    "signedIn": "Signed in",
+    "signedInBody": "You are signed in as {account}. You can submit tools and view your own submissions.",
+    "continue": "Continue",
+    "mySubmissions": "My submissions",
+    "signInRequired": "Sign in with Google to submit a tool.",
+    "errors": {
+      "failed": "Google sign-in failed. Please try again.",
+      "rateLimited": "Too many sign-in attempts. Please try again later.",
+      "unavailable": "Google sign-in is currently unavailable."
+    }
+  },
+  "Account": {
+    "title": "My submissions",
+    "subtitle": "Tools you submitted with your Google account.",
+    "empty": "You have not submitted any tools yet.",
+    "submitTool": "Submit a tool",
+    "tool": "Tool",
+    "url": "URL",
+    "status": "Status",
+    "submittedAt": "Submitted",
+    "statusPending": "Pending",
+    "statusPublished": "Published",
+    "statusRejected": "Rejected"
   },
   "Startup": {
     "title": "Kickstart Your Startup Launch",

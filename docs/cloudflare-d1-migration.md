@@ -14,8 +14,9 @@ records have been verified and traffic has been switched successfully.
 3. Put the returned database ID in `wrangler.jsonc` in place of `REPLACE_WITH_PRODUCTION_D1_DATABASE_ID`.
 4. Apply the schema locally first: `pnpm db:migrate:local`.
 5. Apply it remotely only after review: `pnpm db:migrate:remote`.
-6. Configure Worker variables/secrets from `.env.example`. Secrets such as `CRON_SECRET`, `REVIEW_AUTH_KEY`, and
-   `CRAWLER_WORKER_KEY` must use `wrangler secret put`; never commit their values.
+6. Configure Worker variables/secrets from `.env.example`. Secrets such as `CRON_SECRET`, `CRAWLER_WORKER_KEY`,
+   `GOOGLE_CLIENT_SECRET`, and `AUTH_SECRET` must use `wrangler secret put`; never commit their values.
+   See `docs/google-sign-in.md` for Google sign-in setup.
 
 The Worker cron calls `/api/cron/discover` daily. It requires `NEXT_PUBLIC_SITE_URL` and `CRON_SECRET` in the Worker
 environment.
@@ -56,7 +57,7 @@ Also sample records containing Unicode, apostrophes, multiline Markdown, nullabl
 deployment verify:
 
 - home, search, category pagination, tool detail, sitemap, and submission;
-- crawler discovery, claim, completion/failure, review approval/rejection, and cron authentication;
+- crawler discovery, claim, completion/failure, Google sign-in and tool submission, and cron authentication;
 - Worker logs show no missing `DB` binding or failed scheduled request.
 
 ### 4. Cutover and rollback

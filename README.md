@@ -81,7 +81,7 @@ PostgreSQL transactions; it does not use Supabase Auth, RLS, Data API, or databa
 
 ### Deploy on Vercel **(Don't forget to set the environment variables)**
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2F6677-ai%2Ftap4-ai-webui.git&env=NEXT_PUBLIC_SITE_URL,GOOGLE_TRACKING_ID,GOOGLE_ADSENSE_URL,CONTACT_US_EMAIL,NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY,CRON_SECRET,REVIEW_AUTH_KEY,SUBMIT_AUTH_KEY&project-name=tap4-ai)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2F6677-ai%2Ftap4-ai-webui.git&env=NEXT_PUBLIC_SITE_URL,GOOGLE_TRACKING_ID,GOOGLE_ADSENSE_URL,CONTACT_US_EMAIL,NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY,CRON_SECRET,GOOGLE_CLIENT_ID,GOOGLE_CLIENT_SECRET,AUTH_SECRET&project-name=tap4-ai)
 
 Environment params as below: **Note: All key is in need, and the value including
 NEXT_PUBLIC_SITE_URL,NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY write with the correct value**
@@ -105,9 +105,6 @@ DATABASE_URL="postgresql://user:password@host:5432/database?sslmode=require"
 
 # Vercel Cron authentication
 CRON_SECRET="keyxxxx"
-
-# Candidate review API authentication
-REVIEW_AUTH_KEY="review-keyxxxx"
 
 # Optional discovery settings
 GITHUB_TOKEN=""
@@ -138,10 +135,14 @@ SUBMIT_AUTH_KEY="xxxx"
 **Note: Vercel schedules candidate discovery; the active Multica Autopilot generates and automatically publishes valid
 results.**
 
-New results bypass manual review only after server-side category, origin, length, Markdown layout, and sensitive-output
-validation succeeds. `/admin/crawl` and `REVIEW_AUTH_KEY` remain available for legacy `review` records and operational
-cleanup. The admin session uses a short-lived signed HttpOnly cookie; database credentials and the review key are not
-sent back to the browser.
+Results are published only after server-side category, origin, length, Markdown layout, and sensitive-output validation
+succeeds; the manual review console has been removed.
+
+### Google sign-in
+
+Tool submissions require Google sign-in via `/sign-in` (Google One Tap or OAuth redirect). Configure
+`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `AUTH_SECRET` as Cloudflare Worker secrets and apply
+`migrations/0005_auth.sql`; see `docs/google-sign-in.md`.
 
 - The checked-in Vercel Hobby schedule runs discovery daily at 00:00 UTC. Queue processing is owned by the active
   Multica Autopilot so that candidates consistently receive Agent cleanup.
@@ -228,7 +229,6 @@ NEXT_PUBLIC_SUPABASE_URL="https://xxxyyyzzz.supabase.co" NEXT_PUBLIC_SUPABASE_AN
 # Server-only standard PostgreSQL connection and crawler settings
 DATABASE_URL="postgresql://user:password@host:5432/database?sslmode=require"
 CRON_SECRET="keyxxxx"
-REVIEW_AUTH_KEY="review-keyxxxx"
 GITHUB_TOKEN=""
 DISCOVERY_GITHUB_TOPICS="ai,llm,generative-ai"
 CRAWL_BATCH_SIZE="5"

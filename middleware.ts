@@ -4,7 +4,7 @@ import intlMiddleware from './middlewares/intlMiddleware';
 
 const localePrefix = /^\/(?:en|jp|de|es|fr|pt|ru|cn|tw)(?=\/|$)/;
 const publicPage =
-  /^\/(?:ai\/[^/]+|best\/[^/]+|query\/[^/]+|category(?:\/[^/]+(?:\/page\/\d+)?)?|explore(?:\/page\/\d+)?|submit|startup|editorial-methodology|terms-of-service|privacy-policy)?$/;
+  /^\/(?:ai\/[^/]+|best\/[^/]+|query\/[^/]+|category(?:\/[^/]+(?:\/page\/\d+)?)?|explore(?:\/page\/\d+)?|submit|sign-in|account|startup|editorial-methodology|terms-of-service|privacy-policy)?$/;
 
 export default function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;

@@ -75,7 +75,7 @@
 
 ### 在Vercel上部署 **（别忘了设置环境变量）**
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2F6677-ai%2Ftap4-ai-webui.git&env=NEXT_PUBLIC_SITE_URL,GOOGLE_TRACKING_ID,GOOGLE_ADSENSE_URL,CONTACT_US_EMAIL,NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY,CRON_SECRET,REVIEW_AUTH_KEY,SUBMIT_AUTH_KEY&project-name=tap4-ai)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2F6677-ai%2Ftap4-ai-webui.git&env=NEXT_PUBLIC_SITE_URL,GOOGLE_TRACKING_ID,GOOGLE_ADSENSE_URL,CONTACT_US_EMAIL,NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY,CRON_SECRET,GOOGLE_CLIENT_ID,GOOGLE_CLIENT_SECRET,AUTH_SECRET&project-name=tap4-ai)
 
 环境变量参考如下: **注：环境变量key必须添加，必须正确的key包括
 NEXT_PUBLIC_SITE_URL,NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY，其他可填写随意字符串**
@@ -96,7 +96,6 @@ NEXT_PUBLIC_SUPABASE_URL="https://xxxyyyzzz.supabase.co" NEXT_PUBLIC_SUPABASE_AN
 # Built-in crawler
 DATABASE_URL="postgresql://user:password@host:5432/database?sslmode=require"
 CRON_SECRET="keyxxxx"
-REVIEW_AUTH_KEY="review-keyxxxx"
 GITHUB_TOKEN=""
 DISCOVERY_GITHUB_TOPICS="ai,llm,generative-ai"
 CRAWL_BATCH_SIZE="5"
@@ -124,9 +123,13 @@ SUBMIT_AUTH_KEY="xxxx"
 
 **注：Vercel 定时任务负责发现候选，已启用的 Multica Autopilot 负责生成并自动发布合格结果。**
 
-新结果只有通过服务端分类、来源域名、长度、Markdown 排版和敏感内容校验后才会跳过人工审核直接发布。`/admin/crawl` 和
-`REVIEW_AUTH_KEY` 继续用于处理历史 `review` 记录和运维清理；管理员会话使用短期签名的 HttpOnly Cookie，数据库连接和审核密
-钥不会发送到前端。
+新结果只有通过服务端分类、来源域名、长度、Markdown 排版和敏感内容校验后才会发布；人工审核控制台已移除。
+
+### Google 登录
+
+工具提交需要 Google 登录（`/sign-in`，支持 One Tap 与 OAuth 跳转）。请在 Cloudflare Worker secrets 中配置
+`GOOGLE_CLIENT_ID`、`GOOGLE_CLIENT_SECRET`、`AUTH_SECRET`，并执行 `migrations/0005_auth.sql`；详见
+`docs/google-sign-in.md`。
 
 - 当前 Vercel Hobby 调度只在每天 UTC 00:00 执行发现任务；队列消费由已启用的 Multica Autopilot 负责，确保候选统一经过
   Agent 清洗。
@@ -199,7 +202,6 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY="XXX.YYY.ZZZ"
 # Built-in crawler
 DATABASE_URL="postgresql://user:password@host:5432/database?sslmode=require"
 CRON_SECRET="keyxxxx"
-REVIEW_AUTH_KEY="review-keyxxxx"
 GITHUB_TOKEN=""
 DISCOVERY_GITHUB_TOPICS="ai,llm,generative-ai"
 CRAWL_BATCH_SIZE="5"

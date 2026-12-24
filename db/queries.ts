@@ -256,7 +256,7 @@ export async function listSitemapTools(offset: number, limit: number) {
   return results;
 }
 
-export async function createSubmission(input: { email: string; name: string; url: string }) {
+export async function createSubmission(input: { email: string; name: string; url: string }, userId?: number) {
   const database = getDatabase();
   const existing = await database
     .prepare('SELECT 1 AS found FROM web_navigation WHERE url = ? LIMIT 1')
@@ -264,8 +264,8 @@ export async function createSubmission(input: { email: string; name: string; url
     .first<{ found: number }>();
   if (existing) return false;
   await database
-    .prepare('INSERT INTO submit (email, name, url) VALUES (?, ?, ?)')
-    .bind(input.email, input.name, input.url)
+    .prepare('INSERT INTO submit (email, name, url, user_id) VALUES (?, ?, ?, ?)')
+    .bind(input.email, input.name, input.url, userId ?? null)
     .run();
   return true;
 }

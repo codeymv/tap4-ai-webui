@@ -95,10 +95,19 @@ messages/             # Internationalization JSON files (9 languages)
 ### Database Integration
 
 - **Cloudflare D1**: SQLite-compatible serverless database bound as `DB`
-- **Tables**: `web_navigation` (AI tools), `navigation_category` (categories), `submit` (user submissions),
-  `crawler_candidate`
-- **Migrations**: Located in `/migrations/`
-- **Queries**: Configured in `/db/d1.ts` and `/db/queries.ts`
+- **Tables**: `web_navigation` (AI tools), `navigation_category` (categories), `submit` (user submissions, linked via
+  `user_id`), `crawler_candidate`, and `auth_users` / `auth_oauth_requests` / `auth_sessions` / `auth_login_rate`
+- **Migrations**: Located in `/migrations/` (`0005_auth.sql` adds Google sign-in)
+- **Queries**: Configured in `/db/d1.ts`, `/db/queries.ts`, and `/lib/auth/db.ts`
+
+### Google Sign-In
+
+- `/sign-in` offers both Google One Tap and the standard OAuth redirect; `/account` lists only the signed-in user's submissions.
+- `/api/auth/google/start`, `/api/auth/google/callback`, `/api/auth/google/one-tap/{start,finish}`, and `/api/auth/signout`
+  implement PKCE S256, one-time state/nonce challenges bound to HttpOnly cookies, Origin checks, IP rate limiting, and
+  Web Crypto RS256 ID token verification (`lib/auth/oidc.ts`).
+- Accounts are keyed by an HMAC of the Google `sub`; email addresses never merge accounts. Sign-in grants no admin rights.
+- See `docs/google-sign-in.md` for Cloudflare secret setup.
 
 ## Environment Variables
 
@@ -108,11 +117,15 @@ Required environment variables (see `.env.example`):
 # Site configuration
 NEXT_PUBLIC_SITE_URL="https://your-domain.com"
 
+# Google sign-in (Worker secrets; see docs/google-sign-in.md)
+GOOGLE_CLIENT_ID="your-google-oauth-client-id"
+GOOGLE_CLIENT_SECRET="replace-with-google-client-secret"
+AUTH_SECRET="replace-with-a-random-secret-of-at-least-32-chars"
+
 # Cloudflare D1 is provided by the DB binding in wrangler.jsonc
 
 # Built-in crawler and discovery
 CRON_SECRET="cron-auth-key"
-REVIEW_AUTH_KEY="review-auth-key"
 GITHUB_TOKEN="optional-github-token"
 DISCOVERY_GITHUB_TOPICS="ai,llm,generative-ai"
 CRAWL_BATCH_SIZE="5"
@@ -167,7 +180,7 @@ CONTACT_US_EMAIL="contact@email.com"
 
 - `/api/cron/discover` discovers candidates; `/api/cron/process` consumes bounded waves within a time budget
 - Sources are user submissions, Show HN, and GitHub topics
-- `/api/crawl/review/[id]` approves or rejects reviewed candidates
+- The external crawler worker claims and publishes candidates through `/api/crawl/worker/*`; manual review is disabled
 
 ## Deployment
 
@@ -188,8 +201,9 @@ CONTACT_US_EMAIL="contact@email.com"
 1. **Node Version**: Must use Node >=20.0.0 (check `.nvmrc`)
 2. **Package Manager**: Use pnpm exclusively (yarn/npm disabled in `package.json`)
 3. **Database**: Cloudflare D1 binding `DB` is required
-4. **Crawler**: Apply D1 migrations and configure Cron/review keys before enabling Cron
-5. **Internationalization**: All routes are locale-prefixed, middleware handles redirects
+4. **Crawler**: Apply D1 migrations and configure Cron/worker keys before enabling Cron
+5. **Google sign-in**: Apply `0005_auth.sql` and configure `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `AUTH_SECRET` as Worker secrets
+6. **Internationalization**: English copy only; middleware strips retired locale prefixes
 6. **SEO**: Dynamic sitemaps, robots.txt, and meta tags are implemented
 
 ## File References

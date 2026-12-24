@@ -1,10 +1,11 @@
 """Exercise cache invalidation against a local `wrangler dev` preview.
 
-Run against an isolated, migrated --persist-to directory with REVIEW_AUTH_KEY set:
-  python3 scripts/tests/catalog-cache-preview.py <persist-dir> <port> <review-key>
+Run against an isolated, migrated --persist-to directory with CRAWLER_WORKER_KEY set:
+  python3 scripts/tests/catalog-cache-preview.py <persist-dir> <port> <worker-key>
 This script writes fixture rows to the local SQLite database only.
 """
 import glob
+import hashlib
 import json
 import re
 import sqlite3
@@ -23,6 +24,13 @@ unique = uuid.uuid4().hex
 category = 'cache-test-' + unique
 candidate_title = 'Preview Candidate ' + unique
 sentinel_title = 'Preview Sentinel ' + unique
+lease_token = 'preview-lease-' + unique + '-' + unique
+description = 'A preview description used to validate cache invalidation for this synthetic directory listing.'
+detail = '\n\n'.join([
+    '### Overview\n' + 'A synthetic preview entry with enough descriptive text to satisfy publication validation. ' * 3,
+    '### Features\n' + 'Structured sample sections for catalog cache invalidation checks. ' * 4,
+    '### Notes\n' + 'This fixture is inserted only into the local preview database for verification. ' * 4,
+])
 
 def request(path, data=None):
     headers = {'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'} if data else {}
@@ -36,13 +44,15 @@ def tool_count(html):
         raise AssertionError('Could not find homepage tool count')
     return int(match.group(1).replace(',', ''))
 
+url = 'https://' + unique + '.example'
 with sqlite3.connect(files[0], timeout=30) as db:
     db.execute('INSERT INTO navigation_category(name,title) VALUES(?,?)', (category, 'Preview test'))
-    url = 'https://' + unique + '.example'
     candidate_id = db.execute(
-        "INSERT INTO crawler_candidate(url,canonical_url,domain,source,status,title,description,detail,category_name) "
-        "VALUES(?,?,?,'preview-test','review',?,'Preview description','Preview details',?)",
-        (url, url, unique + '.example', candidate_title, category),
+        "INSERT INTO crawler_candidate(url,canonical_url,domain,source,status,locked_at,worker_lease_hash,"
+        "worker_lease_expires_at,title) "
+        "VALUES(?,?,?,'preview-test','processing',strftime('%Y-%m-%dT%H:%M:%fZ','now'),?,"
+        "strftime('%Y-%m-%dT%H:%M:%fZ','now','+20 minutes'),?)",
+        (url, url, unique + '.example', hashlib.sha256(lease_token.encode()).hexdigest(), candidate_title),
     ).lastrowid
 
 before = request('/?sort=latest')
@@ -58,7 +68,16 @@ stale = request('/?sort=latest')
 assert sentinel_title not in stale and tool_count(stale) == count_before, 'Cache was not warm'
 # Next's cache timestamps may have second-level precision.
 time.sleep(1.1)
-result = json.loads(request(f'/api/crawl/review/{candidate_id}', {'action': 'approve'}))
+result = json.loads(request('/api/crawl/worker/result', {
+    'candidateId': candidate_id,
+    'leaseToken': lease_token,
+    'canonicalUrl': url,
+    'categoryName': category,
+    'description': description,
+    'detail': detail,
+    'imageUrl': None,
+    'title': candidate_title,
+}))
 assert result['status'] == 'published', result
 after = request('/?sort=latest')
 llms_after = request('/llms.txt')

@@ -22,7 +22,7 @@ describe('English routing', () => {
     expect(visit(`/${prefix}/`, 'HEAD').headers.get('location')).toBe('https://getaitools.app/');
   });
 
-  it.each(['/', '/explore/page/2?view=list', '/ai/a.b', '/admin/crawl', '/english'])(
+  it.each(['/', '/explore/page/2?view=list', '/ai/a.b', '/sign-in', '/account', '/english'])(
     'only rewrites %s internally',
     (path) => {
       const response = visit(path);
@@ -33,25 +33,29 @@ describe('English routing', () => {
     },
   );
 
-  it.each(['/cn/api/submit', '/fr/admin/crawl', '/cn//other.test', '/jp/de/submit', '/cn/unknown'])(
+  it.each(['/cn/api/submit', '/fr/admin', '/cn//other.test', '/jp/de/submit', '/cn/unknown'])(
     'does not redirect %s',
     (path) => {
       expect(visit(path).status).toBe(404);
     },
   );
 
+  it.each(['/en/sign-in', '/tw/account'])('retires %s in one hop', (path) => {
+    const response = visit(path);
+    expect(response.status).toBe(308);
+    expect(response.headers.get('location')).toBe(`https://getaitools.app${path.replace(/^\/(?:en|tw)/, '')}`);
+  });
+
   it('does not redirect writes', () => {
     expect(visit('/es/submit', 'POST').headers.has('location')).toBe(false);
-    expect(visit('/admin/crawl', 'POST').headers.get('x-middleware-rewrite')).toBe(
-      'https://getaitools.app/en/admin/crawl',
-    );
+    expect(visit('/sign-in', 'POST').headers.get('x-middleware-rewrite')).toBe('https://getaitools.app/en/sign-in');
   });
 });
 
 it('matches dotted public paths after Next compiles the matcher and skips non-page requests', () => {
   const matchers = getMiddlewareMatchers(config.matcher, {});
   const matches = (path: string) => matchers.some(({ regexp }) => new RegExp(regexp).test(path));
-  ['/ai/example.com', '/jp/ai/example.com', '/cn/query/tool.io', '/fr/', '/admin/crawl'].forEach((path) => {
+  ['/ai/example.com', '/jp/ai/example.com', '/cn/query/tool.io', '/fr/', '/sign-in', '/account'].forEach((path) => {
     expect(matches(path)).toBe(true);
   });
   ['/api/submit', '/_next/static/app.js', '/sitemap.xml', '/robots.txt', '/images/logo.svg'].forEach((path) => {
