@@ -23,6 +23,7 @@ import {
   type GoogleIdentity,
   type OneTapNotification,
 } from '@/components/auth/one-tap-client';
+import useAuthStatus from '@/components/auth/useAuthStatus';
 import Spinning from '@/components/Spinning';
 
 const FormSchema = z.object({
@@ -65,7 +66,8 @@ export default function SubmitForm({
 
   const [loading, setLoading] = useState(false);
   const [locallySignedIn, setLocallySignedIn] = useState(false);
-  const isSignedIn = signedIn || locallySignedIn;
+  const { signedIn: clientSignedIn } = useAuthStatus();
+  const isSignedIn = signedIn || locallySignedIn || clientSignedIn;
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const form = useForm<FormValues>({
