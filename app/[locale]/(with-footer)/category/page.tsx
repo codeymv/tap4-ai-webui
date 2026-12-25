@@ -19,6 +19,7 @@ import {
 import CategoryIcon from '@/components/CategoryIcon';
 import ExploreBreadcrumb from '@/components/explore/ExploreBreadcrumb';
 import Faq from '@/components/Faq';
+import IntentLinks from '@/components/seo/IntentLinks';
 import { Link } from '@/app/navigation';
 
 export const revalidate = RevalidateOneHour * 6;
@@ -40,6 +41,7 @@ export default async function CategoriesPage({ params }: { params: { locale: str
   const t = await getTranslations({ locale: params.locale, namespace: 'Catalog' });
   const categoryT = await getTranslations({ locale: params.locale, namespace: 'Category' });
   const faqT = await getTranslations({ locale: params.locale, namespace: 'Faq' });
+  const homeT = await getTranslations({ locale: params.locale, namespace: 'Home' });
   const { categories, totalTools } = await getCatalogSummary();
   const list = categories || [];
   const categoriesLabel = t('categories');
@@ -118,6 +120,12 @@ export default async function CategoriesPage({ params }: { params: { locale: str
           })}
         </ul>
       </div>
+      <section className='border-t border-white/[0.06] py-10' aria-labelledby='category-best-guides'>
+        <h2 id='category-best-guides' className='text-center text-xl font-bold tracking-tight text-white lg:text-2xl'>
+          {homeT('bestGuides')}
+        </h2>
+        <IntentLinks locale={params.locale} className='mx-auto mt-6 max-w-5xl' />
+      </section>
       <Faq />
     </div>
   );

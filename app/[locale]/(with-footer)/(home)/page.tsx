@@ -23,6 +23,7 @@ import CategoryIcon from '@/components/CategoryIcon';
 import Faq from '@/components/Faq';
 import SearchForm from '@/components/home/SearchForm';
 import CoverImage from '@/components/image/CoverImage';
+import IntentLinks from '@/components/seo/IntentLinks';
 import ToolToolbar from '@/components/webNav/ToolToolbar';
 import WebNavCardList from '@/components/webNav/WebNavCardList';
 import { Link } from '@/app/navigation';
@@ -173,6 +174,16 @@ export default async function Page({
             </div>
           </section>
         )}
+
+        <section className='pt-12 lg:pt-16' aria-labelledby='best-guides'>
+          <div className='text-center'>
+            <h2 id='best-guides' className='text-2xl font-bold tracking-tight text-white lg:text-3xl'>
+              {t('bestGuides')}
+            </h2>
+            <p className='mt-2 text-sm text-white/60'>{t('browseCategoriesSub')}</p>
+          </div>
+          <IntentLinks locale={locale} className='mx-auto mt-6 max-w-5xl' />
+        </section>
 
         <div className='grid grid-cols-1 gap-8 pb-4 pt-14 lg:grid-cols-[minmax(0,1fr)_320px] lg:pt-20'>
           <section className='min-w-0' aria-labelledby='ai-tools-list'>

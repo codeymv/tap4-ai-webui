@@ -1,28 +1,11 @@
 import { type MetadataRoute } from 'next';
 import { getCatalogSummary, listSitemapTools } from '@/db/queries';
 
-import { InfoPageSize } from '@/lib/constants';
-import { intentPages } from '@/lib/intent-pages';
-import { siteUrlFor } from '@/lib/seo';
-import toolPath from '@/lib/tool-path';
+import { buildSitemapRoutes, type SitemapTool } from '@/lib/sitemap-routes';
 
 export const dynamic = 'force-dynamic';
 
-const EXPLORE_PAGE_SIZE = 12;
 const DATABASE_PAGE_SIZE = 1000;
-
-type Route = Omit<MetadataRoute.Sitemap[number], 'url'> & { path: string };
-type SitemapTool = { name: string; collection_time: string };
-
-function toDate(value?: string | null): Date | undefined {
-  if (!value) return undefined;
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? undefined : date;
-}
-
-function withDate<T extends Route>(route: T, date?: Date): T {
-  return date ? { ...route, lastModified: date } : route;
-}
 
 async function fetchAllTools(offset = 0): Promise<SitemapTool[]> {
   const data = await listSitemapTools(offset, DATABASE_PAGE_SIZE);
@@ -32,78 +15,6 @@ async function fetchAllTools(offset = 0): Promise<SitemapTool[]> {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [
-    {
-      categories: allCategories,
-      latest: { overall, byCategory },
-      totalTools: toolCount,
-    },
-    tools,
-  ] = await Promise.all([getCatalogSummary(), fetchAllTools()]);
-  const categories = (allCategories || []).filter((category) => category.tool_count > 0);
-  const latestOverall = toDate(overall);
-
-  const routes: Route[] = [
-    withDate({ path: '', changeFrequency: 'daily' as const, priority: 1 }, latestOverall),
-    withDate({ path: '/category', changeFrequency: 'daily' as const, priority: 0.85 }, latestOverall),
-    withDate({ path: '/explore', changeFrequency: 'daily' as const, priority: 0.9 }, latestOverall),
-    { path: '/submit', changeFrequency: 'monthly', priority: 0.7 },
-    { path: '/startup', changeFrequency: 'weekly', priority: 0.7 },
-    { path: '/editorial-methodology', changeFrequency: 'monthly', priority: 0.5 },
-    ...intentPages.map(({ slug, category }) =>
-      withDate(
-        {
-          path: `/best/${slug}`,
-          changeFrequency: 'weekly' as const,
-          priority: 0.8,
-        },
-        toDate(byCategory[category]) || latestOverall,
-      ),
-    ),
-  ];
-
-  const explorePages = Math.ceil((toolCount || 0) / EXPLORE_PAGE_SIZE);
-  for (let page = 2; page <= explorePages; page += 1) {
-    routes.push(
-      withDate({ path: `/explore/page/${page}`, changeFrequency: 'daily' as const, priority: 0.7 }, latestOverall),
-    );
-  }
-
-  categories.forEach((category) => {
-    const latest = toDate(byCategory[category.name]) || latestOverall;
-    routes.push(
-      withDate({ path: `/category/${category.name}`, changeFrequency: 'daily' as const, priority: 0.8 }, latest),
-    );
-    const pageCount = Math.ceil(category.tool_count / InfoPageSize);
-    for (let page = 2; page <= pageCount; page += 1) {
-      routes.push(
-        withDate(
-          {
-            path: `/category/${category.name}/page/${page}`,
-            changeFrequency: 'daily' as const,
-            priority: 0.6,
-          },
-          latest,
-        ),
-      );
-    }
-  });
-
-  tools.forEach((tool) =>
-    routes.push(
-      withDate(
-        {
-          path: toolPath(tool.name),
-          changeFrequency: 'weekly' as const,
-          priority: 0.8,
-        },
-        toDate(tool.collection_time),
-      ),
-    ),
-  );
-
-  return routes.map(({ path, ...metadata }) => ({
-    url: siteUrlFor(path),
-    ...metadata,
-  }));
+  const [summary, tools] = await Promise.all([getCatalogSummary(), fetchAllTools()]);
+  return buildSitemapRoutes(summary, tools);
 }

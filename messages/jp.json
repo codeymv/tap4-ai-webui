@@ -25,7 +25,8 @@
     "explore": "探索",
     "editorial": "編集方針",
     "legal": "法的情報",
-    "rights": "無断転載を禁じます。"
+    "rights": "無断転載を禁じます。",
+    "bestGuides": "用途別のおすすめAIツール"
   },
   "Faq": {
     "1": {
@@ -136,7 +137,8 @@
     "visit": "訪問",
     "searchPlaceholder": "AI ツール、カテゴリ、用途で検索...",
     "statFrequency": "更新頻度",
-    "statDaily": "毎日"
+    "statDaily": "毎日",
+    "bestGuides": "用途別のおすすめAIツール"
   },
   "Category": {
     "home": "ホーム",

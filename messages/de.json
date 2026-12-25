@@ -25,7 +25,8 @@
     "explore": "Entdecken",
     "editorial": "Redaktionelle Methodik",
     "legal": "Rechtliches",
-    "rights": "Alle Rechte vorbehalten."
+    "rights": "Alle Rechte vorbehalten.",
+    "bestGuides": "KI-Tools nach Anwendungsfall"
   },
   "Faq": {
     "1": {
@@ -136,7 +137,8 @@
     "visit": "Besuchen",
     "searchPlaceholder": "AI-Tools, Kategorien oder Anwendungsfälle suchen...",
     "statFrequency": "Aktualisierung",
-    "statDaily": "Täglich"
+    "statDaily": "Täglich",
+    "bestGuides": "KI-Tools nach Anwendungsfall"
   },
   "Category": {
     "home": "Startseite",

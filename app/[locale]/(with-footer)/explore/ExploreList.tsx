@@ -3,6 +3,7 @@ import { getCatalogSummary, listTools } from '@/db/queries';
 import { parseSort, parseView, sortToOrder } from '@/lib/catalog';
 import SearchForm from '@/components/home/SearchForm';
 import BasePagination from '@/components/page/BasePagination';
+import IntentLinks from '@/components/seo/IntentLinks';
 import ToolToolbar from '@/components/webNav/ToolToolbar';
 import WebNavCardList from '@/components/webNav/WebNavCardList';
 
@@ -40,7 +41,7 @@ export default async function ExploreList({
       <div className='flex w-full items-center justify-center'>
         <SearchForm size='lg' className='max-w-2xl' />
       </div>
-      <div className='mb-8 mt-6 w-full'>
+      <div className='mb-6 mt-6 w-full'>
         <TagList
           data={categoryList!.map((item) => ({
             id: String(item.id),
@@ -48,6 +49,9 @@ export default async function ExploreList({
             href: `/category/${item.name}`,
           }))}
         />
+      </div>
+      <div className='mb-8 w-full'>
+        <IntentLinks />
       </div>
       <div className='w-full'>
         <ToolToolbar sort={sort} view={view} currentPath={currentPath} firstPagePath='/explore' className='mb-6' />

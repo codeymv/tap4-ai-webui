@@ -27,7 +27,8 @@
     "explore": "Explore",
     "editorial": "Editorial Methodology",
     "legal": "Legal",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "bestGuides": "Best AI Tools by Use Case"
   },
   "Faq": {
     "1": {
@@ -138,7 +139,8 @@
     "visit": "Visit",
     "searchPlaceholder": "Search AI tools, categories, or use cases...",
     "statFrequency": "Update frequency",
-    "statDaily": "Daily"
+    "statDaily": "Daily",
+    "bestGuides": "Best AI Tools by Use Case"
   },
   "Category": {
     "home": "home",

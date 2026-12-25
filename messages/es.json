@@ -25,7 +25,8 @@
     "explore": "Explorar",
     "editorial": "Metodología editorial",
     "legal": "Legal",
-    "rights": "Todos los derechos reservados."
+    "rights": "Todos los derechos reservados.",
+    "bestGuides": "Herramientas de IA por caso de uso"
   },
   "Faq": {
     "1": {
@@ -136,7 +137,8 @@
     "visit": "Visitar",
     "searchPlaceholder": "Busca herramientas de IA, categorías o casos de uso...",
     "statFrequency": "Frecuencia de actualización",
-    "statDaily": "Diario"
+    "statDaily": "Diario",
+    "bestGuides": "Herramientas de IA por caso de uso"
   },
   "Category": {
     "home": "Inicio",

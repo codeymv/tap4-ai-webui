@@ -25,7 +25,8 @@
     "explore": "探索",
     "editorial": "編輯方法",
     "legal": "法律條款",
-    "rights": "保留所有權利。"
+    "rights": "保留所有權利。",
+    "bestGuides": "按情境精選 AI 工具"
   },
   "Faq": {
     "1": {
@@ -136,7 +137,8 @@
     "visit": "訪問",
     "searchPlaceholder": "搜尋 AI 工具、分類或使用情境...",
     "statFrequency": "更新頻率",
-    "statDaily": "每日"
+    "statDaily": "每日",
+    "bestGuides": "按情境精選 AI 工具"
   },
   "Category": {
     "home": "首頁",

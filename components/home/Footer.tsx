@@ -1,8 +1,9 @@
 import { HTMLAttributeAnchorTarget } from 'react';
 import { ArrowUpRight, Mail } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 import { CONTACT_US_EMAIL } from '@/lib/env';
+import { getIntentLocale, intentPages } from '@/lib/intent-pages';
 import { Link } from '@/app/navigation';
 
 import BaseImage from '../image/BaseImage';
@@ -34,6 +35,7 @@ function InfoLink({
 export default function Footer() {
   const t = useTranslations('Footer');
   const navT = useTranslations('Navigation');
+  const intentLocale = getIntentLocale(useLocale());
   const year = new Date().getFullYear();
 
   const SupportLinks = [
@@ -88,11 +90,14 @@ export default function Footer() {
   ];
 
   const ExploreLinks = [
+    { title: navT('categories'), href: '/category' },
     { title: navT('discover'), href: '/explore' },
     { title: navT('submit'), href: '/submit' },
     { title: navT('startup'), href: '/startup' },
     { title: t('editorial'), href: '/editorial-methodology' },
   ];
+
+  const popularGuides = intentPages.slice(0, 6);
 
   const INFO_LIST = [
     {
@@ -137,6 +142,12 @@ export default function Footer() {
             <div className='flex flex-col gap-2.5'>
               {ExploreLinks.map((item) => (
                 <InfoLink key={item.href} href={item.href} title={item.title} />
+              ))}
+            </div>
+            <p className='mt-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/60'>{t('bestGuides')}</p>
+            <div className='flex flex-col gap-2.5'>
+              {popularGuides.map((intent) => (
+                <InfoLink key={intent.slug} href={`/best/${intent.slug}`} title={intent.labels[intentLocale]} />
               ))}
             </div>
           </div>
