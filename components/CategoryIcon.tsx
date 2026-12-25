@@ -80,7 +80,7 @@ export default function CategoryIcon({
   return (
     <span
       className={cn(
-        'flex size-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-brand/25 via-brand/10 to-transparent text-brand-light',
+        'flex size-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-white/70',
         className,
       )}
     >

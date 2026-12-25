@@ -15,12 +15,12 @@ export default function IntentLinks({
   const links = limit ? intentPages.slice(0, limit) : intentPages;
 
   return (
-    <nav aria-label='Best AI tools guides' className={cn('flex flex-wrap justify-center gap-2', className)}>
+    <nav aria-label='Popular searches' className={cn('flex flex-wrap gap-x-5 gap-y-2', className)}>
       {links.map((intent) => (
         <Link
-          key={intent.slug}
+          className='text-sm text-white/60 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50'
           href={`/best/${intent.slug}`}
-          className='rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-white/70 transition-colors hover:border-brand/40 hover:bg-brand/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 sm:text-sm'
+          key={intent.slug}
         >
           {intent.labels[intentLocale]}
         </Link>

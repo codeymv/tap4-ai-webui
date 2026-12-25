@@ -5,10 +5,9 @@ import { siteUrlFor, socialMetadata } from '@/lib/seo';
 
 const copy = {
   en: [
-    'How the GetAITools catalog works',
-    'Catalog entries are based on provider websites and publicly available page content. We summarize that material to help people discover tools.',
-    'A catalog date records when an entry was added or refreshed; it is not a promise that every claim was independently verified on that date.',
-    'Providers can change features, pricing, privacy terms, and availability. Always confirm decision-critical information on the provider website. Sponsored or affiliate destinations are marked with appropriate link attributes.',
+    'Editorial',
+    'Entries summarize provider websites to help you discover tools.',
+    'Confirm features and pricing with the provider.',
   ],
   jp: [
     'GetAIToolsカタログの仕組み',
@@ -74,8 +73,8 @@ export default function Page({ params }: { params: { locale: string } }) {
   const text = copy[getIntentLocale(params.locale)];
   return (
     <main className='mx-auto w-full max-w-3xl px-4 py-12 lg:px-6 lg:py-20'>
-      <h1 className='text-gradient text-balance text-3xl font-bold tracking-tight lg:text-5xl'>{text[0]}</h1>
-      <div className='card-surface mt-8 space-y-5 rounded-2xl p-6 text-base leading-8 text-white/65 lg:p-8'>
+      <h1 className='text-2xl font-bold text-white'>{text[0]}</h1>
+      <div className='mt-4 space-y-3 text-sm leading-6 text-white/65'>
         {text.slice(1).map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}

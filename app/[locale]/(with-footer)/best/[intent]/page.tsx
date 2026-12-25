@@ -76,31 +76,15 @@ export default async function IntentPage({ params }: { params: { locale: string;
   return (
     <main className='mx-auto w-full max-w-pc px-4 py-10 lg:px-6 lg:py-16'>
       <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
-      <header className='mx-auto flex max-w-3xl flex-col items-center gap-4 text-center'>
-        <h1 className='text-gradient text-balance text-3xl font-bold tracking-tight lg:text-5xl'>{title}</h1>
-        <p className='text-sm leading-7 text-white/60 lg:text-base'>{copy.intro}</p>
-        <p className='text-sm leading-7 text-white/60'>{copy.catalogNote}</p>
-      </header>
+      <h1 className='text-3xl font-bold tracking-tight text-white'>{title}</h1>
 
       {tools?.length ? (
-        <section className='mt-12' aria-label={name}>
+        <section className='mt-8' aria-label={name}>
           <WebNavCardList dataList={tools} categoryTitles={categoryTitles} />
         </section>
       ) : (
-        <p className='mt-10 text-center text-white/60'>{copy.empty}</p>
+        <p className='mt-10 text-center text-sm text-white/60'>{copy.empty}</p>
       )}
-
-      <section className='glass-panel mx-auto mt-14 max-w-3xl rounded-2xl p-6 lg:p-8'>
-        <h2 className='text-2xl font-semibold text-white'>{copy.faqTitle}</h2>
-        <div className='mt-6 space-y-6'>
-          {copy.faq.map(([question, answer]) => (
-            <div key={question}>
-              <h3 className='font-semibold text-white'>{question}</h3>
-              <p className='mt-1.5 text-sm leading-6 text-white/55'>{answer}</p>
-            </div>
-          ))}
-        </div>
-      </section>
     </main>
   );
 }

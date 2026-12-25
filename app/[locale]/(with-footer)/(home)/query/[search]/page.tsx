@@ -64,7 +64,7 @@ export default async function Page({ params }: { params: { search?: string } }) 
             <WebNavCardList dataList={dataList!} categoryTitles={categoryTitles} />
           </>
         ) : (
-          <div className='card-surface rounded-2xl py-16'>
+          <div className='rounded-xl border border-white/[0.08] bg-white/[0.02] py-16'>
             <Empty title={t('empty')} />
           </div>
         )}

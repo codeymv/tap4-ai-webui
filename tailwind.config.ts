@@ -61,10 +61,6 @@ const config = {
       maxWidth: {
         pc: '1240px',
       },
-      boxShadow: {
-        card: '0 18px 40px -24px rgba(0, 0, 0, 0.85)',
-        glow: '0 24px 70px -28px rgba(124, 92, 255, 0.55)',
-      },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',

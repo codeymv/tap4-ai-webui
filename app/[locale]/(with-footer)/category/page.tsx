@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getCatalogSummary } from '@/db/queries';
-import { ArrowRight, LayoutGrid } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
 import { getCategoryLabel } from '@/lib/category-labels';
@@ -42,7 +42,7 @@ export default async function CategoriesPage({ params }: { params: { locale: str
   const categoryT = await getTranslations({ locale: params.locale, namespace: 'Category' });
   const faqT = await getTranslations({ locale: params.locale, namespace: 'Faq' });
   const homeT = await getTranslations({ locale: params.locale, namespace: 'Home' });
-  const { categories, totalTools } = await getCatalogSummary();
+  const { categories } = await getCatalogSummary();
   const list = categories || [];
   const categoriesLabel = t('categories');
   const jsonLd = jsonLdGraph([
@@ -83,12 +83,7 @@ export default async function CategoriesPage({ params }: { params: { locale: str
           ]}
         />
         <header className='mt-6 flex flex-col gap-4'>
-          <span className='inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-xs font-medium text-white/70'>
-            <LayoutGrid className='size-3.5 text-brand-light' aria-hidden='true' />
-            {t('categoryTools', { count: totalTools })}
-          </span>
-          <h1 className='text-gradient text-3xl font-bold tracking-tight lg:text-5xl'>{t('browseCategories')}</h1>
-          <p className='max-w-2xl text-sm leading-7 text-white/60 lg:text-base'>{t('browseCategoriesSub')}</p>
+          <h1 className='text-3xl font-bold tracking-tight text-white'>{t('browseCategories')}</h1>
         </header>
 
         <ul className='mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4'>
@@ -99,21 +94,18 @@ export default async function CategoriesPage({ params }: { params: { locale: str
                 <Link
                   href={`/category/${category.name}`}
                   title={label}
-                  className='card-surface group flex h-full items-center gap-3.5 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 motion-reduce:hover:translate-y-0'
+                  className='group flex h-full items-center gap-3.5 rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 transition-colors hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50'
                 >
                   <CategoryIcon label={`${category.name} ${label}`} className='size-11 shrink-0' />
                   <span className='min-w-0 flex-1'>
-                    <span className='block truncate text-sm font-semibold text-white transition-colors group-hover:text-brand-light lg:text-base'>
+                    <span className='block truncate text-sm font-semibold text-white transition-colors group-hover:text-white lg:text-base'>
                       {label}
                     </span>
                     <span className='mt-1 block text-xs text-white/60'>
                       {t('categoryTools', { count: category.tool_count })}
                     </span>
                   </span>
-                  <ArrowRight
-                    className='size-4 shrink-0 text-white/25 transition-all group-hover:translate-x-0.5 group-hover:text-brand-light motion-reduce:transform-none'
-                    aria-hidden='true'
-                  />
+                  <ArrowRight className='size-4 shrink-0 text-white/35' aria-hidden='true' />
                 </Link>
               </li>
             );

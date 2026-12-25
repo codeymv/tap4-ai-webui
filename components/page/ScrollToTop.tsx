@@ -35,7 +35,7 @@ export default function ScrollToTop() {
         <button
           type='button'
           onClick={scrollToTop}
-          className='fixed bottom-8 right-8 hidden items-center justify-center rounded-full border border-white/10 bg-white/10 p-3 text-white/70 shadow-card backdrop-blur-xl transition-colors hover:border-brand/50 hover:bg-brand/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 lg:flex'
+          className='fixed bottom-6 right-6 hidden size-10 items-center justify-center rounded-lg border border-white/[0.08] bg-[#11121C] text-white/70 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 lg:flex'
         >
           <ArrowUp className='size-4' />
           <span className='sr-only'>{t('backToTop')}</span>

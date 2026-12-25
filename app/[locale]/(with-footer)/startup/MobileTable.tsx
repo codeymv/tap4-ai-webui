@@ -19,11 +19,11 @@ export default function MobileTable() {
         {STARTUP_LIST.map((item) => (
           <div
             key={`${item.Website}-${item.DA}`}
-            className='card-surface flex items-center justify-between gap-4 rounded-2xl p-4'
+            className='flex items-center justify-between gap-4 rounded-xl border border-white/[0.08] bg-white/[0.02] p-4'
           >
             <div className='flex min-w-0 flex-1 flex-col gap-2'>
               <div className='flex items-center gap-2'>
-                <span className='inline-flex h-7 min-w-7 items-center justify-center rounded-lg border border-brand/25 bg-brand/10 px-1.5 text-xs font-semibold text-brand-light'>
+                <span className='inline-flex h-7 min-w-7 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.02] px-1.5 text-xs font-semibold text-white/80'>
                   <span className='sr-only'>{t('da')} </span>
                   {item.DA}
                 </span>
@@ -42,7 +42,7 @@ export default function MobileTable() {
               href={item.URL}
               target='_blank'
               rel='noreferrer'
-              className='flex-center size-11 shrink-0 rounded-xl border border-white/10 bg-white/[0.04] text-white/60 transition-all hover:border-brand/50 hover:bg-brand/15 hover:text-white'
+              className='flex-center size-11 shrink-0 rounded-xl border border-white/[0.08] bg-white/[0.02] text-white/60 transition-colors hover:text-white'
             >
               <ArrowUpRight className='size-4' />
               <span className='sr-only'>{item.Website}</span>

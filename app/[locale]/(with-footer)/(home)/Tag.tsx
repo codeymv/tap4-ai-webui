@@ -1,10 +1,16 @@
+import { cn } from '@/lib/utils';
 import { Link } from '@/app/navigation';
 
-export function TagItem({ children }: { children: React.ReactNode }) {
+export function TagItem({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className='flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/[0.08] bg-white/[0.04] px-4 text-xs font-medium text-white/65 transition-all hover:border-brand/50 hover:bg-brand/15 hover:text-white'>
+    <span
+      className={cn(
+        'inline-flex h-9 items-center justify-center whitespace-nowrap rounded-lg border border-white/[0.08] bg-white/[0.02] px-3.5 text-xs font-medium text-white/65 transition-colors hover:text-white',
+        className,
+      )}
+    >
       {children}
-    </div>
+    </span>
   );
 }
 
@@ -16,12 +22,23 @@ export function TagLink({ name, href }: { name: string; href: string }) {
   );
 }
 
-export function TagList({ data }: { data: { name: string; href: string; id: string }[] }) {
+export function TagList({
+  data,
+  className,
+}: {
+  data: { name: string; href: string; id: string }[];
+  className?: string;
+}) {
   return (
-    <ul className='no-scrollbar flex max-w-full flex-1 items-center gap-2 overflow-auto py-1 lg:flex-wrap lg:justify-center lg:overflow-visible'>
+    <ul
+      className={cn(
+        'no-scrollbar flex max-w-full flex-1 items-center gap-2 overflow-auto py-1 lg:flex-wrap lg:justify-center lg:overflow-visible',
+        className,
+      )}
+    >
       {data.map((item) => (
-        <li key={item.href} className='shrink-0'>
-          <TagLink name={item.name} href={item.href} />
+        <li className='shrink-0' key={item.href}>
+          <TagLink href={item.href} name={item.name} />
         </li>
       ))}
     </ul>

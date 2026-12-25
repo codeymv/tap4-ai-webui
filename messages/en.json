@@ -1,16 +1,16 @@
 {
   "Common": {
-    "loading": "loading...",
+    "loading": "Loading…",
     "close": "Close",
-    "backToTop": "Back to top"
+    "backToTop": "Top"
   },
   "Navigation": {
-    "title": "Best GetAITools Tools Directory",
-    "discover": "Discover AI",
+    "title": "GetAITools",
+    "discover": "Discover",
     "submit": "Submit",
-    "newtools": "New Tools",
+    "newtools": "New",
     "startup": "Startup",
-    "menu": "menu",
+    "menu": "Menu",
     "categories": "Categories",
     "account": "Account",
     "signIn": "Sign in",
@@ -18,173 +18,130 @@
     "signOut": "Sign Out"
   },
   "Footer": {
-    "title": "Best GetAITools Tools Directory",
-    "subTitle": "Discover the best AI tools of 2026 with the GetAITools Tools Directory!",
-    "support": "Support",
+    "title": "GetAITools",
+    "subTitle": "AI tools directory",
+    "support": "Sites",
     "tap4": "GetAITools",
     "tattoo": "AI Tattoo Generator",
-    "privacy": "Privacy policy",
-    "termsConditions": "Terms & Conditions",
-    "contactUs": "Contact Us",
+    "privacy": "Privacy",
+    "termsConditions": "Terms",
+    "contactUs": "Contact",
     "explore": "Explore",
-    "editorial": "Editorial Methodology",
+    "editorial": "Editorial",
     "legal": "Legal",
-    "rights": "All rights reserved.",
-    "bestGuides": "Best AI Tools by Use Case"
+    "rights": "",
+    "bestGuides": "Guides"
   },
   "Faq": {
     "1": {
       "question": "What is GetAITools?",
-      "answer": "GetAITools is a directory of AI tools organized by category and use case. Listings summarize provider websites and publicly available page content to help you discover tools."
+      "answer": "A directory of AI tools. Browse by category or search to open a tool."
     },
     "2": {
-      "question": "How do I find an AI tool?",
-      "answer": "Browse categories, use the search box, or read the best AI tool guides. Open a tool page to review its summary and visit the provider website."
-    },
-    "3": {
-      "question": "Are the ratings user reviews?",
-      "answer": "No. Catalog ratings are editorial ratings from GetAITools, not user reviews or third-party ratings. Confirm features and pricing with each provider."
-    },
-    "4": {
-      "question": "How often is the catalog updated?",
-      "answer": "The catalog is updated regularly. Each tool page shows a catalog date indicating when the entry was added or refreshed."
-    },
-    "5": {
-      "question": "How is listing content generated?",
-      "answer": "Descriptions are summarized from provider websites and public page content. GetAITools does not claim independent verification; always check the provider for current features, pricing, and terms."
+      "question": "How do I find a tool?",
+      "answer": "Use search or pick a category."
     },
     "6": {
-      "question": "Can I submit an AI tool?",
-      "answer": "Yes. Use the Submit page to share a tool with the directory. Submissions are reviewed before being added."
+      "question": "Can I submit a tool?",
+      "answer": "Yes. Sign in with Google and submit it."
     },
     "7": {
-      "question": "How do I suggest an update or report outdated information?",
-      "answer": "Use the Update this tool link on a detail page to send suggested changes, or report outdated information from the same page."
+      "question": "How do I suggest an update?",
+      "answer": "Open the tool page and use Update this tool."
     },
-    "8": {
-      "question": "Why do details differ from the provider website?",
-      "answer": "Providers change features, pricing, and availability frequently. Information in the catalog may lag behind; confirm decision-critical details on the provider website."
-    },
-    "9": {
-      "question": "Does GetAITools list every AI tool?",
-      "answer": "The catalog covers many categories and continues to grow. If a tool is missing, you can submit it through the Submit page."
-    },
-    "10": {
-      "question": "What about links to external websites?",
-      "answer": "Tool pages link to provider websites. GetAITools is an independent directory and is not responsible for third-party content, pricing, or privacy practices."
-    },
-    "title": "Frequently Asked Questions"
+    "title": "FAQ"
   },
   "FooterNavigation": {
     "privacyPolicy": {
-      "1-h1": "Privacy Policy for Best GetAITools Tools Directory",
-      "1-p": "This page is used to inform visitors regarding my policies with the collection, use, and disclosure of Personal Information if anyone decided to use my Service. If you choose to use my Service, then you agree to the collection and use of information in relation to this policy. The Personal Information that I collect is used for providing and improving the Service. I will not use or share your information with anyone except as described in this Privacy Policy. The terms used in this Privacy Policy have the same meanings as in our Terms and Conditions.",
-      "2-h2": "1. Information Collection and Use",
-      "2-p": "For a better experience, while using our Service, I may require you to provide us with certain personally identifiable information. The information that I request will be retained on your device and is not collected by me in any way. The app does use third-party services that may collect information used to identify you.",
-      "3-h2": "2. Log Data",
-      "3-p": "I want to inform you that whenever you use my Service, in a case of an error in the app I collect data and information (through third-party products) on your phone called Log Data. This Log Data may include information such as your device Internet Protocol ('IP') address, device name, operating system version, the configuration of the app when utilizing my Service, the time and date of your use of the Service, and other statistics.",
-      "4-h2": "3. Cookies",
-      "4-p": "Cookies are files with a small amount of data that are commonly used as anonymous unique identifiers. These are sent to your browser from the websites that you visit and are stored on your device's internal memory. This Service does not use these \"cookies\" explicitly. However, the app may use third party code and libraries that use \"cookies\" to collect information and improve their services. You have the option to either accept or refuse these cookies and know when a cookie is being sent to your device. If you choose to refuse our cookies, you may not be able to use some portions of this Service.",
-      "5-h2": "4. Service Providers",
-      "5-p-1": "I may employ third-party companies and individuals due to the following reasons:",
-      "5-li-1": "To facilitate our Service;",
-      "5-li-2": "To provide the Service on our behalf;",
-      "5-li-3": "To perform Service-related services;",
-      "5-li-4": "To assist us in analyzing how our Service is used;",
-      "5-p-2": "I want to inform users of this Service that these third parties have access to your Personal Information. The reason is to perform the tasks assigned to them on our behalf. However, they are obligated not to disclose or use the information for any other purpose.",
-      "6-h2": "5. Security",
-      "6-p": "I value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and I cannot guarantee its absolute security.",
-      "7-h2": "6. Links to Other Sites",
-      "7-p": "This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by me. Therefore, I strongly advise you to review the Privacy Policy of these websites. I have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.",
-      "8-h2": "7. Changes to This Privacy Policy",
-      "8-p": "I may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. I will notify you of any changes by posting the new Privacy Policy on this page. These changes are effective immediately after they are posted on this page."
+      "1-h1": "Privacy Policy",
+      "1-p": "We store only the Google account details needed for sign-in and the tools you submit. We do not sell your data.",
+      "2-h2": "What we store",
+      "2-p": "Your Google subject identifier, name, email, profile picture URL, session tokens, and submitted tool names and URLs.",
+      "3-h2": "Cookies",
+      "3-p": "We use a session cookie to keep you signed in, plus analytics and advertising cookies set by third parties.",
+      "4-h2": "Your choices",
+      "4-p": "Sign out to end your session. Contact us to request deletion of your account and submissions.",
+      "5-h2": "Contact",
+      "5-p": "geekymv2024@gmail.com"
     },
     "termsConditions": {
-      "1-h1": "Terms of Service for GetAITools Directory",
-      "1-p": "Welcome to GetAITools Directory! Our website, located at https://getaitools.app (\"Website\"), is dedicated to providing you with the ability to create custom images. By accessing or using our Website, you agree to be bound by these Terms of Service (\"Terms\"). If you do not agree with any part of the terms, then you are prohibited from using the Website.",
-      "2-h2": "1. Use License",
-      "2-p": "You are granted a limited, non-exclusive, non-transferable license to use the Website and its services for personal, non-commercial purposes. This license does not include any rights to copy, modify, or distribute the Website's content or use it for commercial purposes without our prior written consent.",
-      "3-h2": "2. Ownership",
-      "3-p": "The ownership of images generated from text on the Website belongs to the person who created the image. GetAITools.app claims no ownership over images created by users.",
-      "4-h2": "3. User Data Collection",
-      "4-p": "We collect personal data (name, email, and payment information) and non-personal data (web cookies) to improve our services. The use of this data is governed by our Privacy Policy, which can be found at",
-      "terms-of-service": "terms-of-service",
-      "5-h2": "4. Governing Law",
-      "5-p": "These Terms shall be governed and construed in accordance with the laws of the United States of America, without regard to its conflict of law provisions.",
-      "6-h2": "5. Changes to Terms",
-      "6-p": "GetAITools Directory reserves the right, at our sole discretion, to modify or replace these Terms at any time. We will notify users of any changes by email. Your continued use of the Website after any change in these Terms will constitute your acceptance of such changes.",
-      "7-h2": "6. Contact Information",
-      "7-p": "If you have any questions about these Terms, please contact us at geekymv2024@gmail.com.",
-      "last-p": "By using GetAITools Directory, you signify your acceptance of these Terms of Service."
+      "1-h1": "Terms of Service",
+      "1-p": "Use this directory to discover and submit AI tools. By using it you agree to these terms.",
+      "2-h2": "Submissions",
+      "2-p": "Submit only tools you are allowed to share. We may reject or remove listings.",
+      "3-h2": "Listings",
+      "3-p": "Tool details come from provider websites and may change. Confirm features and pricing with the provider.",
+      "4-h2": "Contact",
+      "4-p": "geekymv2024@gmail.com"
     }
   },
   "NotFound": {
-    "title": "404 Not Found",
-    "goHome": "go home"
+    "title": "404",
+    "goHome": "Go home"
   },
   "Home": {
-    "title": "Discover The Best AI Tools 2026",
-    "subTitle": "Get your favorite AI tools in Best GetAITools Tools Directory. AI tools list are updated daily by GPT-4o. It's free to submit here to enhance your SEO now. ",
-    "exploreMore": "Get More AI Tools",
-    "checkDetail": "View Detail",
+    "title": "Discover AI Tools",
+    "subTitle": "Browse and find AI tools by category.",
+    "exploreMore": "Explore all tools",
+    "checkDetail": "View",
     "search": "Search",
-    "result": "Search Result",
-    "empty": "No data available",
-    "heroBadge": "Curated AI Tools Directory",
-    "statTools": "AI Tools",
+    "result": "Results",
+    "empty": "No tools found",
+    "heroBadge": "",
+    "statTools": "Tools",
     "statCategories": "Categories",
-    "browseCategories": "Browse by Category",
-    "browseCategoriesSub": "Find the right AI tool for every task and workflow.",
-    "featured": "Latest AI Tools",
-    "featuredSub": "Explore the newest AI tools added to the directory.",
-    "viewAll": "View all",
+    "browseCategories": "Categories",
+    "browseCategoriesSub": "",
+    "featured": "Latest",
+    "featuredSub": "",
+    "viewAll": "All",
     "visit": "Visit",
-    "searchPlaceholder": "Search AI tools, categories, or use cases...",
-    "statFrequency": "Update frequency",
-    "statDaily": "Daily",
-    "bestGuides": "Best AI Tools by Use Case",
-    "bestGuidesSub": "Compare curated AI tool picks by use case and find the right tool for your workflow."
+    "searchPlaceholder": "Search AI tools",
+    "statFrequency": "",
+    "statDaily": "",
+    "bestGuides": "Popular searches",
+    "bestGuidesSub": ""
   },
   "Category": {
-    "home": "home",
-    "empty": "No data available",
+    "home": "Home",
+    "empty": "No tools found",
     "toolsCount": "{count, plural, one {# tool} other {# tools}}",
-    "relatedGuides": "Related guides"
+    "relatedGuides": "Related"
   },
   "Submit": {
-    "title": "Submit your AI Tool",
-    "subTitle": "Submit your AI Tool and Get traffic from GetAITools Directory",
-    "website": "Website Name",
-    "url": "Website URL",
+    "title": "Submit a tool",
+    "subTitle": "",
+    "website": "Name",
+    "url": "URL",
     "submit": "Submit",
-    "add": "Add",
-    "text": "to your website homepage, And then you can submit your website successfully for free！",
-    "networkError": "Network Error",
-    "success": "success",
+    "add": "",
+    "text": "",
+    "networkError": "Could not submit. Try again.",
+    "success": "Submitted",
     "email": "Email",
-    "updateHint": "You are suggesting an update to an existing tool. We will review the details before changing the listing."
+    "updateHint": ""
   },
   "Auth": {
-    "signInTitle": "Sign in with Google",
-    "signInDescription": "Sign in with your Google account to submit AI tools and manage your submissions.",
+    "signInTitle": "Sign in",
+    "signInDescription": "Sign in with Google to submit tools.",
     "continueWithGoogle": "Continue with Google",
-    "retryOneTap": "Retry Google sign-in",
+    "retryOneTap": "Retry",
     "signOut": "Sign out",
     "signedIn": "Signed in",
-    "signedInBody": "You are signed in as {account}. You can submit tools and view your own submissions.",
+    "signedInBody": "{account}",
     "continue": "Continue",
     "mySubmissions": "My submissions",
-    "signInRequired": "Sign in with Google to submit a tool.",
+    "signInRequired": "Sign in with Google to submit.",
     "errors": {
-      "failed": "Google sign-in failed. Please try again.",
-      "rateLimited": "Too many sign-in attempts. Please try again later.",
-      "unavailable": "Google sign-in is currently unavailable."
+      "failed": "Sign-in failed. Try again.",
+      "rateLimited": "Too many attempts. Try later.",
+      "unavailable": "Sign-in unavailable."
     }
   },
   "Account": {
     "title": "My submissions",
-    "subtitle": "Tools you submitted with your Google account.",
-    "empty": "You have not submitted any tools yet.",
+    "subtitle": "",
+    "empty": "No submissions yet",
     "tool": "Tool",
     "url": "URL",
     "status": "Status",
@@ -194,9 +151,9 @@
     "statusRejected": "Rejected"
   },
   "Startup": {
-    "title": "Kickstart Your Startup Launch",
-    "subTitle": "The Ultimate List of Websites to Launch and Promote Your Startup Online. For adding to the list or helping to submit for your product to the free list, please email us: contact@getaitools.app. ",
-    "updateTime": "Curated and updated daily. Last updated:",
+    "title": "Startup Launch Sites",
+    "subTitle": "",
+    "updateTime": "Updated",
     "table": {
       "da": "DA",
       "website": "Website",
@@ -210,8 +167,8 @@
     }
   },
   "Explore": {
-    "title": "Discover The Best AI Tools 2026",
-    "subTitle": "Get your favorite AI tools in GetAITools Tools Directory. AI tools list are updated daily by GPT-4o."
+    "title": "All AI Tools",
+    "subTitle": ""
   },
   "Metadata": {
     "home": {
@@ -254,44 +211,44 @@
     }
   },
   "Catalog": {
-    "sortBy": "Sort tools",
+    "sortBy": "Sort",
     "sortLatest": "Latest",
-    "sortTopRated": "Top Rated",
+    "sortTopRated": "Top",
     "viewMode": "Layout",
     "viewGrid": "Grid",
     "viewList": "List",
-    "filterByTag": "Filter by tag",
+    "filterByTag": "Tag",
     "allTags": "All",
-    "topRated": "Top Rated",
-    "topRatedSub": "Highest catalog ratings across the directory.",
+    "topRated": "Top rated",
+    "topRatedSub": "",
     "categories": "Categories",
-    "viewAllCategories": "All categories",
-    "browseCategories": "Browse AI Tool Categories",
-    "browseCategoriesSub": "Explore every category in the directory and see how many tools each one contains.",
+    "viewAllCategories": "All",
+    "browseCategories": "Categories",
+    "browseCategoriesSub": "",
     "categoryTools": "{count, plural, one {# tool} other {# tools}}",
-    "latestTools": "Latest AI Tools",
-    "latestToolsSub": "Newest additions to the catalog, updated daily.",
-    "topRatedIn": "Top rated in {category}",
-    "relatedCategories": "Related categories",
-    "submitTitle": "Have an AI tool to share?",
-    "submitBody": "Submit it to the directory and help more people discover it.",
-    "submitAction": "Submit a tool",
-    "whatIs": "What is {title}?",
-    "clearFilter": "Clear filter",
-    "filteredBy": "Filtered by",
+    "latestTools": "Latest",
+    "latestToolsSub": "",
+    "topRatedIn": "Top in {category}",
+    "relatedCategories": "Related",
+    "submitTitle": "Submit a tool",
+    "submitBody": "",
+    "submitAction": "Submit",
+    "whatIs": "About {title}",
+    "clearFilter": "Clear",
+    "filteredBy": "Filtered",
     "tags": "Tags",
-    "noTools": "No tools match this filter.",
+    "noTools": "No tools found",
     "sections": "Sections",
-    "updateTool": "Update this tool",
+    "updateTool": "Update",
     "overview": "Overview",
-    "features": "Key Features",
-    "useCases": "Use Cases",
-    "howTo": "How to Use",
+    "features": "Features",
+    "useCases": "Use cases",
+    "howTo": "How to use",
     "pricing": "Pricing",
     "faq": "FAQ",
-    "moreDetails": "More Details",
+    "moreDetails": "Details",
     "alternatives": "Alternatives",
     "ratingValue": "{rating} / 5",
-    "rank": "Rank {rank}"
+    "rank": "#{rank}"
   }
 }

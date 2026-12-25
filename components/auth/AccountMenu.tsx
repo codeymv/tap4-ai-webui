@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, LayoutDashboard, LogOut } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+import { SECONDARY_BUTTON } from '@/lib/ui-styles';
+import { cn } from '@/lib/utils';
 import { Link } from '@/app/navigation';
 
 import type { AuthStatusUser } from './useAuthStatus';
@@ -39,7 +41,7 @@ export default function AccountMenu({ user }: { user: AuthStatusUser }) {
       <button
         aria-expanded={open}
         aria-haspopup='menu'
-        className='inline-flex h-9 items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] pl-1.5 pr-3 text-sm font-medium text-white/85 transition-colors hover:bg-white/[0.09] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60'
+        className={cn(SECONDARY_BUTTON, 'h-10 gap-2 pl-1.5 pr-3')}
         onClick={() => setOpen((value) => !value)}
         type='button'
       >
@@ -54,7 +56,7 @@ export default function AccountMenu({ user }: { user: AuthStatusUser }) {
             src={user.avatarUrl}
           />
         ) : (
-          <span className='flex size-6 items-center justify-center rounded-full bg-gradient-to-r from-[#7C5CFF] to-[#5B8CFF] text-xs font-semibold text-white'>
+          <span className='flex size-6 items-center justify-center rounded-lg bg-brand text-xs font-semibold text-white'>
             {name.slice(0, 1).toUpperCase()}
           </span>
         )}
@@ -63,11 +65,11 @@ export default function AccountMenu({ user }: { user: AuthStatusUser }) {
       </button>
       {open && (
         <div
-          className='absolute right-0 top-full z-50 mt-2 w-44 rounded-xl border border-white/10 bg-[#0B0C15] p-1.5 shadow-2xl'
+          className='absolute right-0 top-full z-50 mt-2 w-44 rounded-lg border border-white/[0.08] bg-[#0B0C15] p-1.5'
           role='menu'
         >
           <Link
-            className='flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-white/80 transition-colors hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60'
+            className='flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-white/80 transition-colors hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50'
             href='/dashboard'
             onClick={() => setOpen(false)}
             role='menuitem'
@@ -76,7 +78,7 @@ export default function AccountMenu({ user }: { user: AuthStatusUser }) {
             {t('dashboard')}
           </Link>
           <button
-            className='flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm text-white/80 transition-colors hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 disabled:opacity-60'
+            className='flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm text-white/80 transition-colors hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 disabled:opacity-60'
             disabled={busy}
             onClick={() => {
               setOpen(false);
@@ -86,7 +88,7 @@ export default function AccountMenu({ user }: { user: AuthStatusUser }) {
             type='button'
           >
             <LogOut className='size-4 text-white/60' />
-            {t('signOut')}
+            {busy ? 'Signing out…' : t('signOut')}
           </button>
         </div>
       )}

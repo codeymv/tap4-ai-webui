@@ -13,7 +13,7 @@ export default function NotFound() {
         <h1 className='text-base font-medium text-white/60'>{t('title')}</h1>
         <Link
           href='/'
-          className='inline-flex h-10 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-5 text-sm font-medium text-white/75 transition-colors hover:border-brand/50 hover:bg-brand/15 hover:text-white'
+          className='inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.02] px-5 text-sm font-medium text-white/75 transition-colors hover:border-white/[0.08] hover:bg-white/[0.06] hover:text-white'
         >
           <ArrowLeft className='size-4' />
           {t('goHome')}

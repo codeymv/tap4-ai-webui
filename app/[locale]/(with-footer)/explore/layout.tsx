@@ -29,8 +29,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <div className='w-full'>
       <div className='mx-auto flex w-full max-w-pc flex-col items-center px-4 pb-4 lg:px-6'>
         <div className='relative my-10 flex w-full flex-col items-center gap-3 text-balance text-center lg:my-16'>
-          <h1 className='text-gradient max-w-3xl text-3xl font-bold tracking-tight lg:text-5xl'>{t('title')}</h1>
-          <h2 className='max-w-2xl text-sm leading-7 text-white/55 lg:text-base'>{t('subTitle')}</h2>
+          <h1 className='text-3xl font-bold tracking-tight text-white'>{t('title')}</h1>
         </div>
         {children}
       </div>

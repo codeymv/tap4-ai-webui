@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Send } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
 import { getAuthConfig } from '@/lib/auth/config';
@@ -36,17 +35,8 @@ export default async function Page() {
 
   return (
     <div className='mx-auto w-full max-w-pc'>
-      <div className='flex flex-col items-center px-4 pt-10 lg:px-6 lg:pt-16'>
-        <span className='inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-1.5 text-xs font-medium text-white/65'>
-          <Send className='size-3.5 text-brand-light' />
-          GetAITools
-        </span>
-        <h1 className='text-gradient mt-5 max-w-3xl text-balance text-center text-3xl font-bold tracking-tight lg:text-5xl'>
-          {t('title')}
-        </h1>
-        <h2 className='mt-4 max-w-2xl text-balance text-center text-sm leading-7 text-white/55 lg:text-base'>
-          {t('subTitle')}
-        </h2>
+      <div className='flex flex-col items-center px-4 pt-10 lg:px-6 lg:pt-14'>
+        <h1 className='text-3xl font-bold tracking-tight text-white'>{t('title')}</h1>
         <SubmitForm clientId={config?.clientId} signedIn={Boolean(user)} />
       </div>
       <Faq />

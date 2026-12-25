@@ -3,9 +3,9 @@ export type FaqEntry = {
   answers: string[];
 };
 
-const FAQ_DEFINITIONS: { question: string; answers: string[] }[] = Array.from({ length: 10 }, (_, index) => ({
-  question: `${index + 1}.question`,
-  answers: [`${index + 1}.answer`],
+const FAQ_DEFINITIONS: { question: string; answers: string[] }[] = ['1', '2', '6', '7'].map((key) => ({
+  question: `${key}.question`,
+  answers: [`${key}.answer`],
 }));
 
 export function buildFaqEntries(t: (key: string) => string): FaqEntry[] {

@@ -38,7 +38,7 @@ function LinkTag({
       title={title}
       aria-current={ariaCurrent}
       className={cn(
-        'flex-center size-9 rounded-xl border border-white/[0.08] bg-white/[0.03] text-sm text-white/60 transition-all hover:cursor-pointer hover:border-white/20 hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60',
+        'flex-center size-9 rounded-lg border border-white/[0.08] bg-white/[0.02] text-sm text-white/60 transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50',
         className,
       )}
     >
@@ -66,7 +66,7 @@ function itemRender({
         href={route}
         title={page.toString()}
         ariaCurrent={page === currentPage ? 'page' : undefined}
-        className={page === currentPage ? 'border-brand/60 bg-brand/20 text-white shadow-glow' : ''}
+        className={page === currentPage ? 'bg-brand text-white' : ''}
       >
         {page}
       </LinkTag>

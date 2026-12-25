@@ -23,11 +23,6 @@ export default function NavigationDrawer({ open, setOpen }: { open: boolean; set
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
-  const NavLinks = NAV_LINKS.map((item) => ({
-    ...item,
-    label: t(`${item.code}`),
-  }));
-
   const handleClose = useCallback(() => {
     setOpen(false);
   }, [setOpen]);
@@ -79,56 +74,50 @@ export default function NavigationDrawer({ open, setOpen }: { open: boolean; set
 
   return (
     <>
+      <div aria-hidden='true' className='fixed inset-0 z-40 bg-black/60 lg:hidden' onClick={handleClose} />
       <div
-        aria-hidden='true'
-        className='fixed inset-0 z-40 bg-black/60 backdrop-blur-sm duration-200 animate-in fade-in lg:hidden'
-        onClick={handleClose}
-      />
-      <div
-        ref={panelRef}
-        id='mobile-navigation-drawer'
-        role='dialog'
-        aria-modal='true'
         aria-label={t('menu')}
-        className='fixed right-0 top-0 z-50 h-dvh w-[280px] border-l border-white/[0.08] bg-[#0B0C15] p-5 shadow-2xl duration-200 animate-in slide-in-from-right-5 lg:hidden'
+        className='fixed right-0 top-0 z-50 h-dvh w-[280px] overflow-y-auto border-l border-white/[0.08] bg-[#0B0C15] p-5 lg:hidden'
+        ref={panelRef}
+        role='dialog'
       >
         <div className='mb-4 flex items-center justify-between'>
-          <span className='text-sm font-semibold tracking-tight text-white'>GetAITools</span>
+          <span className='text-sm font-semibold text-white'>GetAITools</span>
           <button
+            aria-label={commonT('close')}
+            className='flex size-9 items-center justify-center rounded-lg border border-white/[0.08] text-white/70 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50'
+            onClick={handleClose}
             ref={closeRef}
             type='button'
-            onClick={handleClose}
-            aria-label={commonT('close')}
-            className='flex size-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60'
           >
             <X className='size-4' />
           </button>
         </div>
-        <ul className='flex flex-col gap-2'>
-          {NavLinks.map((item) => {
+        <ul className='flex flex-col gap-1'>
+          {NAV_LINKS.map((item) => {
             const isActive = pathname === item.href || (pathname.includes(item.href) && item.href !== '/');
             return (
               <li key={item.code}>
                 <Link
-                  href={item.href}
-                  onClick={handleClose}
                   aria-current={isActive ? 'page' : undefined}
                   className={cn(
-                    'flex h-11 w-full items-center justify-between rounded-xl border border-transparent px-4 text-sm font-medium text-white/70 transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60',
-                    isActive && 'border-white/10 bg-white/[0.08] text-white',
+                    'flex h-11 w-full items-center justify-between rounded-lg px-3 text-sm font-medium text-white/70 transition-colors hover:bg-white/[0.05] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50',
+                    isActive && 'bg-white/[0.06] text-white',
                   )}
+                  href={item.href}
+                  onClick={handleClose}
                 >
-                  {item.label}
-                  <ArrowUpRight className={cn('size-4 text-white/60', isActive && 'text-brand-light')} />
+                  {t(`${item.code}`)}
+                  <ArrowUpRight className='size-4 text-white/40' />
                 </Link>
               </li>
             );
           })}
         </ul>
-        <div className='mt-3 border-t border-white/10 pt-3'>
+        <div className='mt-3 border-t border-white/[0.08] pt-3'>
           {user ? (
-            <div className='flex flex-col gap-2'>
-              <div className='flex items-center gap-2.5 px-2 py-1'>
+            <div className='flex flex-col gap-1'>
+              <div className='flex items-center gap-2.5 px-3 py-2'>
                 {user.avatarUrl && !imageFailed ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -139,7 +128,7 @@ export default function NavigationDrawer({ open, setOpen }: { open: boolean; set
                     src={user.avatarUrl}
                   />
                 ) : (
-                  <span className='flex size-8 items-center justify-center rounded-full bg-gradient-to-r from-[#7C5CFF] to-[#5B8CFF] text-xs font-semibold text-white'>
+                  <span className='flex size-8 items-center justify-center rounded-lg bg-brand text-xs font-semibold text-white'>
                     {(user.displayName || user.email?.split('@')[0] || 'U').slice(0, 1).toUpperCase()}
                   </span>
                 )}
@@ -148,15 +137,15 @@ export default function NavigationDrawer({ open, setOpen }: { open: boolean; set
                 </span>
               </div>
               <Link
-                className='flex h-11 w-full items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-4 text-sm font-medium text-white/80 transition-colors hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60'
+                className='flex h-11 w-full items-center gap-2.5 rounded-lg px-3 text-sm font-medium text-white/80 hover:bg-white/[0.05] hover:text-white'
                 href='/dashboard'
                 onClick={handleClose}
               >
-                <LayoutDashboard className='size-4 text-white/60' />
+                <LayoutDashboard className='size-4 text-white/50' />
                 {t('dashboard')}
               </Link>
               <button
-                className='flex h-11 w-full items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-4 text-left text-sm font-medium text-white/80 transition-colors hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 disabled:opacity-60'
+                className='flex h-11 w-full items-center gap-2.5 rounded-lg px-3 text-left text-sm font-medium text-white/80 hover:bg-white/[0.05] hover:text-white disabled:opacity-60'
                 disabled={busy}
                 onClick={() => {
                   handleClose();
@@ -164,18 +153,18 @@ export default function NavigationDrawer({ open, setOpen }: { open: boolean; set
                 }}
                 type='button'
               >
-                <LogOut className='size-4 text-white/60' />
-                {t('signOut')}
+                <LogOut className='size-4 text-white/50' />
+                {busy ? 'Signing out…' : t('signOut')}
               </button>
             </div>
           ) : (
             <Link
-              className='flex h-11 w-full items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-4 text-sm font-medium text-white/80 transition-colors hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60'
+              className='flex h-11 w-full items-center justify-between rounded-lg px-3 text-sm font-medium text-white/80 hover:bg-white/[0.05] hover:text-white'
               href='/sign-in'
               onClick={handleClose}
             >
               {t('signIn')}
-              <ArrowUpRight className='size-4 text-white/60' />
+              <ArrowUpRight className='size-4 text-white/40' />
             </Link>
           )}
         </div>

@@ -1,7 +1,7 @@
 /* eslint-disable react/jsx-props-no-spreading */
 import { CategoryWithCount } from '@/db/queries';
 import { WebNavigation } from '@/db/types';
-import { ArrowRight, Plus, Star } from 'lucide-react';
+import { ArrowRight, Star } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
 import { buildCatalogHref, ToolSort, ToolView } from '@/lib/catalog';
@@ -82,9 +82,9 @@ export default function Content({
         />
         <div className='flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between'>
           <div className='flex items-center gap-4'>
-            <CategoryIcon label={headerTitle} className='size-14 rounded-2xl' iconClassName='size-7' />
+            <CategoryIcon label={headerTitle} className='size-14 rounded-xl' iconClassName='size-7' />
             <div>
-              <h1 className='text-gradient text-3xl font-bold tracking-tight lg:text-5xl'>{headerTitle}</h1>
+              <h1 className='text-3xl font-bold tracking-tight lg:text-5xl'>{headerTitle}</h1>
               <p className='mt-2 text-sm text-white/60'>{t('toolsCount', { count: total })}</p>
             </div>
           </div>
@@ -99,7 +99,7 @@ export default function Content({
               <Link
                 key={intent.slug}
                 href={`/best/${intent.slug}`}
-                className='rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-white/65 transition-colors hover:border-brand/40 hover:bg-brand/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60'
+                className='text-xs text-white/60 transition-colors hover:text-white'
               >
                 {intent.labels[locale]}
               </Link>
@@ -117,10 +117,8 @@ export default function Content({
                   href={buildCatalogHref(route, { sort, view })}
                   aria-current={!activeTag ? 'true' : undefined}
                   className={cn(
-                    'inline-flex h-8 items-center rounded-full border px-3.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60',
-                    !activeTag
-                      ? 'border-brand/40 bg-brand/20 text-white shadow-glow'
-                      : 'border-white/[0.08] bg-white/[0.04] text-white/65 hover:border-brand/40 hover:text-white',
+                    'inline-flex h-8 items-center rounded-lg border px-3 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50',
+                    !activeTag ? 'bg-brand text-white' : 'border-white/[0.08] text-white/65 hover:text-white',
                   )}
                 >
                   {catalogT('allTags')}
@@ -134,10 +132,8 @@ export default function Content({
                       href={buildCatalogHref(route, { sort, view, tag: tag.name })}
                       aria-current={active ? 'true' : undefined}
                       className={cn(
-                        'inline-flex h-8 items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60',
-                        active
-                          ? 'border-brand/40 bg-brand/20 text-white shadow-glow'
-                          : 'border-white/[0.08] bg-white/[0.04] text-white/65 hover:border-brand/40 hover:text-white',
+                        'inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50',
+                        active ? 'bg-brand text-white' : 'border-white/[0.08] text-white/65 hover:text-white',
                       )}
                     >
                       {tag.name}
@@ -163,7 +159,7 @@ export default function Content({
           />
           {navigationList && !!navigationList?.length ? (
             <>
-              <WebNavCardList dataList={navigationList} categoryTitles={categoryTitles} view={view} expandable />
+              <WebNavCardList dataList={navigationList} categoryTitles={categoryTitles} view={view} />
               <div className='my-8 flex items-center justify-center lg:my-12'>
                 <BasePagination
                   currentPage={currentPage}
@@ -176,12 +172,12 @@ export default function Content({
               </div>
             </>
           ) : (
-            <div className='card-surface mb-5 flex flex-col items-center gap-4 rounded-2xl py-16'>
+            <div className='mb-5 flex flex-col items-center gap-4 rounded-xl border border-white/[0.08] bg-white/[0.02] py-16'>
               <Empty title={activeTag ? catalogT('noTools') : t('empty')} />
               {activeTag && (
                 <Link
                   href={buildCatalogHref(route, { sort, view })}
-                  className='inline-flex h-9 items-center rounded-full border border-white/10 bg-white/[0.04] px-4 text-xs font-medium text-white/75 transition-colors hover:border-brand/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60'
+                  className='inline-flex h-9 items-center rounded-lg border border-white/[0.08] px-3 py-2 text-xs text-white/75 transition-colors hover:text-white'
                 >
                   {catalogT('clearFilter')}
                 </Link>
@@ -192,7 +188,7 @@ export default function Content({
 
         <aside className='flex min-w-0 flex-col gap-5' aria-label={catalogT('relatedCategories')}>
           {sidebarTools.length > 0 && (
-            <section className='card-surface rounded-2xl p-5'>
+            <section className='border-t border-white/[0.08] pt-5'>
               <div className='flex items-center gap-2'>
                 <Star className='size-4 fill-amber-400 text-amber-400' aria-hidden='true' />
                 <h2 className='text-base font-semibold leading-snug text-white'>
@@ -206,7 +202,6 @@ export default function Content({
                       {index + 1}
                     </span>
                     <CoverImage
-                      compact
                       src={tool.thumbnail_url || ''}
                       title={tool.title}
                       className='size-10 shrink-0 rounded-lg border border-white/10'
@@ -215,7 +210,7 @@ export default function Content({
                       <Link
                         href={toolPath(tool.name)}
                         title={tool.title}
-                        className='block truncate text-sm font-medium text-white/85 transition-colors after:absolute after:inset-0 hover:text-brand-light focus-visible:outline-none'
+                        className='block truncate text-sm font-medium text-white/85 transition-colors after:absolute after:inset-0 hover:text-white focus-visible:outline-none'
                       >
                         {tool.title}
                       </Link>
@@ -233,14 +228,14 @@ export default function Content({
           )}
 
           {relatedCategories.length > 0 && (
-            <section className='card-surface rounded-2xl p-5'>
+            <section className='border-t border-white/[0.08] pt-5'>
               <h2 className='text-base font-semibold text-white'>{catalogT('relatedCategories')}</h2>
               <ul className='mt-4 flex flex-col gap-1.5'>
                 {relatedCategories.map((item) => (
                   <li key={item.id}>
                     <Link
                       href={`/category/${item.name}`}
-                      className='flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm text-white/70 transition-colors hover:bg-white/[0.05] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60'
+                      className='flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm text-white/70 transition-colors hover:bg-white/[0.05] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50'
                     >
                       <span className='truncate'>{getCategoryLabel(item.name, item.title, locale)}</span>
                       <span className='shrink-0 text-xs text-white/45'>{item.tool_count}</span>
@@ -250,28 +245,13 @@ export default function Content({
               </ul>
               <Link
                 href='/category'
-                className='mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-brand-light transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60'
+                className='mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-white/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50'
               >
                 {catalogT('viewAllCategories')}
                 <ArrowRight className='size-3.5' aria-hidden='true' />
               </Link>
             </section>
           )}
-
-          <section className='glass-panel relative overflow-hidden rounded-2xl p-5'>
-            <div className='pointer-events-none absolute -right-10 -top-12 size-32 rounded-full bg-brand/25 blur-3xl' />
-            <div className='relative'>
-              <h2 className='text-base font-semibold text-white'>{catalogT('submitTitle')}</h2>
-              <p className='mt-1.5 text-xs leading-5 text-white/60'>{catalogT('submitBody')}</p>
-              <Link
-                href='/submit'
-                className='mt-4 inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#7C5CFF] to-[#5B8CFF] px-4 text-xs font-semibold text-white shadow-glow transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#07070D]'
-              >
-                <Plus className='size-3.5' aria-hidden='true' />
-                {catalogT('submitAction')}
-              </Link>
-            </div>
-          </section>
         </aside>
       </div>
     </>

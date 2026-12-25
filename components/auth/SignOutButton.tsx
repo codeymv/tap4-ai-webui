@@ -12,13 +12,13 @@ export default function SignOutButton({ className }: { className?: string }) {
     <button
       className={
         className ||
-        'rounded-lg border border-white/15 px-4 py-2 text-sm text-white/80 transition hover:bg-white/10 disabled:opacity-60'
+        'inline-flex h-11 items-center justify-center rounded-lg border border-white/[0.08] px-4 text-sm font-medium text-white/80 transition-colors hover:bg-white/[0.06] disabled:opacity-60'
       }
       disabled={busy}
       onClick={() => signOut()}
       type='button'
     >
-      {t('signOut')}
+      {busy ? 'Signing out…' : t('signOut')}
     </button>
   );
 }

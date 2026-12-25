@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
+import { PRIMARY_BUTTON } from '@/lib/ui-styles';
 import { cn } from '@/lib/utils';
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
@@ -30,17 +31,20 @@ export default function SearchForm({
 
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
-    defaultValues: {
-      search: defaultSearch || '',
-    },
+    defaultValues: { search: defaultSearch || '' },
   });
 
   const onSubmit = (data: z.infer<typeof FormSchema>) => {
-    if (!data.search.trim()) return;
-    router.push(`/query/${encodeURIComponent(data.search)}`);
+    const query = data.search.trim();
+    if (!query) {
+      form.setError('search', { message: 'Enter a keyword' });
+      return;
+    }
+    router.push(`/query/${encodeURIComponent(query)}`);
   };
 
   const isLarge = size === 'lg';
+  const submitting = form.formState.isSubmitting;
 
   return (
     <Form {...form}>
@@ -49,40 +53,41 @@ export default function SearchForm({
           control={form.control}
           name='search'
           render={({ field }) => (
-            <FormItem className='space-y-1'>
+            <FormItem>
               <FormControl>
                 <div
                   className={cn(
-                    'group relative flex w-full items-center rounded-2xl border border-white/10 bg-white/[0.04] shadow-card backdrop-blur-xl transition-all focus-within:border-brand/60 focus-within:shadow-glow focus-within:ring-2 focus-within:ring-brand/50',
-                    isLarge ? 'h-14 pl-4 pr-2 lg:h-16 lg:pl-5 lg:pr-2.5' : 'h-12 pl-3.5 pr-2',
+                    'flex w-full items-center rounded-lg border border-white/[0.08] bg-white/[0.02] focus-within:border-white/25',
+                    isLarge ? 'h-12 pl-4 pr-1.5 lg:h-14 lg:pl-5' : 'h-11 pl-3 pr-1.5',
                   )}
                 >
-                  <Search
-                    className={cn(
-                      'shrink-0 text-white/60 transition-colors group-focus-within:text-brand-light',
-                      isLarge ? 'size-5 lg:size-6' : 'size-[18px]',
-                    )}
-                  />
+                  <Search className={cn('shrink-0 text-white/50', isLarge ? 'size-5' : 'size-4')} />
                   <Input
-                    placeholder={t('searchPlaceholder')}
                     {...field}
                     className={cn(
-                      'h-full w-full flex-1 border-0 bg-transparent px-3 text-white placeholder:text-white/60 focus:placeholder:text-white/60 focus-visible:outline-none focus-visible:ring-0',
-                      isLarge ? 'text-base lg:text-lg' : 'text-sm',
+                      'h-full w-full flex-1 border-0 bg-transparent px-3 text-white placeholder:text-white/45 focus-visible:outline-none focus-visible:ring-0',
+                      isLarge ? 'text-base' : 'text-sm',
                     )}
+                    onChange={(event) => {
+                      field.onChange(event);
+                      if (form.formState.errors.search) form.clearErrors('search');
+                    }}
+                    placeholder={t('searchPlaceholder')}
                   />
                   <button
-                    type='submit'
                     className={cn(
-                      'flex shrink-0 items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#7C5CFF] to-[#5B8CFF] font-semibold text-white shadow-glow transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#07070D]',
-                      isLarge ? 'h-10 px-4 text-sm lg:h-11 lg:px-6 lg:text-base' : 'h-8 px-3 text-xs',
+                      PRIMARY_BUTTON,
+                      'shrink-0 border-0',
+                      isLarge ? 'h-10 px-5 text-sm' : 'h-9 px-4 text-sm',
                     )}
+                    disabled={submitting}
+                    type='submit'
                   >
-                    <span>{t('search')}</span>
+                    {submitting ? '…' : t('search')}
                   </button>
                 </div>
               </FormControl>
-              <FormMessage className='pl-2 text-left' />
+              <FormMessage className='pl-2 pt-1 text-left text-xs text-red-300' />
             </FormItem>
           )}
         />

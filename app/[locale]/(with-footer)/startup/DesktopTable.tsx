@@ -36,10 +36,10 @@ export default function DesktopTable() {
           {STARTUP_LIST.map((item) => (
             <TableRow
               key={`${item.Website}-${item.DA}`}
-              className='card-surface h-16 border-none transition-colors hover:border-brand/30 hover:bg-white/[0.06]'
+              className='h-16 border border-none border-white/[0.08] bg-white/[0.02] transition-colors hover:border-brand/30 hover:bg-white/[0.06]'
             >
               <TableCell className='rounded-l-xl px-5 py-4'>
-                <span className='inline-flex size-9 items-center justify-center rounded-xl border border-brand/25 bg-brand/10 text-sm font-semibold text-brand-light'>
+                <span className='inline-flex size-9 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.02] text-sm font-semibold text-white/80'>
                   {item.DA}
                 </span>
               </TableCell>
@@ -57,7 +57,7 @@ export default function DesktopTable() {
                   href={item.URL}
                   target='_blank'
                   rel='noreferrer'
-                  className='flex-center size-10 rounded-xl border border-white/10 bg-white/[0.04] text-white/60 transition-all hover:border-brand/50 hover:bg-brand/15 hover:text-white'
+                  className='flex-center size-10 rounded-xl border border-white/[0.08] bg-white/[0.02] text-white/60 transition-colors hover:text-white'
                 >
                   <ArrowUpRight className='size-4' />
                   <span className='sr-only'>{item.Website}</span>

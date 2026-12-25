@@ -8,9 +8,10 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
 
-import { FORM_PLACEHOLDER, WEBSITE_EXAMPLE } from '@/lib/constants';
+import { FORM_PLACEHOLDER } from '@/lib/constants';
 import { parseSubmitDraft, serializeSubmitDraft, SUBMIT_DRAFT_KEY } from '@/lib/submit-draft';
 import buildSubmissionBody from '@/lib/submit-payload';
+import { PRIMARY_BUTTON, SURFACE } from '@/lib/ui-styles';
 import { cn } from '@/lib/utils';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
@@ -63,6 +64,7 @@ export default function SubmitForm({
   signedIn: boolean;
 }) {
   const t = useTranslations('Submit');
+  const authT = useTranslations('Auth');
 
   const [loading, setLoading] = useState(false);
   const [locallySignedIn, setLocallySignedIn] = useState(false);
@@ -105,15 +107,19 @@ export default function SubmitForm({
         method: 'POST',
       });
       if (response.status === 401) {
+        toast.error(authT('signInRequired'));
         window.location.assign('/sign-in?returnTo=/submit');
         return;
       }
-      if (!response.ok) throw new Error('submit_failed');
+      if (!response.ok) {
+        toast.error(response.status === 400 ? 'Check the name and URL' : t('networkError'));
+        return;
+      }
       removeDraft();
       toast.success(t('success'));
       form.reset({ website: '', url: '' });
     },
-    [form, t],
+    [authT, form, t],
   );
 
   const promptOneTap = useCallback(async (): Promise<boolean> => {
@@ -191,16 +197,13 @@ export default function SubmitForm({
   };
 
   const inputClassName =
-    'h-11 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 text-sm text-white placeholder:text-white/60 focus-visible:border-brand/60 focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-0';
+    'h-11 w-full rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 text-sm text-white placeholder:text-white/45 focus-visible:border-white/25 focus-visible:outline-none focus-visible:ring-0';
 
   return (
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className={cn(
-          'glass-panel my-8 flex w-full max-w-lg flex-col gap-6 rounded-3xl p-5 shadow-card lg:p-8',
-          className,
-        )}
+        className={cn(SURFACE, 'my-8 flex w-full max-w-lg flex-col gap-5 p-5 lg:p-6', className)}
       >
         <div className='space-y-4'>
           <FormField
@@ -230,21 +233,9 @@ export default function SubmitForm({
             )}
           />
         </div>
-        <div className='flex flex-col gap-4'>
-          <button
-            type='submit'
-            disabled={loading}
-            className={cn(
-              'flex-center h-12 w-full gap-2 rounded-xl bg-gradient-to-r from-[#7C5CFF] to-[#5B8CFF] text-center text-sm font-semibold text-white shadow-glow transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#07070D]',
-              loading && 'cursor-not-allowed opacity-70',
-            )}
-          >
-            {loading ? <Spinning className='size-5' /> : t('submit')}
-          </button>
-          <p className='text-xs leading-5 text-white/60'>
-            {t('add')} <span className='text-white/70'>{WEBSITE_EXAMPLE}</span> {t('text')}
-          </p>
-        </div>
+        <button className={cn(PRIMARY_BUTTON, 'w-full')} disabled={loading} type='submit'>
+          {loading ? <Spinning className='size-5' /> : t('submit')}
+        </button>
       </form>
     </Form>
   );
