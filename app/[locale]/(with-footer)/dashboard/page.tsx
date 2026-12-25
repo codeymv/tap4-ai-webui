@@ -6,7 +6,6 @@ import { getTranslations } from 'next-intl/server';
 import { listUserSubmissions } from '@/lib/auth/db';
 import getCurrentUser from '@/lib/auth/session';
 import { siteUrlFor, socialMetadata } from '@/lib/seo';
-import SignOutButton from '@/components/auth/SignOutButton';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,21 +38,10 @@ export default async function Page() {
 
   return (
     <div className='mx-auto w-full max-w-pc px-4 py-12 lg:px-6 lg:py-16'>
-      <header className='flex flex-col gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end sm:justify-between'>
-        <div>
-          <h1 className='text-3xl font-bold tracking-tight text-white'>{t('title')}</h1>
-          <p className='mt-2 text-sm text-white/55'>{t('subtitle')}</p>
-          <p className='mt-1 text-xs text-white/45'>{user.display_name || user.email || 'Google account'}</p>
-        </div>
-        <div className='flex flex-wrap gap-3'>
-          <a
-            className='flex h-10 items-center rounded-xl bg-gradient-to-r from-[#7C5CFF] to-[#5B8CFF] px-4 text-sm font-semibold text-white'
-            href='/submit'
-          >
-            {t('submitTool')}
-          </a>
-          <SignOutButton className='h-10 rounded-xl border border-white/15 px-4 text-sm text-white/80 transition hover:bg-white/10' />
-        </div>
+      <header className='border-b border-white/10 pb-6'>
+        <h1 className='text-3xl font-bold tracking-tight text-white'>{t('title')}</h1>
+        <p className='mt-2 text-sm text-white/55'>{t('subtitle')}</p>
+        <p className='mt-1 text-xs text-white/45'>{user.display_name || user.email || 'Google account'}</p>
       </header>
 
       {submissions.length === 0 ? (
