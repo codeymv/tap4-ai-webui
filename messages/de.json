@@ -138,7 +138,8 @@
     "searchPlaceholder": "AI-Tools, Kategorien oder Anwendungsfälle suchen...",
     "statFrequency": "Aktualisierung",
     "statDaily": "Täglich",
-    "bestGuides": "KI-Tools nach Anwendungsfall"
+    "bestGuides": "KI-Tools nach Anwendungsfall",
+    "bestGuidesSub": "Entdecken Sie kuratierte KI-Tools nach Anwendungsfall und finden Sie das passende Tool für Ihren Workflow."
   },
   "Category": {
     "home": "Startseite",

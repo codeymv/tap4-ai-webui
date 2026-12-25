@@ -180,7 +180,7 @@ export default async function Page({
             <h2 id='best-guides' className='text-2xl font-bold tracking-tight text-white lg:text-3xl'>
               {t('bestGuides')}
             </h2>
-            <p className='mt-2 text-sm text-white/60'>{t('browseCategoriesSub')}</p>
+            <p className='mt-2 text-sm text-white/60'>{t('bestGuidesSub')}</p>
           </div>
           <IntentLinks locale={locale} className='mx-auto mt-6 max-w-5xl' />
         </section>

@@ -138,7 +138,8 @@
     "searchPlaceholder": "搜尋 AI 工具、分類或使用情境...",
     "statFrequency": "更新頻率",
     "statDaily": "每日",
-    "bestGuides": "按情境精選 AI 工具"
+    "bestGuides": "按情境精選 AI 工具",
+    "bestGuidesSub": "依使用情境瀏覽精選 AI 工具合集，快速找到適合你的工具。"
   },
   "Category": {
     "home": "首頁",

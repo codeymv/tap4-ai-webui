@@ -138,7 +138,8 @@
     "searchPlaceholder": "AI ツール、カテゴリ、用途で検索...",
     "statFrequency": "更新頻度",
     "statDaily": "毎日",
-    "bestGuides": "用途別のおすすめAIツール"
+    "bestGuides": "用途別のおすすめAIツール",
+    "bestGuidesSub": "用途別に厳選されたAIツールを比較し、ワークフローに合ったツールを見つけましょう。"
   },
   "Category": {
     "home": "ホーム",

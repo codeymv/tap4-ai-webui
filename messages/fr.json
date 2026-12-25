@@ -138,7 +138,8 @@
     "searchPlaceholder": "Rechercher des outils IA, catégories ou usages...",
     "statFrequency": "Fréquence de mise à jour",
     "statDaily": "Quotidien",
-    "bestGuides": "Outils IA par cas d’usage"
+    "bestGuides": "Outils IA par cas d’usage",
+    "bestGuidesSub": "Découvrez des sélections d’outils IA par cas d’usage et trouvez celui qui convient à votre flux de travail."
   },
   "Category": {
     "home": "Accueil",

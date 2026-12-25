@@ -140,7 +140,8 @@
     "searchPlaceholder": "Search AI tools, categories, or use cases...",
     "statFrequency": "Update frequency",
     "statDaily": "Daily",
-    "bestGuides": "Best AI Tools by Use Case"
+    "bestGuides": "Best AI Tools by Use Case",
+    "bestGuidesSub": "Compare curated AI tool picks by use case and find the right tool for your workflow."
   },
   "Category": {
     "home": "home",
