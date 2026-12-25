@@ -149,7 +149,7 @@ export default function NavigationDrawer({ open, setOpen }: { open: boolean; set
               </div>
               <Link
                 className='flex h-11 w-full items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-4 text-sm font-medium text-white/80 transition-colors hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60'
-                href='/account'
+                href='/dashboard'
                 onClick={handleClose}
               >
                 <LayoutDashboard className='size-4 text-white/60' />

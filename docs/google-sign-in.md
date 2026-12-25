@@ -2,7 +2,7 @@
 
 Google sign-in is used for **tool submission accounts**. Users sign in with Google on `/sign-in` (or from `/submit`)
 using either Google One Tap or the standard OAuth redirect, then submit tools from `/submit` and view their own
-submissions on `/account`. Only English copy is used, matching the active `en` locale.
+submissions on `/dashboard`. Only English copy is used, matching the active `en` locale.
 
 The manual crawler review console (`/admin/crawl`, `/api/crawl/review/*`, `REVIEW_AUTH_KEY`) has been removed; signing
 in never grants admin or crawler privileges.
@@ -50,14 +50,14 @@ the client bundle.
   Users are never merged by email. `auth_sessions` stores HMAC-hashed session tokens with a 30-day expiry; the
   `__Host-getaitools_session` cookie is HttpOnly, Secure (on HTTPS), SameSite=Strict, and Path=/.
 - **Submissions**: `/api/submit` requires a valid session and its `Origin` must match the site origin. The verified
-  Google email is authoritative and `submit.user_id` links the row to the account. `/account` and `listUserSubmissions`
+  Google email is authoritative and `submit.user_id` links the row to the account. `/dashboard` and `listUserSubmissions`
   filter strictly by the authenticated `user_id`.
 
 ## Legacy `review` candidates before cutover
 
 `migrations/0005_auth.sql` intentionally does not modify crawler data. The removed review console was previously the
 only consumer of `crawler_candidate.status = 'review'`, so any existing rows in that state would otherwise stay stuck
-forever, leaving their linked `submit` rows at `status = 0` (Pending) in the new `/account` page. **Resolve legacy
+forever, leaving their linked `submit` rows at `status = 0` (Pending) in the new `/dashboard` page. **Resolve legacy
 `review` rows before or immediately after cutover** (back up D1 first, then run against the production DB with
 `pnpm wrangler d1 execute getaitools --remote --file <file.sql>`):
 

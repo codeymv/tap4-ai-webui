@@ -102,7 +102,7 @@ messages/             # Internationalization JSON files (9 languages)
 
 ### Google Sign-In
 
-- `/sign-in` offers both Google One Tap and the standard OAuth redirect; `/account` lists only the signed-in user's submissions.
+- `/sign-in` offers both Google One Tap and the standard OAuth redirect; `/dashboard` lists only the signed-in user's submissions (`/account` redirects there).
 - `/api/auth/google/start`, `/api/auth/google/callback`, `/api/auth/google/one-tap/{start,finish}`, and `/api/auth/signout`
   implement PKCE S256, one-time state/nonce challenges bound to HttpOnly cookies, Origin checks, IP rate limiting, and
   Web Crypto RS256 ID token verification (`lib/auth/oidc.ts`).

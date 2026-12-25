@@ -22,7 +22,7 @@ describe('English routing', () => {
     expect(visit(`/${prefix}/`, 'HEAD').headers.get('location')).toBe('https://getaitools.app/');
   });
 
-  it.each(['/', '/explore/page/2?view=list', '/ai/a.b', '/sign-in', '/account', '/english'])(
+  it.each(['/', '/explore/page/2?view=list', '/ai/a.b', '/sign-in', '/dashboard', '/account', '/english'])(
     'only rewrites %s internally',
     (path) => {
       const response = visit(path);
@@ -40,10 +40,14 @@ describe('English routing', () => {
     },
   );
 
-  it.each(['/en/sign-in', '/tw/account'])('retires %s in one hop', (path) => {
+  it.each([
+    ['/en/sign-in', '/sign-in'],
+    ['/tw/account', '/account'],
+    ['/jp/dashboard', '/dashboard'],
+  ])('retires %s in one hop', (path, target) => {
     const response = visit(path);
     expect(response.status).toBe(308);
-    expect(response.headers.get('location')).toBe(`https://getaitools.app${path.replace(/^\/(?:en|tw)/, '')}`);
+    expect(response.headers.get('location')).toBe(`https://getaitools.app${target}`);
   });
 
   it('does not redirect writes', () => {
@@ -55,9 +59,11 @@ describe('English routing', () => {
 it('matches dotted public paths after Next compiles the matcher and skips non-page requests', () => {
   const matchers = getMiddlewareMatchers(config.matcher, {});
   const matches = (path: string) => matchers.some(({ regexp }) => new RegExp(regexp).test(path));
-  ['/ai/example.com', '/jp/ai/example.com', '/cn/query/tool.io', '/fr/', '/sign-in', '/account'].forEach((path) => {
-    expect(matches(path)).toBe(true);
-  });
+  ['/ai/example.com', '/jp/ai/example.com', '/cn/query/tool.io', '/fr/', '/sign-in', '/dashboard', '/account'].forEach(
+    (path) => {
+      expect(matches(path)).toBe(true);
+    },
+  );
   ['/api/submit', '/_next/static/app.js', '/sitemap.xml', '/robots.txt', '/images/logo.svg'].forEach((path) => {
     expect(matches(path)).toBe(false);
   });

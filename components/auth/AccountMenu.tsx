@@ -68,7 +68,7 @@ export default function AccountMenu({ user }: { user: AuthStatusUser }) {
         >
           <Link
             className='flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-white/80 transition-colors hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60'
-            href='/account'
+            href='/dashboard'
             onClick={() => setOpen(false)}
             role='menuitem'
           >
