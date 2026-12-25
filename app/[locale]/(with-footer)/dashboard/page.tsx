@@ -10,9 +10,9 @@ import { siteUrlFor, socialMetadata } from '@/lib/seo';
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
-  const t = await getTranslations({ locale, namespace: 'Account' });
+  const t = await getTranslations({ locale, namespace: 'Metadata.dashboard' });
   const title = t('title');
-  const description = t('subtitle');
+  const description = t('description');
   const path = '/dashboard';
   return {
     title: { absolute: `${title} | GetAITools` },

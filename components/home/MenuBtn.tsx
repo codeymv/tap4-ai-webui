@@ -3,6 +3,7 @@
 export default function MenuBtn({ open, onClick }: { open: boolean; onClick: () => void }) {
   return (
     <button
+      aria-controls='mobile-navigation-drawer'
       aria-expanded={open}
       aria-label='Menu'
       className='flex size-10 items-center justify-center rounded-lg border border-white/[0.08] text-white/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50'

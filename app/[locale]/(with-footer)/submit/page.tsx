@@ -15,9 +15,8 @@ export async function generateMetadata({ params: { locale } }: { params: { local
     locale,
     namespace: 'Metadata.submit',
   });
-  const submitT = await getTranslations({ locale, namespace: 'Submit' });
   const title = t('title');
-  const description = submitT('subTitle');
+  const description = t('description');
   const path = '/submit';
 
   return {

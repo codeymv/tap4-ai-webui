@@ -1,6 +1,7 @@
 'use client';
 
 /* eslint-disable react/jsx-props-no-spreading */
+import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Search } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -28,6 +29,7 @@ export default function SearchForm({
 }) {
   const t = useTranslations('Home');
   const router = useRouter();
+  const [submitting, setSubmitting] = useState(false);
 
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
@@ -40,11 +42,11 @@ export default function SearchForm({
       form.setError('search', { message: 'Enter a keyword' });
       return;
     }
+    setSubmitting(true);
     router.push(`/query/${encodeURIComponent(query)}`);
   };
 
   const isLarge = size === 'lg';
-  const submitting = form.formState.isSubmitting;
 
   return (
     <Form {...form}>

@@ -77,7 +77,9 @@ export default function NavigationDrawer({ open, setOpen }: { open: boolean; set
       <div aria-hidden='true' className='fixed inset-0 z-40 bg-black/60 lg:hidden' onClick={handleClose} />
       <div
         aria-label={t('menu')}
+        aria-modal='true'
         className='fixed right-0 top-0 z-50 h-dvh w-[280px] overflow-y-auto border-l border-white/[0.08] bg-[#0B0C15] p-5 lg:hidden'
+        id='mobile-navigation-drawer'
         ref={panelRef}
         role='dialog'
       >

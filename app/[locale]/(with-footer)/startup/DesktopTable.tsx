@@ -36,7 +36,7 @@ export default function DesktopTable() {
           {STARTUP_LIST.map((item) => (
             <TableRow
               key={`${item.Website}-${item.DA}`}
-              className='h-16 border border-none border-white/[0.08] bg-white/[0.02] transition-colors hover:border-brand/30 hover:bg-white/[0.06]'
+              className='h-16 border border-white/[0.08] bg-white/[0.02] transition-colors hover:bg-white/[0.06]'
             >
               <TableCell className='rounded-l-xl px-5 py-4'>
                 <span className='inline-flex size-9 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.02] text-sm font-semibold text-white/80'>

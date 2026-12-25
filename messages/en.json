@@ -187,7 +187,16 @@
       "keywords": "AI tools, best AI tools directory, free AI tools, discover AI tools, submit AI tools"
     },
     "submit": {
-      "title": "Submit your AI tool and get Get Traffic | GetAITools Directory"
+      "title": "Submit your AI tool and get Get Traffic | GetAITools Directory",
+      "description": "Submit an AI tool to GetAITools with your Google account."
+    },
+    "startup": {
+      "title": "Startup Launch Sites",
+      "description": "Browse sites where you can launch and promote your startup."
+    },
+    "dashboard": {
+      "title": "My submissions",
+      "description": "View the AI tools you submitted to GetAITools."
     },
     "categories": {
       "title": "Browse AI Tool Categories | GetAITools Directory",

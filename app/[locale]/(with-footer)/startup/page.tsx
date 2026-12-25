@@ -10,9 +10,9 @@ import DesktopTable from './DesktopTable';
 import MobileTable from './MobileTable';
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
-  const t = await getTranslations({ locale, namespace: 'Startup' });
+  const t = await getTranslations({ locale, namespace: 'Metadata.startup' });
   const title = t('title');
-  const description = t('subTitle');
+  const description = t('description');
   const path = '/startup';
   return {
     title,

@@ -1,7 +1,8 @@
 import { HTMLAttributeAnchorTarget } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 import { CONTACT_US_EMAIL } from '@/lib/env';
+import { getIntentLocale, intentPages } from '@/lib/intent-pages';
 import { Link } from '@/app/navigation';
 
 import BaseImage from '../image/BaseImage';
@@ -34,6 +35,7 @@ const SupportLinks = [
 export default function Footer() {
   const t = useTranslations('Footer');
   const navT = useTranslations('Navigation');
+  const intentLocale = getIntentLocale(useLocale());
 
   const ExploreLinks = [
     { title: navT('categories'), href: '/category' },
@@ -68,6 +70,9 @@ export default function Footer() {
             <p className='text-xs font-semibold text-white/60'>{t('explore')}</p>
             {ExploreLinks.map((item) => (
               <InfoLink href={item.href} key={item.href} title={item.title} />
+            ))}
+            {intentPages.slice(0, 3).map((intent) => (
+              <InfoLink href={`/best/${intent.slug}`} key={intent.slug} title={intent.labels[intentLocale]} />
             ))}
           </div>
           <div className='flex flex-col gap-2.5'>

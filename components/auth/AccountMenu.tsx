@@ -41,7 +41,7 @@ export default function AccountMenu({ user }: { user: AuthStatusUser }) {
       <button
         aria-expanded={open}
         aria-haspopup='menu'
-        className={cn(SECONDARY_BUTTON, 'h-10 gap-2 pl-1.5 pr-3')}
+        className={cn(SECONDARY_BUTTON, 'h-10 min-w-0 gap-2 pl-1.5 pr-2 sm:pr-3')}
         onClick={() => setOpen((value) => !value)}
         type='button'
       >
@@ -60,8 +60,8 @@ export default function AccountMenu({ user }: { user: AuthStatusUser }) {
             {name.slice(0, 1).toUpperCase()}
           </span>
         )}
-        <span className='max-w-[120px] truncate'>{name}</span>
-        <ChevronDown className='size-3.5 text-white/55' />
+        <span className='min-w-0 max-w-[56px] truncate sm:max-w-[96px]'>{name}</span>
+        <ChevronDown className='size-3.5 shrink-0 text-white/55' />
       </button>
       {open && (
         <div

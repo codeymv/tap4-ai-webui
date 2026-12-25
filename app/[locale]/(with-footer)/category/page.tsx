@@ -42,16 +42,17 @@ export default async function CategoriesPage({ params }: { params: { locale: str
   const categoryT = await getTranslations({ locale: params.locale, namespace: 'Category' });
   const faqT = await getTranslations({ locale: params.locale, namespace: 'Faq' });
   const homeT = await getTranslations({ locale: params.locale, namespace: 'Home' });
+  const metadataT = await getTranslations({ locale: params.locale, namespace: 'Metadata.categories' });
   const { categories } = await getCatalogSummary();
   const list = categories || [];
   const categoriesLabel = t('categories');
   const jsonLd = jsonLdGraph([
-    websiteJsonLd(t('browseCategoriesSub')),
+    websiteJsonLd(metadataT('description')),
     organizationJsonLd(),
     {
       '@type': 'CollectionPage',
       name: t('browseCategories'),
-      description: t('browseCategoriesSub'),
+      description: metadataT('description'),
       url: siteUrlFor('/category'),
       inLanguage: 'en',
       mainEntity: {
