@@ -60,10 +60,6 @@ export default function Footer() {
       href: 'https://kickaluckyblock.io',
     },
     {
-      title: 'Happy Horse AI',
-      href: 'https://happyaihorse.com',
-    },
-    {
       title: 'Crossclimb Answer Today',
       href: 'https://crossclimbanswer.io',
     },
@@ -78,14 +74,6 @@ export default function Footer() {
     {
       title: 'Funny Coloring Pages',
       href: 'https://funny-coloring-pages.online/',
-    },
-    {
-      title: 'NPE4J',
-      href: 'https://npe4j.com/',
-    },
-    {
-      title: t('tap4'),
-      href: 'https://getaitools.app/',
     },
   ];
 
