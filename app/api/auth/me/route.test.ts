@@ -13,11 +13,12 @@ describe('auth status endpoint', () => {
     const response = await GET();
     expect(response.status).toBe(200);
     expect(response.headers.get('cache-control')).toBe('private, no-store');
-    expect(await response.json()).toEqual({ displayName: null, email: null, signedIn: false });
+    expect(await response.json()).toEqual({ avatarUrl: null, displayName: null, email: null, signedIn: false });
   });
 
-  it('returns the signed-in user profile', async () => {
+  it('returns the signed-in user profile including avatar', async () => {
     mocks.getCurrentUser.mockResolvedValueOnce({
+      avatar_url: 'https://lh3.googleusercontent.com/a/avatar',
       display_name: 'Example User',
       email: 'user@example.com',
       id: 1,
@@ -25,6 +26,7 @@ describe('auth status endpoint', () => {
     });
     const response = await GET();
     expect(await response.json()).toEqual({
+      avatarUrl: 'https://lh3.googleusercontent.com/a/avatar',
       displayName: 'Example User',
       email: 'user@example.com',
       signedIn: true,

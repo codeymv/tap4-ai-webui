@@ -2,8 +2,8 @@
 
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 /* eslint-disable jsx-a11y/no-static-element-interactions */
-import { useCallback, useEffect, useRef } from 'react';
-import { ArrowUpRight, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, LayoutDashboard, LogOut, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { NAV_LINKS } from '@/lib/constants';
@@ -11,12 +11,15 @@ import { cn } from '@/lib/utils';
 import { Link, usePathname } from '@/app/navigation';
 
 import useAuthStatus from '../auth/useAuthStatus';
+import useSignOut from '../auth/useSignOut';
 
 export default function NavigationDrawer({ open, setOpen }: { open: boolean; setOpen: (open: boolean) => void }) {
   const t = useTranslations('Navigation');
   const commonT = useTranslations('Common');
   const pathname = usePathname();
-  const { signedIn } = useAuthStatus();
+  const { user } = useAuthStatus();
+  const { busy, signOut } = useSignOut();
+  const [imageFailed, setImageFailed] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -123,14 +126,58 @@ export default function NavigationDrawer({ open, setOpen }: { open: boolean; set
           })}
         </ul>
         <div className='mt-3 border-t border-white/10 pt-3'>
-          <Link
-            href={signedIn ? '/account' : '/sign-in'}
-            onClick={handleClose}
-            className='flex h-11 w-full items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-4 text-sm font-medium text-white/80 transition-colors hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60'
-          >
-            {signedIn ? t('account') : t('signIn')}
-            <ArrowUpRight className='size-4 text-white/60' />
-          </Link>
+          {user ? (
+            <div className='flex flex-col gap-2'>
+              <div className='flex items-center gap-2.5 px-2 py-1'>
+                {user.avatarUrl && !imageFailed ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    alt=''
+                    className='size-8 rounded-full object-cover'
+                    onError={() => setImageFailed(true)}
+                    referrerPolicy='no-referrer'
+                    src={user.avatarUrl}
+                  />
+                ) : (
+                  <span className='flex size-8 items-center justify-center rounded-full bg-gradient-to-r from-[#7C5CFF] to-[#5B8CFF] text-xs font-semibold text-white'>
+                    {(user.displayName || user.email?.split('@')[0] || 'U').slice(0, 1).toUpperCase()}
+                  </span>
+                )}
+                <span className='truncate text-sm font-medium text-white/85'>
+                  {user.displayName || user.email?.split('@')[0] || t('account')}
+                </span>
+              </div>
+              <Link
+                className='flex h-11 w-full items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-4 text-sm font-medium text-white/80 transition-colors hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60'
+                href='/account'
+                onClick={handleClose}
+              >
+                <LayoutDashboard className='size-4 text-white/60' />
+                {t('dashboard')}
+              </Link>
+              <button
+                className='flex h-11 w-full items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-4 text-left text-sm font-medium text-white/80 transition-colors hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 disabled:opacity-60'
+                disabled={busy}
+                onClick={() => {
+                  handleClose();
+                  signOut();
+                }}
+                type='button'
+              >
+                <LogOut className='size-4 text-white/60' />
+                {t('signOut')}
+              </button>
+            </div>
+          ) : (
+            <Link
+              className='flex h-11 w-full items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-4 text-sm font-medium text-white/80 transition-colors hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60'
+              href='/sign-in'
+              onClick={handleClose}
+            >
+              {t('signIn')}
+              <ArrowUpRight className='size-4 text-white/60' />
+            </Link>
+          )}
         </div>
       </div>
     </>

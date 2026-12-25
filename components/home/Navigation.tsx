@@ -1,13 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { Plus, User } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { NAV_LINKS } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import { Link, usePathname } from '@/app/navigation';
 
+import AccountMenu from '../auth/AccountMenu';
 import useAuthStatus from '../auth/useAuthStatus';
 import BaseImage from '../image/BaseImage';
 import MenuBtn from './MenuBtn';
@@ -16,7 +17,7 @@ import NavigationDrawer from './NavigationDrawer';
 export default function Navigation() {
   const t = useTranslations('Navigation');
   const pathname = usePathname();
-  const { signedIn } = useAuthStatus();
+  const { user } = useAuthStatus();
 
   const [open, setOpen] = useState(false);
 
@@ -62,13 +63,16 @@ export default function Navigation() {
             })}
           </ul>
           <div className='ml-auto flex items-center gap-2 sm:gap-3'>
-            <Link
-              href={signedIn ? '/account' : '/sign-in'}
-              className='inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 text-sm font-medium text-white/80 transition-colors hover:bg-white/[0.09] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60'
-            >
-              {signedIn && <User className='size-3.5' />}
-              {signedIn ? t('account') : t('signIn')}
-            </Link>
+            {user ? (
+              <AccountMenu user={user} />
+            ) : (
+              <Link
+                className='inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 text-sm font-medium text-white/80 transition-colors hover:bg-white/[0.09] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60'
+                href='/sign-in'
+              >
+                {t('signIn')}
+              </Link>
+            )}
             <Link
               href='/submit'
               className='hidden h-9 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#7C5CFF] to-[#5B8CFF] px-4 text-sm font-semibold text-white shadow-glow transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#07070D] sm:inline-flex'

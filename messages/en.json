@@ -13,7 +13,9 @@
     "menu": "menu",
     "categories": "Categories",
     "account": "Account",
-    "signIn": "Sign in"
+    "signIn": "Sign in",
+    "dashboard": "Dashboard",
+    "signOut": "Sign Out"
   },
   "Footer": {
     "title": "Best GetAITools Tools Directory",

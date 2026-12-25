@@ -11,6 +11,7 @@ export async function GET() {
     const user = await getCurrentUser();
     return NextResponse.json(
       {
+        avatarUrl: user?.avatar_url ?? null,
         displayName: user?.display_name ?? null,
         email: user?.email ?? null,
         signedIn: Boolean(user),
@@ -19,6 +20,6 @@ export async function GET() {
     );
   } catch (error) {
     console.error('Failed to read auth status', error);
-    return authJson({ displayName: null, email: null, signedIn: false }, 200);
+    return authJson({ avatarUrl: null, displayName: null, email: null, signedIn: false }, 200);
   }
 }
