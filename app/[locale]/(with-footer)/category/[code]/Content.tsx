@@ -20,7 +20,6 @@ import { Link } from '@/app/navigation';
 
 export default function Content({
   headerTitle,
-  intro,
   navigationList,
   currentPage,
   total,
@@ -35,7 +34,6 @@ export default function Content({
   sidebarTools = [],
 }: {
   headerTitle: string;
-  intro?: string;
   navigationList: WebNavigation[];
   currentPage: number;
   total: number;
@@ -89,7 +87,6 @@ export default function Content({
             </div>
           </div>
         </div>
-        {intro && <p className='max-w-3xl text-sm leading-7 text-white/60'>{intro}</p>}
         {relatedIntents.length > 0 && (
           <nav className='flex flex-wrap items-center gap-2' aria-label={t('relatedGuides')}>
             <span className='mr-1 text-xs font-medium uppercase tracking-wider text-white/60'>

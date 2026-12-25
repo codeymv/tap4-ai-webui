@@ -48,10 +48,32 @@ export default async function Page() {
           {t('empty')}
         </p>
       ) : (
-        <div className='mt-8 overflow-x-auto'>
-          <table className='w-full min-w-[640px] border-collapse text-left text-sm'>
+        <div className='mt-6'>
+          <ul className='divide-y divide-white/[0.08] border-t border-white/[0.08] sm:hidden'>
+            {submissions.map((row) => (
+              <li className='py-3' key={row.id}>
+                <div className='flex items-center justify-between gap-2'>
+                  <span className='truncate text-sm font-medium text-white'>{row.name || `#${row.id}`}</span>
+                  <span className='shrink-0 text-xs text-white/55'>
+                    {t(STATUS_KEYS[row.status] || 'statusPending')}
+                  </span>
+                </div>
+                {row.url && (
+                  <a
+                    className='mt-1 block truncate text-xs text-white/55 hover:text-white'
+                    href={row.url}
+                    rel='noreferrer'
+                    target='_blank'
+                  >
+                    {row.url}
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+          <table className='hidden w-full border-collapse text-left text-sm sm:table'>
             <thead>
-              <tr className='border-b border-white/10 text-xs uppercase tracking-wider text-white/50'>
+              <tr className='border-b border-white/[0.08] text-xs uppercase tracking-wider text-white/50'>
                 <th className='py-3 pr-4'>{t('tool')}</th>
                 <th className='py-3 pr-4'>{t('url')}</th>
                 <th className='py-3 pr-4'>{t('status')}</th>
@@ -60,11 +82,11 @@ export default async function Page() {
             </thead>
             <tbody>
               {submissions.map((row) => (
-                <tr key={row.id} className='border-b border-white/[0.06] text-white/80'>
+                <tr className='border-b border-white/[0.06] text-white/80' key={row.id}>
                   <td className='py-3 pr-4 font-medium text-white'>{row.name || `#${row.id}`}</td>
                   <td className='max-w-xs truncate py-3 pr-4'>
                     {row.url ? (
-                      <a className='text-white/80 hover:underline' href={row.url} rel='noreferrer' target='_blank'>
+                      <a className='hover:underline' href={row.url} rel='noreferrer' target='_blank'>
                         {row.url}
                       </a>
                     ) : (

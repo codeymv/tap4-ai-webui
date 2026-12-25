@@ -78,7 +78,6 @@ export default async function Page({
   const titleKey = /^(AI|KI|ИИ)/i.test(headerTitle) ? 'titleShort' : 'title';
   const title = t(titleKey, { category: headerTitle });
   const description = t('description', { category: headerTitle, count: count || 0 });
-  const intro = t('intro', { category: headerTitle, count: count || 0 });
   const path = `/category/${params.code}`;
   const jsonLd = jsonLdGraph([
     {
@@ -102,7 +101,6 @@ export default async function Page({
       <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
       <Content
         headerTitle={headerTitle}
-        intro={intro}
         navigationList={navigationList!}
         currentPage={1}
         total={count!}
