@@ -45,11 +45,18 @@ describe('POST /api/submit', () => {
   it('accepts the payload built by the submit form and links it to the signed-in user', async () => {
     const response = await POST(request(buildSubmissionBody({ website: 'Example AI', url: 'https://example.com/' })));
     expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ message: 'Success' });
+    expect(await response.json()).toEqual({ created: true, message: 'Success' });
     expect(mocks.createSubmission).toHaveBeenCalledWith(
       { email: 'user@example.com', name: 'Example AI', url: 'https://example.com/' },
       7,
     );
+  });
+
+  it('reports an existing listing with created: false', async () => {
+    mocks.createSubmission.mockResolvedValueOnce(false);
+    const response = await POST(request(buildSubmissionBody({ website: 'Example AI', url: 'https://example.com/' })));
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ created: false, message: 'Already listed' });
   });
 
   it('rejects raw form field names with 400', async () => {

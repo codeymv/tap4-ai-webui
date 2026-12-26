@@ -40,13 +40,11 @@ export default async function Page() {
     <div className='mx-auto w-full max-w-pc px-4 py-12 lg:px-6 lg:py-16'>
       <header className='border-b border-white/10 pb-6'>
         <h1 className='text-2xl font-bold tracking-tight text-white'>{t('title')}</h1>
-        <p className='mt-1 text-xs text-white/45'>{user.display_name || user.email || 'Google account'}</p>
+        <p className='mt-1 text-sm text-white/60'>{user.display_name || user.email || 'Google account'}</p>
       </header>
 
       {submissions.length === 0 ? (
-        <p className='mt-10 rounded-xl border border-dashed border-white/15 p-10 text-center text-sm text-white/55'>
-          {t('empty')}
-        </p>
+        <p className='py-12 text-center text-sm text-white/55'>{t('empty')}</p>
       ) : (
         <div className='mt-6'>
           <ul className='divide-y divide-white/[0.08] border-t border-white/[0.08] sm:hidden'>

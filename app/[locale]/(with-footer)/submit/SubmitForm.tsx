@@ -26,6 +26,7 @@ import {
 } from '@/components/auth/one-tap-client';
 import useAuthStatus from '@/components/auth/useAuthStatus';
 import Spinning from '@/components/Spinning';
+import { useRouter } from '@/app/navigation';
 
 const FormSchema = z.object({
   website: z.string(),
@@ -65,6 +66,7 @@ export default function SubmitForm({
 }) {
   const t = useTranslations('Submit');
   const authT = useTranslations('Auth');
+  const router = useRouter();
 
   const [loading, setLoading] = useState(false);
   const [locallySignedIn, setLocallySignedIn] = useState(false);
@@ -112,14 +114,21 @@ export default function SubmitForm({
         return;
       }
       if (!response.ok) {
-        toast.error(response.status === 400 ? 'Check the name and URL' : t('networkError'));
+        toast.error(response.status === 400 ? t('invalidSubmission') : t('networkError'));
+        return;
+      }
+      const data = (await response.json().catch(() => null)) as { created?: boolean } | null;
+      if (data?.created === false) {
+        toast.info(t('alreadyListed'));
         return;
       }
       removeDraft();
-      toast.success(t('success'));
       form.reset({ website: '', url: '' });
+      toast.success(t('success'));
+      router.replace('/dashboard');
+      router.refresh();
     },
-    [authT, form, t],
+    [authT, form, router, t],
   );
 
   const promptOneTap = useCallback(async (): Promise<boolean> => {
@@ -234,7 +243,14 @@ export default function SubmitForm({
           />
         </div>
         <button className={cn(PRIMARY_BUTTON, 'w-full')} disabled={loading} type='submit'>
-          {loading ? <Spinning className='size-5' /> : t('submit')}
+          {loading ? (
+            <>
+              <Spinning className='size-5' />
+              {t('submitting')}
+            </>
+          ) : (
+            t('submit')
+          )}
         </button>
       </form>
     </Form>
