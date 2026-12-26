@@ -1,10 +1,9 @@
 import { Suspense } from 'react';
 import { Metadata } from 'next';
-import dynamic from 'next/dynamic';
+import nextDynamic from 'next/dynamic';
 import { listCategories, listTools } from '@/db/queries';
 import { getTranslations } from 'next-intl/server';
 
-import { RevalidateOneHour } from '@/lib/constants';
 import decodeRouteParam from '@/lib/route-param';
 import { siteUrlFor } from '@/lib/seo';
 import Empty from '@/components/Empty';
@@ -14,7 +13,7 @@ import WebNavCardList from '@/components/webNav/WebNavCardList';
 import { TagList } from '../../Tag';
 import Loading from './loading';
 
-const ScrollToTop = dynamic(() => import('@/components/page/ScrollToTop'), { ssr: false });
+const ScrollToTop = nextDynamic(() => import('@/components/page/ScrollToTop'), { ssr: false });
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
   const t = await getTranslations({
@@ -31,7 +30,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   };
 }
 
-export const revalidate = RevalidateOneHour / 2;
+export const dynamic = 'force-dynamic';
 
 export default async function Page({ params }: { params: { search?: string } }) {
   const t = await getTranslations('Home');
