@@ -51,7 +51,11 @@
   "migrations": [
     {
       "tag": "v1",
-      "new_sqlite_classes": ["DOQueueHandler"],
+      "new_sqlite_classes": ["DOShardedTagCache", "DOQueueHandler"],
+    },
+    {
+      "tag": "v2",
+      "deleted_classes": ["DOShardedTagCache"],
     },
   ],
   "triggers": {
