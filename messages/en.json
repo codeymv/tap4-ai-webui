@@ -117,6 +117,9 @@
     "add": "",
     "text": "",
     "networkError": "Could not submit. Try again.",
+    "invalidSubmission": "Check the name and URL",
+    "alreadyListed": "This tool is already listed",
+    "submitting": "Submitting…",
     "success": "Submitted",
     "email": "Email",
     "updateHint": ""

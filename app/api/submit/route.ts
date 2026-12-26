@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
   try {
     const input = submissionSchema.parse(await req.json());
     const created = await createSubmission({ email: user.email || '', name: input.name, url: input.url }, user.id);
-    return NextResponse.json({ message: created ? 'Success' : 'Already listed' });
+    return NextResponse.json({ created, message: created ? 'Success' : 'Already listed' });
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json({ error: 'Invalid submission' }, { status: 400 });

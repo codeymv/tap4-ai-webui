@@ -53,7 +53,8 @@ export default function RootLayout({
       <body className='relative mx-auto flex min-h-screen w-full flex-col bg-tap4-black font-sans text-white antialiased'>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Toaster
-            position='top-center'
+            offset={24}
+            position='bottom-center'
             toastOptions={{
               classNames: {
                 error: 'bg-red-400',
