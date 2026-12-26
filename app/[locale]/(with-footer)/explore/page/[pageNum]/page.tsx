@@ -3,12 +3,12 @@ import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
 import { parseSort, parseView } from '@/lib/catalog';
-import { RevalidateOneHour } from '@/lib/constants';
+import { RevalidateHalfHour } from '@/lib/constants';
 import { siteUrlFor, socialMetadata } from '@/lib/seo';
 
 import ExploreList from '../../ExploreList';
 
-export const revalidate = RevalidateOneHour * 6;
+export const revalidate = RevalidateHalfHour;
 
 export async function generateMetadata({ params }: { params: { locale: string; pageNum: string } }): Promise<Metadata> {
   const page = Number(params.pageNum);

@@ -6,7 +6,7 @@ import { ArrowUpRight, Pencil, Star } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
 import { getCategoryLabel } from '@/lib/category-labels';
-import { RevalidateOneHour } from '@/lib/constants';
+import { RevalidateHalfHour } from '@/lib/constants';
 import detailCopy from '@/lib/detail-copy';
 import { DetailSectionKey, parseDetailSections, SECTION_ANCHORS } from '@/lib/detail-sections';
 import { CONTACT_US_EMAIL } from '@/lib/env';
@@ -20,7 +20,7 @@ import MarkdownProse from '@/components/MarkdownProse';
 import WebNavCardList from '@/components/webNav/WebNavCardList';
 import { Link } from '@/app/navigation';
 
-export const revalidate = RevalidateOneHour;
+export const revalidate = RevalidateHalfHour;
 
 export async function generateMetadata({
   params: { locale, websiteName },

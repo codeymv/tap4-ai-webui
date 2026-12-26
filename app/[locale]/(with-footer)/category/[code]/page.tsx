@@ -7,7 +7,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { parseSort, parseTag, parseView, sortToOrder } from '@/lib/catalog';
 import { getCategoryLabel, localizeCategoryTitles } from '@/lib/category-labels';
-import { InfoPageSize, RevalidateOneHour } from '@/lib/constants';
+import { InfoPageSize, RevalidateHalfHour } from '@/lib/constants';
 import { buildFaqEntries } from '@/lib/faq';
 import {
   breadcrumbJsonLd,
@@ -21,7 +21,7 @@ import {
 
 import Content from './Content';
 
-export const revalidate = RevalidateOneHour * 6;
+export const revalidate = RevalidateHalfHour;
 
 export async function generateMetadata({ params }: { params: { code: string; locale: string } }): Promise<Metadata> {
   const [category, count] = await Promise.all([getCategory(params.code), countTools(params.code)]);

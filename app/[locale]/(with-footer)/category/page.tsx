@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
 import { getCategoryLabel } from '@/lib/category-labels';
-import { RevalidateOneHour } from '@/lib/constants';
+import { RevalidateHalfHour } from '@/lib/constants';
 import { buildFaqEntries } from '@/lib/faq';
 import {
   breadcrumbJsonLd,
@@ -22,7 +22,7 @@ import Faq from '@/components/Faq';
 import IntentLinks from '@/components/seo/IntentLinks';
 import { Link } from '@/app/navigation';
 
-export const revalidate = RevalidateOneHour * 6;
+export const revalidate = RevalidateHalfHour;
 
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
   const t = await getTranslations({ locale: params.locale, namespace: 'Metadata.categories' });

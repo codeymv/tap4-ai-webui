@@ -6,7 +6,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { parseSort, parseView, sortToOrder } from '@/lib/catalog';
 import { getCategoryLabel, localizeCategoryTitles } from '@/lib/category-labels';
-import { RevalidateOneHour } from '@/lib/constants';
+import { RevalidateHalfHour } from '@/lib/constants';
 import { buildFaqEntries } from '@/lib/faq';
 import {
   faqJsonLd,
@@ -44,7 +44,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   };
 }
 
-export const revalidate = RevalidateOneHour;
+export const revalidate = RevalidateHalfHour;
 
 export default async function Page({
   params: { locale },

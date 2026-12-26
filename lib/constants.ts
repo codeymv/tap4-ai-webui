@@ -17,6 +17,7 @@ export const NAV_LINKS = [
   },
 ];
 
+export const RevalidateHalfHour = 1800;
 export const RevalidateOneHour = 3600;
 export const RevalidateOneDay = 3600 * 24;
 export const RevalidateOneWeek = 3600 * 24 * 7;
