@@ -118,6 +118,14 @@ describe('submission publishing on D1', () => {
     );
     expect((await mocks.db.prepare('SELECT count(*) AS n FROM web_navigation').first()).n).toBe(1);
   });
+  it('preserves existing covers when a submission has no suitable image', async () => {
+    await mocks.db.prepare('INSERT INTO web_navigation(name,title,url,image_url,thumbnail_url) VALUES (?,?,?,?,?)')
+      .bind('existing', 'Old', 'https://example.com/', 'https://example.com/cover.png', 'https://example.com/thumb.png').run();
+    await mocks.db.prepare("INSERT INTO submit(id,url) VALUES (1,'https://example.com/')").run();
+    expect((await POST(request(1, 'https://example.com/'))).status).toBe(200);
+    expect(await mocks.db.prepare("SELECT image_url, thumbnail_url FROM web_navigation WHERE name='existing'").first())
+      .toEqual({ image_url: 'https://example.com/cover.png', thumbnail_url: 'https://example.com/thumb.png' });
+  });
   it('rejects ambiguous existing variants without publishing', async () => {
     await mocks.db.batch([
       mocks.db.prepare("INSERT INTO web_navigation(name,url) VALUES ('one','https://example.com')"),
