@@ -9,6 +9,8 @@ import { toast } from 'sonner';
 import { z } from 'zod';
 
 import { FORM_PLACEHOLDER } from '@/lib/constants';
+import type { SubmitBrowseItem } from '@/lib/submit-browse';
+import { trackSubmitBrowseEvent } from '@/lib/submit-browse-events';
 import { parseSubmitDraft, serializeSubmitDraft, SUBMIT_DRAFT_KEY } from '@/lib/submit-draft';
 import buildSubmissionBody from '@/lib/submit-payload';
 import { PRIMARY_BUTTON, SURFACE } from '@/lib/ui-styles';
@@ -26,6 +28,7 @@ import {
 } from '@/components/auth/one-tap-client';
 import useAuthStatus from '@/components/auth/useAuthStatus';
 import Spinning from '@/components/Spinning';
+import SubmitBrowseSteps from '@/components/submit/SubmitBrowseSteps';
 import { useRouter } from '@/app/navigation';
 
 const FormSchema = z.object({
@@ -56,10 +59,12 @@ function removeDraft() {
 }
 
 export default function SubmitForm({
+  browseItems,
   className,
   clientId,
   signedIn,
 }: {
+  browseItems: SubmitBrowseItem[];
   className?: string;
   clientId?: string;
   signedIn: boolean;
@@ -70,6 +75,7 @@ export default function SubmitForm({
 
   const [loading, setLoading] = useState(false);
   const [locallySignedIn, setLocallySignedIn] = useState(false);
+  const [browseCount, setBrowseCount] = useState(0);
   const { signedIn: clientSignedIn } = useAuthStatus();
   const isSignedIn = signedIn || locallySignedIn || clientSignedIn;
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -190,6 +196,10 @@ export default function SubmitForm({
   }, [clientId]);
 
   const onSubmit = async (values: FormValues) => {
+    trackSubmitBrowseEvent('submit_submit_with_browse_count', {
+      browse_count: browseCount,
+      browse_total: browseItems.length,
+    });
     writeDraft(values);
     setLoading(true);
     try {
@@ -242,6 +252,7 @@ export default function SubmitForm({
             )}
           />
         </div>
+        <SubmitBrowseSteps items={browseItems} onProgressChange={setBrowseCount} />
         <button className={cn(PRIMARY_BUTTON, 'w-full')} disabled={loading} type='submit'>
           {loading ? (
             <>

@@ -122,7 +122,11 @@
     "submitting": "Submitting…",
     "success": "Submitted",
     "email": "Email",
-    "updateHint": ""
+    "updateHint": "",
+    "browseTitle": "Browse recommended pages",
+    "browseSkip": "Skip",
+    "browseExpand": "Show steps",
+    "browseReady": "Ready to submit"
   },
   "Auth": {
     "signInTitle": "Sign in",

@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import { getAuthConfig } from '@/lib/auth/config';
 import getCurrentUser from '@/lib/auth/session';
 import { siteUrlFor, socialMetadata } from '@/lib/seo';
+import loadSubmitBrowseItems from '@/lib/submit-browse-loader';
 import Faq from '@/components/Faq';
 
 import SubmitForm from './SubmitForm';
@@ -27,16 +28,16 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   };
 }
 
-export default async function Page() {
+export default async function Page({ params: { locale } }: { params: { locale: string } }) {
   const t = await getTranslations('Submit');
   const config = getAuthConfig();
-  const user = await getCurrentUser();
+  const [user, browseItems] = await Promise.all([getCurrentUser(), loadSubmitBrowseItems(locale)]);
 
   return (
     <div className='mx-auto w-full max-w-pc'>
       <div className='flex flex-col items-center px-4 pt-10 lg:px-6 lg:pt-14'>
         <h1 className='text-3xl font-bold tracking-tight text-white'>{t('title')}</h1>
-        <SubmitForm clientId={config?.clientId} signedIn={Boolean(user)} />
+        <SubmitForm browseItems={browseItems} clientId={config?.clientId} signedIn={Boolean(user)} />
       </div>
       <Faq />
     </div>
