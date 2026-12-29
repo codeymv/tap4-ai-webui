@@ -10,6 +10,7 @@ import './globals.css';
 import { BASE_URL } from '@/lib/env';
 import { SITE_NAME } from '@/lib/seo';
 import GoogleAdScript from '@/components/ad/GoogleAdScript';
+import AnalyticsTracker from '@/components/analytics/AnalyticsTracker';
 import ClarityScript from '@/components/analytics/ClarityScript';
 import SeoScript from '@/components/seo/SeoScript';
 
@@ -68,6 +69,7 @@ export default function RootLayout({
           {children}
         </NextIntlClientProvider>
         <SeoScript />
+        <AnalyticsTracker />
       </body>
     </html>
   );

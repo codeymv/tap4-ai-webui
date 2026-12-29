@@ -16,7 +16,14 @@ export function TagItem({ children, className }: { children: React.ReactNode; cl
 
 export function TagLink({ name, href }: { name: string; href: string }) {
   return (
-    <Link href={href} title={name}>
+    <Link
+      href={href}
+      title={name}
+      data-analytics-type='catalog_control'
+      data-analytics-location='category_tag'
+      data-control-type='category'
+      data-control-value={name}
+    >
       <TagItem>{name}</TagItem>
     </Link>
   );
