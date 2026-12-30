@@ -56,16 +56,13 @@ export function buildSubmitBrowseItems(input: {
   categorySource
     .filter((category) => Boolean(category.name?.trim()))
     .forEach((category) =>
-      categoryMap.set(
-        `/category/${encodeURIComponent(category.name)}`,
-        getCategoryLabel(category.name, category.title, locale),
-      ),
+      categoryMap.set(`/category/${category.name}`, getCategoryLabel(category.name, category.title, locale)),
     );
 
   const intentLocale = getIntentLocale(locale);
   const intentMap = new Map<string, string>();
   intentPages.forEach((page) => {
-    if (categoryMap.has(`/category/${encodeURIComponent(page.category)}`)) {
+    if (categoryMap.has(`/category/${page.category}`)) {
       intentMap.set(`/best/${page.slug}`, page.labels[intentLocale] || page.labels.en);
     }
   });

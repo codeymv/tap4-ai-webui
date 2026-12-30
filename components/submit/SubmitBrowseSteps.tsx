@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
@@ -20,9 +20,15 @@ export default function SubmitBrowseSteps({
   const t = useTranslations('Submit');
   const [visited, setVisited] = useState<string[]>([]);
   const [collapsed, setCollapsed] = useState(false);
+  const visitedRef = useRef<string[]>([]);
+  const viewedKeyRef = useRef('');
 
   useEffect(() => {
-    if (items.length) trackSubmitBrowseEvent('submit_browse_view', { item_count: items.length });
+    const key = items.map((item) => item.href).join('|');
+    if (items.length && key !== viewedKeyRef.current) {
+      viewedKeyRef.current = key;
+      trackSubmitBrowseEvent('submit_browse_view', { item_count: items.length });
+    }
   }, [items]);
 
   if (!items.length) return null;
@@ -31,15 +37,16 @@ export default function SubmitBrowseSteps({
   const complete = doneCount === items.length;
 
   const handleClick = (item: SubmitBrowseItem) => {
-    const isNew = !visited.includes(item.href);
-    const nextCount = isNew ? doneCount + 1 : doneCount;
+    const isNew = !visitedRef.current.includes(item.href);
+    const nextVisited = isNew ? [...visitedRef.current, item.href] : visitedRef.current;
     if (isNew) {
-      setVisited([...visited, item.href]);
-      onProgressChange(nextCount);
+      visitedRef.current = nextVisited;
+      setVisited(nextVisited);
+      onProgressChange(nextVisited.length);
     }
     trackSubmitBrowseEvent('submit_browse_click', { page_type: item.type, position: item.position });
-    if (isNew && nextCount === items.length) {
-      trackSubmitBrowseEvent('submit_browse_complete', { browse_count: nextCount });
+    if (isNew && nextVisited.length === items.length) {
+      trackSubmitBrowseEvent('submit_browse_complete', { browse_count: nextVisited.length });
       toast.success(t('browseReady'), { position: 'top-center' });
     }
   };
@@ -58,7 +65,14 @@ export default function SubmitBrowseSteps({
           {collapsed ? t('browseExpand') : t('browseSkip')}
         </button>
       </div>
-      <div className='h-1 w-full overflow-hidden rounded-full bg-white/[0.08]'>
+      <div
+        aria-label={t('browseTitle')}
+        aria-valuemax={items.length}
+        aria-valuemin={0}
+        aria-valuenow={doneCount}
+        className='h-1 w-full overflow-hidden rounded-full bg-white/[0.08]'
+        role='progressbar'
+      >
         <div
           className='h-full rounded-full bg-brand transition-[width] duration-200'
           style={{ width: `${(doneCount / items.length) * 100}%` }}
