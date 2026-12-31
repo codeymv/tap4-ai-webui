@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
+import { trackEvent } from '@/lib/analytics/track';
 import { PRIMARY_BUTTON } from '@/lib/ui-styles';
 import { cn } from '@/lib/utils';
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
@@ -43,6 +44,7 @@ export default function SearchForm({
       return;
     }
     setSubmitting(true);
+    trackEvent('search_query', { search_term_length: query.length, destination_path: '/query' });
     router.push(`/query/${encodeURIComponent(query)}`);
   };
 

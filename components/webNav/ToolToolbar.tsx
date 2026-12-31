@@ -45,6 +45,10 @@ export default function ToolToolbar({
           <Link
             aria-current={sort === option.value ? 'true' : undefined}
             className={itemClassName(sort === option.value)}
+            data-analytics-type='catalog_control'
+            data-analytics-location='catalog_control'
+            data-control-type='sort'
+            data-control-value={option.value}
             href={buildCatalogHref(firstPagePath, { sort: option.value, view, tag })}
             key={option.value}
           >
@@ -57,6 +61,10 @@ export default function ToolToolbar({
           <Link
             aria-current={view === option.value ? 'true' : undefined}
             className={itemClassName(view === option.value)}
+            data-analytics-type='catalog_control'
+            data-analytics-location='catalog_control'
+            data-control-type='view'
+            data-control-value={option.value}
             href={buildCatalogHref(currentPath, { sort, view: option.value, tag })}
             key={option.value}
           >
