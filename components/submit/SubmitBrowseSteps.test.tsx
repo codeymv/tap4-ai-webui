@@ -25,7 +25,7 @@ function render(itemList: SubmitBrowseItem[]) {
 }
 
 describe('SubmitBrowseSteps', () => {
-  it('renders five new-tab links with progressbar semantics and a skip control', () => {
+  it('renders five new-tab links with progressbar semantics and no skip control', () => {
     const html = render(items);
     expect(html).toContain('Browse recommended pages (0/5)');
     expect(html).toContain('role="progressbar"');
@@ -33,7 +33,8 @@ describe('SubmitBrowseSteps', () => {
     expect(html).toContain('aria-valuemax="5"');
     expect(html.match(/target="_blank"/g)).toHaveLength(5);
     expect(html.match(/rel="noopener noreferrer"/g)).toHaveLength(5);
-    expect(html).toContain('Skip');
+    expect(html).not.toContain('Skip');
+    expect(html).not.toContain('<button');
     expect(html).not.toContain('Ready to submit');
   });
 
