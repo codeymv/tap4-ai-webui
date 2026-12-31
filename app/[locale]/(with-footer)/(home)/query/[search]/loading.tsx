@@ -4,10 +4,7 @@ function LoadingItem() {
 
 function LoadingCard() {
   return (
-    <div
-      role='status'
-      className='flex h-[210px] animate-pulse flex-col gap-3 rounded-xl bg-[#2C2D36] p-1 shadow lg:h-[343px]'
-    >
+    <div role='status' className='flex h-[210px] animate-pulse flex-col gap-3 rounded-xl bg-[#2C2D36] p-1 lg:h-[343px]'>
       <div className='mb-4 flex aspect-[310/174] h-auto w-full items-center justify-center rounded-xl bg-gray-500' />
       <div className='flex flex-col gap-2 px-[6px]'>
         <div className='mb-2 h-4 w-24 rounded-lg bg-gray-500' />

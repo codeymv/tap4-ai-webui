@@ -5,7 +5,7 @@ export function TagItem({ children, className }: { children: React.ReactNode; cl
   return (
     <span
       className={cn(
-        'inline-flex h-9 items-center justify-center whitespace-nowrap rounded-lg border border-white/[0.08] bg-white/[0.02] px-3.5 text-xs font-medium text-white/65 transition-colors hover:text-white',
+        'inline-flex h-9 items-center justify-center whitespace-nowrap rounded-lg px-3 text-sm font-medium text-white/65 transition-colors hover:bg-white/[0.06] hover:text-white',
         className,
       )}
     >

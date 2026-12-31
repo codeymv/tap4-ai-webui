@@ -44,6 +44,7 @@ describe('English routing', () => {
     ['/en/sign-in', '/sign-in'],
     ['/tw/account', '/account'],
     ['/jp/dashboard', '/dashboard'],
+    ['/en/query/tool.io/page/2', '/query/tool.io/page/2'],
   ])('retires %s in one hop', (path, target) => {
     const response = visit(path);
     expect(response.status).toBe(308);
@@ -59,11 +60,18 @@ describe('English routing', () => {
 it('matches dotted public paths after Next compiles the matcher and skips non-page requests', () => {
   const matchers = getMiddlewareMatchers(config.matcher, {});
   const matches = (path: string) => matchers.some(({ regexp }) => new RegExp(regexp).test(path));
-  ['/ai/example.com', '/jp/ai/example.com', '/cn/query/tool.io', '/fr/', '/sign-in', '/dashboard', '/account'].forEach(
-    (path) => {
-      expect(matches(path)).toBe(true);
-    },
-  );
+  [
+    '/ai/example.com',
+    '/jp/ai/example.com',
+    '/cn/query/tool.io',
+    '/cn/query/tool.io/page/2',
+    '/fr/',
+    '/sign-in',
+    '/dashboard',
+    '/account',
+  ].forEach((path) => {
+    expect(matches(path)).toBe(true);
+  });
   ['/api/submit', '/_next/static/app.js', '/sitemap.xml', '/robots.txt', '/images/logo.svg'].forEach((path) => {
     expect(matches(path)).toBe(false);
   });
@@ -73,6 +81,7 @@ it.each([
   ['/ai/example.com/', '/ai/example.com'],
   ['/jp/ai/example.com/', '/ai/example.com'],
   ['/cn/query/tool.io/', '/query/tool.io'],
+  ['/jp/query/Overview/page/2/', '/query/Overview/page/2'],
   ['/cn/', '/'],
 ])('redirects %s directly to its final URL with the original query', (path, target) => {
   const matchers = getMiddlewareMatchers(config.matcher, {});

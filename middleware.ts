@@ -4,7 +4,7 @@ import intlMiddleware from './middlewares/intlMiddleware';
 
 const localePrefix = /^\/(?:en|jp|de|es|fr|pt|ru|cn|tw)(?=\/|$)/;
 const publicPage =
-  /^\/(?:ai\/[^/]+|best\/[^/]+|query\/[^/]+|category(?:\/[^/]+(?:\/page\/\d+)?)?|explore(?:\/page\/\d+)?|submit|sign-in|dashboard|account|startup|editorial-methodology|terms-of-service|privacy-policy)?$/;
+  /^\/(?:ai\/[^/]+|best\/[^/]+|query\/[^/]+(?:\/page\/\d+)?|category(?:\/[^/]+(?:\/page\/\d+)?)?|explore(?:\/page\/\d+)?|submit|sign-in|dashboard|account|startup|editorial-methodology|terms-of-service|privacy-policy)?$/;
 
 export default function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -30,5 +30,8 @@ export default function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!api/|api$|_next/|.*\\..*).*)', '/((?:(?:en|jp|de|es|fr|pt|ru|cn|tw)/)?(?:ai|query)/[^/]+/?)'],
+  matcher: [
+    '/((?!api/|api$|_next/|.*\\..*).*)',
+    '/((?:(?:en|jp|de|es|fr|pt|ru|cn|tw)/)?(?:ai|query)/[^/]+(?:/page/\\d+)?/?)',
+  ],
 };

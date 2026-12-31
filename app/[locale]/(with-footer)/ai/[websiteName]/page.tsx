@@ -10,7 +10,7 @@ import { RevalidateHalfHour } from '@/lib/constants';
 import detailCopy from '@/lib/detail-copy';
 import { DetailSectionKey, parseDetailSections, SECTION_ANCHORS } from '@/lib/detail-sections';
 import { CONTACT_US_EMAIL } from '@/lib/env';
-import { getIntentLocale } from '@/lib/intent-pages';
+import { getIntentLocale, intentPages } from '@/lib/intent-pages';
 import decodeRouteParam from '@/lib/route-param';
 import { breadcrumbJsonLd, jsonLdGraph, organizationJsonLd, safeJsonLd, siteUrlFor, socialMetadata } from '@/lib/seo';
 import toolPath from '@/lib/tool-path';
@@ -54,10 +54,16 @@ export default async function Page({
 }) {
   const t = await getTranslations({ locale, namespace: 'Startup.detail' });
   const catalogT = await getTranslations({ locale, namespace: 'Catalog' });
+  const homeT = await getTranslations({ locale, namespace: 'Home' });
   const data = await getToolByName(decodeRouteParam(websiteName));
   if (!data) notFound();
 
-  const [similarTools, category] = await Promise.all([
+  const tags =
+    data.tag_name
+      ?.split(',')
+      .map((tag) => tag.trim())
+      .filter(Boolean) || [];
+  const [similarTools, category, ...taggedLists] = await Promise.all([
     listTools({
       category: data.category_name,
       excludeId: data.id,
@@ -65,15 +71,26 @@ export default async function Page({
       order: 'collection_time_desc',
     }),
     getCategory(data.category_name),
+    ...tags.slice(0, 2).map((tag) =>
+      listTools({
+        tag,
+        excludeId: data.id,
+        excludeCategory: data.category_name,
+        limit: 4,
+        order: 'rating_desc',
+      }),
+    ),
   ]);
+  const seenToolIds = new Set((similarTools || []).map((tool) => tool.id));
+  const taggedTools = (taggedLists.find((list) => list.length > 0) || []).filter((tool) => !seenToolIds.has(tool.id));
+  const relatedCategories = new Set([data.category_name, ...taggedTools.map((tool) => tool.category_name)]);
+  const intentLocale = getIntentLocale(locale);
+  const relatedIntents = intentPages
+    .filter(({ category: intentCategory }) => relatedCategories.has(intentCategory))
+    .slice(0, 4);
   const categoryTitle = getCategoryLabel(data.category_name, category?.title, locale);
   const categoryTitles = { [data.category_name]: categoryTitle };
-  const copy = detailCopy[getIntentLocale(locale)];
-  const tags =
-    data.tag_name
-      ?.split(',')
-      .map((tag) => tag.trim())
-      .filter(Boolean) || [];
+  const copy = detailCopy[intentLocale];
   const dateLocales: Record<string, string> = { jp: 'ja-JP', cn: 'zh-CN', tw: 'zh-TW' };
   const dateLocale = dateLocales[locale] || locale;
   const catalogDate = data.collection_time
@@ -126,6 +143,8 @@ export default async function Page({
       label: sectionTitles[section.key],
     })),
     ...(similarTools?.length ? [{ id: 'alternatives', label: catalogT('alternatives') }] : []),
+    ...(taggedTools.length ? [{ id: 'related-tags', label: catalogT('tags') }] : []),
+    ...(relatedIntents.length ? [{ id: 'related-guides', label: homeT('bestGuides') }] : []),
   ];
   const updateHref = '/submit';
 
@@ -148,51 +167,49 @@ export default async function Page({
       </nav>
 
       <section className='px-4 pt-6 lg:px-6 lg:pt-8'>
-        <div className='rounded-xl border border-white/[0.08] bg-white/[0.02] p-5 lg:p-8'>
-          <div className='flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between'>
-            <div className='flex min-w-0 flex-1 flex-col'>
-              <div className='flex flex-wrap items-center gap-2'>
-                <Link
-                  href={`/category/${data.category_name}`}
-                  className='rounded-lg border border-white/[0.08] px-2.5 py-1 text-xs text-white/65 transition-colors hover:bg-brand/25'
+        <div className='flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between'>
+          <div className='flex min-w-0 flex-1 flex-col'>
+            <div className='flex flex-wrap items-center gap-3'>
+              <Link
+                href={`/category/${data.category_name}`}
+                className='inline-flex h-8 items-center rounded-lg px-3 text-xs font-medium text-white/65 transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50'
+              >
+                {categoryTitle}
+              </Link>
+              {data.star_rating > 0 && (
+                <span
+                  className='inline-flex items-center gap-1 text-xs font-medium text-white/70'
+                  title={`${copy.rating}: ${data.star_rating} / 5`}
                 >
-                  {categoryTitle}
-                </Link>
-                {data.star_rating > 0 && (
-                  <span
-                    className='inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-white/70'
-                    title={`${copy.rating}: ${data.star_rating} / 5`}
-                  >
-                    <Star className='size-3.5 fill-amber-400 text-amber-400' aria-hidden='true' />
-                    {copy.rating} {data.star_rating}
-                  </span>
-                )}
-              </div>
-              <h1 className='mt-4 text-balance text-3xl font-bold tracking-tight lg:text-5xl'>{data.title}</h1>
-              <p className='mt-4 max-w-2xl text-sm leading-7 text-white/60 lg:text-base'>{data.content}</p>
-              <div className='mt-6 flex flex-wrap items-center gap-3'>
-                <a href={data.url} target='_blank' rel='nofollow noreferrer' className={PRIMARY_BUTTON}>
-                  {t('visitWebsite')}
-                  <ArrowUpRight className='size-4' aria-hidden='true' />
-                </a>
-                <Link href={updateHref} className={SECONDARY_BUTTON}>
-                  <Pencil className='size-4' aria-hidden='true' />
-                  {catalogT('updateTool')}
-                </Link>
-                {catalogDate && (
-                  <span className='text-xs text-white/60'>
-                    {copy.checked}: {catalogDate}
-                  </span>
-                )}
-              </div>
+                  <Star className='size-3.5 fill-amber-400 text-amber-400' aria-hidden='true' />
+                  {copy.rating} {data.star_rating}
+                </span>
+              )}
             </div>
-            <div className='relative block w-full shrink-0 lg:w-[430px]'>
-              <CoverImage
-                title={data.title}
-                src={data.thumbnail_url || ''}
-                className='aspect-[16/10] w-full rounded-xl border border-white/10'
-              />
+            <h1 className='mt-4 text-balance text-3xl font-bold tracking-tight lg:text-5xl'>{data.title}</h1>
+            <p className='mt-4 max-w-2xl text-sm leading-7 text-white/60 lg:text-base'>{data.content}</p>
+            <div className='mt-6 flex flex-wrap items-center gap-3'>
+              <a href={data.url} target='_blank' rel='nofollow noreferrer' className={PRIMARY_BUTTON}>
+                {t('visitWebsite')}
+                <ArrowUpRight className='size-4' aria-hidden='true' />
+              </a>
+              <Link href={updateHref} className={SECONDARY_BUTTON}>
+                <Pencil className='size-4' aria-hidden='true' />
+                {catalogT('updateTool')}
+              </Link>
+              {catalogDate && (
+                <span className='text-xs text-white/60'>
+                  {copy.checked}: {catalogDate}
+                </span>
+              )}
             </div>
+          </div>
+          <div className='relative block w-full shrink-0 lg:w-[430px]'>
+            <CoverImage
+              title={data.title}
+              src={data.thumbnail_url || ''}
+              className='aspect-[16/10] w-full rounded-xl border border-white/10'
+            />
           </div>
         </div>
       </section>
@@ -241,13 +258,45 @@ export default async function Page({
       )}
 
       {!!similarTools?.length && (
-        <section id='alternatives' className='scroll-mt-32 px-4 lg:px-6' aria-labelledby='alternatives-heading'>
+        <section id='alternatives' className='mt-12 scroll-mt-32 px-4 lg:px-6' aria-labelledby='alternatives-heading'>
           <h2 id='alternatives-heading' className='text-xl font-bold text-white'>
             {catalogT('alternatives')}
           </h2>
           <div className='mt-5'>
             <WebNavCardList dataList={similarTools} categoryTitles={categoryTitles} />
           </div>
+        </section>
+      )}
+      {taggedTools.length > 0 && (
+        <section id='related-tags' className='mt-12 scroll-mt-32 px-4 lg:px-6' aria-labelledby='related-tags-heading'>
+          <h2 id='related-tags-heading' className='text-xl font-bold text-white'>
+            {catalogT('tags')}
+          </h2>
+          <div className='mt-5'>
+            <WebNavCardList dataList={taggedTools} />
+          </div>
+        </section>
+      )}
+      {relatedIntents.length > 0 && (
+        <section
+          id='related-guides'
+          className='mt-12 scroll-mt-32 px-4 lg:px-6'
+          aria-labelledby='related-guides-heading'
+        >
+          <h2 id='related-guides-heading' className='text-xl font-bold text-white'>
+            {homeT('bestGuides')}
+          </h2>
+          <nav className='mt-5 flex flex-wrap gap-2'>
+            {relatedIntents.map((intent) => (
+              <Link
+                className='inline-flex h-9 items-center rounded-lg px-3.5 text-sm font-medium text-white/70 transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50'
+                href={`/best/${intent.slug}`}
+                key={intent.slug}
+              >
+                {intent.labels[intentLocale]}
+              </Link>
+            ))}
+          </nav>
         </section>
       )}
       {reportHref && (

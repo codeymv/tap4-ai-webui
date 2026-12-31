@@ -23,6 +23,7 @@ export type CatalogSummary = {
 
 type ToolListOptions = {
   category?: string;
+  excludeCategory?: string;
   excludeId?: number;
   limit?: number;
   offset?: number;
@@ -168,6 +169,10 @@ async function fetchListTools(options: ToolListOptions): Promise<WebNavigation[]
     conditions.push('id != ?');
     values.push(options.excludeId);
   }
+  if (options.excludeCategory) {
+    conditions.push("COALESCE(category_name, '') != ?");
+    values.push(options.excludeCategory);
+  }
   if (options.searchDetail !== undefined) {
     conditions.push("LOWER(COALESCE(detail, '')) LIKE LOWER(?) ESCAPE '\\'");
     values.push(`%${options.searchDetail.replace(/[\\%_]/g, '\\$&')}%`);
@@ -197,6 +202,23 @@ const cachedListTools = unstable_cache(fetchListTools, ['catalog:list-tools'], {
 
 export async function listTools(options: ToolListOptions = {}): Promise<WebNavigation[]> {
   return cachedListTools(options);
+}
+
+async function fetchSearchCount(search: string): Promise<number> {
+  const row = await getDatabase()
+    .prepare("SELECT COUNT(*) AS count FROM web_navigation WHERE LOWER(COALESCE(detail, '')) LIKE LOWER(?) ESCAPE '\\'")
+    .bind(`%${search.replace(/[\\%_]/g, '\\$&')}%`)
+    .first<{ count: number }>();
+  return Number(row?.count || 0);
+}
+
+const cachedSearchCount = unstable_cache(fetchSearchCount, ['catalog:search-count'], {
+  revalidate: CATALOG_COUNT_TTL_SECONDS,
+  tags: [CATALOG_CACHE_TAG],
+});
+
+export async function countSearchTools(search: string): Promise<number> {
+  return cachedSearchCount(search);
 }
 
 async function fetchCategoryTags(

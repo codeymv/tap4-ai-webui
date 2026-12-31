@@ -32,6 +32,7 @@ export default function Content({
   tags = [],
   relatedCategories = [],
   sidebarTools = [],
+  popularQueries = [],
 }: {
   headerTitle: string;
   navigationList: WebNavigation[];
@@ -46,12 +47,17 @@ export default function Content({
   tags?: { name: string; count: number }[];
   relatedCategories?: CategoryWithCount[];
   sidebarTools?: WebNavigation[];
+  popularQueries?: string[];
 }) {
   const t = useTranslations('Category');
   const catalogT = useTranslations('Catalog');
   const locale = getIntentLocale(useLocale());
   const categoryCode = route.split('/').filter(Boolean).at(-1) || '';
-  const relatedIntents = intentPages.filter(({ category }) => category === categoryCode);
+  const relatedIntents = intentPages.filter(({ category }) => category === categoryCode).slice(0, 4);
+  const relatedSearches = [
+    ...relatedIntents.map((intent) => ({ href: `/best/${intent.slug}`, label: intent.labels[locale] })),
+    ...popularQueries.map((query) => ({ href: `/query/${encodeURIComponent(query)}`, label: query })),
+  ];
   const currentPath = currentPage > 1 ? `${route}/page/${currentPage}` : route;
   const normalizedActiveTag = activeTag?.toLowerCase();
   const tagOptions =
@@ -87,18 +93,16 @@ export default function Content({
             </div>
           </div>
         </div>
-        {relatedIntents.length > 0 && (
+        {relatedSearches.length > 0 && (
           <nav className='flex flex-wrap items-center gap-2' aria-label={t('relatedGuides')}>
-            <span className='mr-1 text-xs font-medium uppercase tracking-wider text-white/60'>
-              {t('relatedGuides')}
-            </span>
-            {relatedIntents.map((intent) => (
+            <span className='mr-1 text-xs font-medium text-white/60'>{t('relatedGuides')}</span>
+            {relatedSearches.map((item) => (
               <Link
-                key={intent.slug}
-                href={`/best/${intent.slug}`}
-                className='text-xs text-white/60 transition-colors hover:text-white'
+                key={item.href}
+                href={item.href}
+                className='inline-flex h-8 max-w-full items-center rounded-lg px-3 text-xs text-white/65 transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50'
               >
-                {intent.labels[locale]}
+                <span className='truncate'>{item.label}</span>
               </Link>
             ))}
           </nav>

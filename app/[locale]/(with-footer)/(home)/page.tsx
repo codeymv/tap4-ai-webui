@@ -4,7 +4,7 @@ import { getCatalogSummary, listTools } from '@/db/queries';
 import { ArrowRight, Star } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
-import { parseSort, parseView, sortToOrder } from '@/lib/catalog';
+import { buildCatalogHref, parseSort, parseView, sortToOrder } from '@/lib/catalog';
 import { getCategoryLabel, localizeCategoryTitles } from '@/lib/category-labels';
 import { RevalidateHalfHour } from '@/lib/constants';
 import { buildFaqEntries } from '@/lib/faq';
@@ -65,9 +65,10 @@ export default async function Page({
     listTools({ limit: 5, order: 'rating_desc' }),
   ]);
 
-  const categories = summary.categories || [];
+  const categories = [...(summary.categories || [])].sort((a, b) => b.tool_count - a.tool_count);
   const tools = navigationList || [];
   const categoryTitles = localizeCategoryTitles(categories, locale);
+  const morePages = [2, 3, 4].filter((page) => (page - 1) * 12 < summary.totalTools);
   const faqEntries = buildFaqEntries((key) => faqT(key));
   const jsonLd = jsonLdGraph([websiteJsonLd(t('subTitle')), organizationJsonLd(), faqJsonLd(faqEntries)]);
 
@@ -78,16 +79,6 @@ export default async function Page({
         <div className='mx-auto flex max-w-3xl flex-col items-center text-center'>
           <h1 className='text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl'>{t('title')}</h1>
           <SearchForm size='lg' className='mt-6 max-w-2xl' />
-          {categories.length > 0 && (
-            <TagList
-              className='mt-5'
-              data={categories.slice(0, 8).map((item) => ({
-                id: String(item.id),
-                name: getCategoryLabel(item.name, item.title, locale),
-                href: `/category/${item.name}`,
-              }))}
-            />
-          )}
         </div>
       </section>
 
@@ -104,11 +95,39 @@ export default async function Page({
             <div className='mt-5'>
               <WebNavCardList categoryTitles={categoryTitles} dataList={tools} view={view} />
             </div>
-            <div className='mt-8 flex justify-center'>
-              <Link className={PRIMARY_BUTTON} href='/explore'>
+            {categories.length > 0 && (
+              <section className='mt-12' aria-label={catalogT('browseCategories')}>
+                <div className='flex items-center justify-between gap-3'>
+                  <h2 className='text-lg font-semibold text-white'>{catalogT('browseCategories')}</h2>
+                  <Link className='text-sm text-white/60 transition-colors hover:text-white' href='/category'>
+                    {catalogT('viewAllCategories')}
+                  </Link>
+                </div>
+                <TagList
+                  className='mt-4 flex-wrap lg:justify-start'
+                  data={categories.slice(0, 12).map((item) => ({
+                    id: String(item.id),
+                    name: getCategoryLabel(item.name, item.title, locale),
+                    href: `/category/${item.name}`,
+                  }))}
+                />
+              </section>
+            )}
+            <div className='mt-10 flex flex-wrap items-center justify-center gap-3'>
+              <Link className={PRIMARY_BUTTON} href={buildCatalogHref('/explore', { sort, view })}>
                 {t('exploreMore')}
                 <ArrowRight className='size-4' aria-hidden='true' />
               </Link>
+              {morePages.map((page) => (
+                <Link
+                  aria-label={`Page ${page}`}
+                  className={`${SECONDARY_BUTTON} w-11 px-0`}
+                  href={buildCatalogHref(`/explore/page/${page}`, { sort, view })}
+                  key={page}
+                >
+                  {page}
+                </Link>
+              ))}
             </div>
           </section>
 
@@ -144,7 +163,7 @@ export default async function Page({
             <div className='mt-8'>
               <h2 className='text-sm font-semibold text-white'>{t('bestGuides')}</h2>
               <IntentLinks className='mt-3 flex-col items-start gap-2' limit={8} locale={locale} />
-              <Link className={`${SECONDARY_BUTTON} mt-4 h-9 text-xs`} href='/submit'>
+              <Link className={`${SECONDARY_BUTTON} mt-4 w-full`} href='/submit'>
                 {catalogT('submitAction')}
               </Link>
             </div>

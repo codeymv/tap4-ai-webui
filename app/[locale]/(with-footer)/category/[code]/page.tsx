@@ -113,6 +113,7 @@ export default async function Page({
         tags={tags}
         relatedCategories={relatedCategories}
         sidebarTools={sidebarTools}
+        popularQueries={(sidebarTools || []).slice(0, 4).map((tool) => tool.title)}
       />
     </>
   );

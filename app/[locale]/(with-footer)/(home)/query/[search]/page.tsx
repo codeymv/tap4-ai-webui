@@ -1,19 +1,12 @@
-import { Suspense } from 'react';
 import { Metadata } from 'next';
-import nextDynamic from 'next/dynamic';
-import { listCategories, listTools } from '@/db/queries';
+import { listTools } from '@/db/queries';
 import { getTranslations } from 'next-intl/server';
 
+import { InfoPageSize } from '@/lib/constants';
 import decodeRouteParam from '@/lib/route-param';
 import { siteUrlFor } from '@/lib/seo';
-import Empty from '@/components/Empty';
-import Faq from '@/components/Faq';
-import WebNavCardList from '@/components/webNav/WebNavCardList';
 
-import { TagList } from '../../Tag';
-import Loading from './loading';
-
-const ScrollToTop = nextDynamic(() => import('@/components/page/ScrollToTop'), { ssr: false });
+import Results from './Results';
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
   const t = await getTranslations({
@@ -32,46 +25,9 @@ export async function generateMetadata({ params: { locale } }: { params: { local
 
 export const dynamic = 'force-dynamic';
 
-export default async function Page({ params }: { params: { search?: string } }) {
-  const t = await getTranslations('Home');
-  const [categoryList, dataList] = await Promise.all([
-    listCategories(),
-    listTools({ searchDetail: decodeRouteParam(params?.search), order: 'id_desc' }),
-  ]);
-  const categoryTitles = Object.fromEntries((categoryList || []).map((item) => [item.name, item.title]));
+export default async function Page({ params }: { params: { locale: string; search?: string } }) {
+  const query = decodeRouteParam(params?.search);
+  const dataList = query ? await listTools({ searchDetail: query, limit: InfoPageSize, order: 'id_desc' }) : [];
 
-  return (
-    <Suspense fallback={<Loading />}>
-      <div className='mt-8'>
-        {params?.search && (
-          <TagList
-            data={categoryList!.map((item) => ({
-              id: String(item.id),
-              name: item.title,
-              href: `/category/${item.name}`,
-            }))}
-          />
-        )}
-      </div>
-      <section className='mt-8 flex flex-col gap-6 pb-6'>
-        {dataList && !!dataList.length && params?.search ? (
-          <>
-            <h2 className='text-left text-xl font-bold tracking-tight text-white lg:text-2xl'>
-              {t('result')}
-              <span className='ml-2 text-sm font-normal text-white/60'>({dataList.length})</span>
-            </h2>
-            <WebNavCardList dataList={dataList!} categoryTitles={categoryTitles} />
-          </>
-        ) : (
-          <div className='rounded-xl border border-white/[0.08] bg-white/[0.02] py-16'>
-            <Empty title={t('empty')} />
-          </div>
-        )}
-      </section>
-      <div className='border-t border-white/[0.06]'>
-        <Faq />
-      </div>
-      <ScrollToTop />
-    </Suspense>
-  );
+  return <Results locale={params.locale} query={query} currentPage={1} dataList={dataList} />;
 }
