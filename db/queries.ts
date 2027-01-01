@@ -3,6 +3,7 @@ import 'server-only';
 import { unstable_cache } from 'next/cache';
 
 import { CATALOG_CACHE_TAG } from '../lib/catalog-cache';
+import { withCatalogMemoryCache } from '../lib/catalog-memory-cache';
 import getDatabase from './d1';
 import type { NavigationCategory, WebNavigation } from './types';
 
@@ -35,6 +36,7 @@ const CATALOG_SUMMARY_TTL_SECONDS = 1800;
 const CATALOG_LIST_TTL_SECONDS = 600;
 const CATALOG_COUNT_TTL_SECONDS = 300;
 const CATALOG_TAGS_TTL_SECONDS = 600;
+const MEMORY_TTL_MS = 60_000;
 
 function normalizeTagKey(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9\u00c0-\uffff]+/g, '');
@@ -62,7 +64,7 @@ const cachedListCategories = unstable_cache(fetchCategories, ['catalog:list-cate
 });
 
 export async function listCategories(): Promise<NavigationCategory[]> {
-  return cachedListCategories();
+  return withCatalogMemoryCache('listCategories', MEMORY_TTL_MS, cachedListCategories);
 }
 
 async function fetchCatalogSummary(): Promise<CatalogSummary> {
@@ -114,7 +116,7 @@ const cachedCatalogSummary = unstable_cache(fetchCatalogSummary, ['catalog:summa
 });
 
 export async function getCatalogSummary(): Promise<CatalogSummary> {
-  return cachedCatalogSummary();
+  return withCatalogMemoryCache('getCatalogSummary', MEMORY_TTL_MS, cachedCatalogSummary);
 }
 
 async function fetchCategory(name: string): Promise<NavigationCategory | null> {
@@ -130,7 +132,7 @@ const cachedGetCategory = unstable_cache(fetchCategory, ['catalog:get-category']
 });
 
 export async function getCategory(name: string): Promise<NavigationCategory | null> {
-  return cachedGetCategory(name);
+  return withCatalogMemoryCache(`getCategory:${name}`, MEMORY_TTL_MS, () => cachedGetCategory(name));
 }
 
 async function fetchCountTools(category: string | null, tag: string | null): Promise<number> {
@@ -154,7 +156,8 @@ const cachedCountTools = unstable_cache(fetchCountTools, ['catalog:count-tools']
 });
 
 export async function countTools(category?: string, tag?: string): Promise<number> {
-  return cachedCountTools(category ?? null, tag ?? null);
+  const key = `countTools:${category ?? ''}:${tag ?? ''}`;
+  return withCatalogMemoryCache(key, MEMORY_TTL_MS, () => cachedCountTools(category ?? null, tag ?? null));
 }
 
 async function fetchListTools(options: ToolListOptions): Promise<WebNavigation[]> {
@@ -196,7 +199,8 @@ const cachedListTools = unstable_cache(fetchListTools, ['catalog:list-tools'], {
 });
 
 export async function listTools(options: ToolListOptions = {}): Promise<WebNavigation[]> {
-  return cachedListTools(options);
+  const key = `listTools:${JSON.stringify(options)}`;
+  return withCatalogMemoryCache(key, MEMORY_TTL_MS, () => cachedListTools(options));
 }
 
 async function fetchCategoryTags(
@@ -241,7 +245,8 @@ export async function listCategoryTags(
   category: string,
   excludeLabels: string[] = [],
 ): Promise<{ name: string; count: number }[]> {
-  return cachedListCategoryTags(category, excludeLabels);
+  const key = `listCategoryTags:${category}:${excludeLabels.join('|')}`;
+  return withCatalogMemoryCache(key, MEMORY_TTL_MS, () => cachedListCategoryTags(category, excludeLabels));
 }
 
 export async function getToolByName(name: string): Promise<WebNavigation | null> {

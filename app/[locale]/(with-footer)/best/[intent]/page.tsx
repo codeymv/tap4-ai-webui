@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getCategory, listTools } from '@/db/queries';
 
 import { getCategoryLabel } from '@/lib/category-labels';
+import { RevalidateHalfHour } from '@/lib/constants';
 import detailCopy from '@/lib/detail-copy';
 import { getIntentLocale, getIntentPage, intentCopy, interpolate } from '@/lib/intent-pages';
 import {
@@ -17,7 +18,7 @@ import {
 } from '@/lib/seo';
 import WebNavCardList from '@/components/webNav/WebNavCardList';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = RevalidateHalfHour;
 
 export async function generateMetadata({ params }: { params: { locale: string; intent: string } }): Promise<Metadata> {
   const page = getIntentPage(params.intent);

@@ -4,6 +4,7 @@ import nextDynamic from 'next/dynamic';
 import { listCategories, listTools } from '@/db/queries';
 import { getTranslations } from 'next-intl/server';
 
+import { RevalidateHalfHour } from '@/lib/constants';
 import decodeRouteParam from '@/lib/route-param';
 import { siteUrlFor } from '@/lib/seo';
 import Empty from '@/components/Empty';
@@ -30,7 +31,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   };
 }
 
-export const dynamic = 'force-dynamic';
+export const revalidate = RevalidateHalfHour;
 
 export default async function Page({ params }: { params: { search?: string } }) {
   const t = await getTranslations('Home');

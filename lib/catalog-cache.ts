@@ -1,5 +1,6 @@
 import { revalidatePath, revalidateTag } from 'next/cache';
 
+import { invalidateCatalogMemoryCache } from './catalog-memory-cache';
 import toolPath from './tool-path';
 
 // Every cached catalog read (`db/queries.ts`, `lib/llms.ts`) is stored under this tag.
@@ -17,6 +18,7 @@ export type CatalogRevalidation = {
  * and lists for the rest of their TTL.
  */
 export function revalidateCatalogBatch(changes: CatalogRevalidation[]) {
+  invalidateCatalogMemoryCache();
   revalidateTag(CATALOG_CACHE_TAG);
   revalidatePath('/');
   revalidatePath('/explore');
